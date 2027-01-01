@@ -1,0 +1,380 @@
+{
+ "id": "gev2-zb03",
+ "title": "Iowa Double Pin vs 2-3: swing left, pin the top and the bottom defender on the right, skip for the three",
+ "concept": "zone-double-pin",
+ "teaches": "The pass to the left wing shifts the 2-3 zone. The two right-side defenders sink to help. Four pins the top one, Five pins the bottom one, and the skip pass reaches Two before either of them can close out.",
+ "target": "Shift left, two pins, skip three",
+ "duration": 12.0,
+ "ball": "O1",
+ "live": true,
+ "hands": {
+  "O1": "R"
+ },
+ "flags": {
+  "room": 0.78
+ },
+ "offence": {
+  "O1": {
+   "at": [
+    0.95,
+    10.45
+   ],
+   "role": "Point guard: brings it to the top, swing pass, then balance"
+  },
+  "O3": {
+   "at": [
+    5.95,
+    5.45
+   ],
+   "role": "Left wing: catches the swing, throws the skip"
+  },
+  "O2": {
+   "at": [
+    -5.7,
+    6.75
+   ],
+   "role": "Right wing, wide: the shooter"
+  },
+  "O4": {
+   "at": [
+    -2.6,
+    4.45
+   ],
+   "role": "Flashes to the right elbow, then pins the top defender"
+  },
+  "O5": {
+   "at": [
+    -2.75,
+    1.7
+   ],
+   "role": "Right block: pins the bottom defender"
+  }
+ },
+ "defence": {
+  "X1": {
+   "guards": "O3",
+   "role": "Top of the zone, left: takes the swing",
+   "at": [
+    0.75,
+    8.75
+   ]
+  },
+  "X2": {
+   "guards": "O2",
+   "role": "Top of the zone, right: sinks to help, pinned by Four"
+  },
+  "X3": {
+   "guards": "O3",
+   "role": "Low, left: steps up with the ball"
+  },
+  "X5": {
+   "guards": "O4",
+   "role": "Middle: slides left with the ball"
+  },
+  "X4": {
+   "guards": "O5",
+   "role": "Low, right: sinks to help, pinned by Five"
+  }
+ },
+ "coverage": {
+  "scheme": "zone23",
+  "bump": {
+   "X4": {
+    "on": "O2",
+    "gap": 1.9
+   }
+  },
+  "contest": {
+   "X2": 1.15
+  },
+  "braking": {
+   "zone": 5.6
+  }
+ },
+ "actions": [
+  {
+   "id": "entry",
+   "who": "O1",
+   "do": "dribble",
+   "start": 0.3,
+   "path": [
+    [
+     0.6,
+     9.6
+    ],
+    [
+     0.35,
+     9.1
+    ]
+   ],
+   "pace": 0.75
+  },
+  {
+   "id": "flash4",
+   "who": "O4",
+   "do": "space",
+   "start": 0.5,
+   "path": [
+    [
+     -2.15,
+     5.75
+    ]
+   ],
+   "pace": 1.4
+  },
+  {
+   "id": "post5",
+   "who": "O5",
+   "do": "space",
+   "start": 1.2,
+   "path": [
+    [
+     -2.4,
+     1.8
+    ]
+   ],
+   "pace": 0.7
+  },
+  {
+   "id": "lift3",
+   "who": "O3",
+   "do": "space",
+   "start": 2.2,
+   "path": [
+    [
+     5.55,
+     6.65
+    ]
+   ],
+   "pace": 1.3
+  },
+  {
+   "id": "hide",
+   "who": "O2",
+   "do": "space",
+   "start": 2.6,
+   "path": [
+    [
+     -6.05,
+     5.95
+    ]
+   ],
+   "pace": 1.0
+  },
+  {
+   "id": "swing",
+   "do": "pass",
+   "from": "O1",
+   "to": "O3",
+   "style": "chest",
+   "start": 3.85
+  },
+  {
+   "id": "drift",
+   "who": "O1",
+   "do": "space",
+   "start": "swing.release+0.25",
+   "path": [
+    [
+     1.2,
+     9.45
+    ]
+   ],
+   "pace": 1.5
+  },
+  {
+   "id": "pin4",
+   "who": "O4",
+   "do": "screen",
+   "kind": "back",
+   "on": "X2",
+   "for": "O2",
+   "start": "swing.release+0.35",
+   "set": "swing.catch+1.0",
+   "near": [
+    -0.4,
+    6.2
+   ],
+   "leave": "shot.release+0.05"
+  },
+  {
+   "id": "gap",
+   "who": "O3",
+   "do": "dribble",
+   "start": "swing.catch+0.05",
+   "path": [
+    [
+     4.75,
+     5.95
+    ]
+   ],
+   "pace": 1.5
+  },
+  {
+   "id": "back",
+   "who": "O3",
+   "do": "dribble",
+   "start": "gap.end+0.35",
+   "path": [
+    [
+     5.5,
+     6.95
+    ]
+   ],
+   "pace": 1.6
+  },
+  {
+   "id": "pin5",
+   "who": "O5",
+   "do": "screen",
+   "kind": "back",
+   "on": "X4",
+   "for": "O2",
+   "start": "swing.catch+1.6",
+   "set": "swing.catch+2.5",
+   "near": [
+    -2.2,
+    2.5
+   ],
+   "want": [
+    -4.6,
+    4.3
+   ],
+   "leave": "shot.release+0.05"
+  },
+  {
+   "id": "skip",
+   "do": "pass",
+   "from": "O3",
+   "to": "O2",
+   "style": "overhead",
+   "arc": 3.2,
+   "speed": 9.8,
+   "start": "max(pin5.set+0.8, back.end+0.15)",
+   "eyes": 0.45
+  },
+  {
+   "id": "ready",
+   "who": "O2",
+   "do": "space",
+   "start": "skip.release+0.15",
+   "path": [
+    [
+     -5.85,
+     6.3
+    ]
+   ],
+   "pace": 1.5
+  },
+  {
+   "id": "shot",
+   "who": "O2",
+   "do": "shoot",
+   "start": "skip.catch+0.7",
+   "flight": 1.22
+  },
+  {
+   "id": "safety",
+   "who": "O1",
+   "do": "space",
+   "start": "shot.release-0.2",
+   "path": [
+    [
+     0.3,
+     10.4
+    ]
+   ],
+   "pace": 2.0
+  },
+  {
+   "id": "crash4",
+   "who": "O4",
+   "do": "cut",
+   "start": "shot.release+0.15",
+   "path": [
+    [
+     -0.9,
+     4.2
+    ]
+   ],
+   "pace": 3.4
+  },
+  {
+   "id": "crash5",
+   "who": "O5",
+   "do": "cut",
+   "start": "shot.release+0.15",
+   "path": [
+    [
+     -1.85,
+     1.6
+    ]
+   ],
+   "pace": 2.2
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "swing.release",
+    "swing.catch",
+    "pin4.set",
+    "pin5.set",
+    "skip.release",
+    "skip.catch",
+    "shot.release"
+   ],
+   "says": "swing left, two pins, then the skip and the shot"
+  },
+  {
+   "screen": "O4",
+   "says": "Four's pin on the top defender is legal and it hits him"
+  },
+  {
+   "screen": "O5",
+   "says": "Five's pin on the bottom defender is legal and it hits him"
+  },
+  {
+   "open": "O2",
+   "at": "skip.catch",
+   "min": 3.0,
+   "says": "Two catches with nobody near"
+  },
+  {
+   "open": "O2",
+   "at": "shot.release",
+   "min": 1.8,
+   "says": "nobody gets there before the ball leaves his hands"
+  }
+ ],
+ "key_moments": {
+  "ENTRY": "entry.start",
+  "SWING": "swing.release",
+  "SHIFT": "swing.catch+0.6",
+  "PIN_TOP": "pin4.set",
+  "PIN_BOTTOM": "pin5.set",
+  "SKIP": "skip.release",
+  "CATCH": "skip.catch",
+  "SHOT": "shot.release",
+  "MAKE": "shot.make"
+ },
+ "camera": {
+  "shot": "high behind half court, basket up, ten players in frame",
+  "focus": "X2"
+ },
+ "options": [
+  {
+   "if": "nobody gets there",
+   "then": "catch and shoot the three"
+  },
+  {
+   "if": "the bottom defender jumps the skip",
+   "then": "Five seals him inside"
+  }
+ ],
+ "mistakes": [
+  "The screeners arrive before the zone has shifted",
+  "The skip is thrown before both pins are set",
+  "The shooter catches flat-footed"
+ ]
+}

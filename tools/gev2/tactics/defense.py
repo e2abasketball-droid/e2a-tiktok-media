@@ -27,7 +27,8 @@ Coverage dictionary (scenario spec, key "coverage"):
                               short with a hand up: he never runs into the space where the shooter has to land
   reaction      0.18          base reaction (s)
   braking       {'help': 5.6, 'closeout': 5.4}   m/s^2 of the stop (defaults 3.7 and 3.1: long, soft stops). Higher = he RUNS until the last
-                              metre and stops on two feet
+                              metre and stops on two feet. Opt-in 'zone' (zone23): the close-out of the zone's ball man (default 3.8);
+                              with it he stays in the close-out until his feet have stopped (chop steps), then guards the ball
   meet          0.2           the helper picks one spot on the line of the drive where he is set this many seconds before the ball comes and
                               stops there with two feet (default: he keeps walking with the ball)
   rotate        'x-out'       after a kick to the helper's man: next man to the ball, helper to the other shooter, the rest stay (default: the
@@ -39,6 +40,10 @@ Coverage dictionary (scenario spec, key "coverage"):
   rim           {'X5': {'at': 'feed.release', 'watch': 'O3', 'gap': 1.2, 'speed': 4.4}}   opt-in (short roll V002): from `at` (resolved by scenario.py) the
                               man leaves his roller to the tagger and rotates to the rim on the cutter's line: a spot `gap` m from the hoop toward `watch` (never closer than `stop`, 1.1 m, to him),
                               running at most `speed` m/s, braking on two feet; then he contests the finish (after_shot). `hold` s first he sits in his drop (no closeout on the roller)
+  bump          {'X4': {'on': 'O2', 'gap': 1.9}}   opt-in (zone23, Iowa double pin): when the ball goes to `on` (in the air to him or in his hands) this man ALSO
+                              comes out to it from where he stands (the low man's bump when the top man is screened): a second, late close-out that stops
+                              `gap` m short of the ball (`speed` 6.3 m/s, `braking` 3.6 m/s^2). Screens on his way hold him like any other run
+  contest       {'X2': 1.2}   opt-in: after the shot this man keeps closing to `gap` m from the shooter with a hand up (a late contest), instead of stopping where he is
   flyby         {'X2': {'at': 'fake.start', 'dur': 0.55, 'past': 1.7, 'land': 0.6}}   opt-in: the closing defender BITES on the shot fake: from `at`
                               (seconds or a mark, resolved by scenario.py) for `dur` s he sprints through the shooter's spot and ends `past` m beyond
                               it and `side` m (0.8) to his baseline side (around the body, never through it), then needs `land` s to stop and turn before he can chase again
@@ -792,6 +797,12 @@ class Defence:
                 continue
             if abs(Q - T) < 1.7 and min(self.ids, key=lambda x: abs(spots[x] - Q)) == d:
                 flash = Q
+        bp = cov.get('bump', {}).get(d)                               # opt-in (Iowa double pin): the low man comes up to the ball as well, late
+        if bp and d != ball_x and own == bp.get('on') and not lane:
+            T2 = B + unit(self.pos[d] - B) * bp.get('gap', 1.9)
+            if abs(self.pos[d] - T2) < 0.35 and 'bump.' + d not in self.marks:
+                self.marks['bump.' + d] = c.t[k]
+            return T2, 0j, bp.get('speed', V_SPRINT), bp.get('braking', 3.6), 'closeout', 0.05
         if d == ball_x:
             gap = 1.05 if abs(B - HOOP) < 7.1 else 1.5
             T2 = B + unit(HOOP - B) * gap
@@ -800,7 +811,9 @@ class Defence:
             if fl is not None:
                 return T2, 0j, V_SPRINT, 3.6, 'closeout', 0.05
             far = abs(self.pos[d] - T2) > 0.6
-            return T2, VB * 0.9, V_SPRINT if far else V_SLIDE, 3.8 if far else 5.0, 'closeout' if far else 'on-ball', 0.15
+            if 'zone' in cov.get('braking', {}):                      # opt-in: he sprints, stops on two feet (chop steps) and only then guards the ball
+                far = far or (self.mode[d] and self.mode[d][-1] == 'closeout' and abs(self.vel[d] - VB * 0.9) > 0.45)
+            return T2, VB * 0.9, V_SPRINT if far else V_SLIDE, cov.get('braking', {}).get('zone', 3.8) if far else 5.0, 'closeout' if far else 'on-ball', 0.15
         if high:
             if flash is not None:
                 T += (flash + unit(HOOP - flash) * 0.8 - T) * 0.40
@@ -848,6 +861,12 @@ class Defence:
         man = self.man[d]
         M = c.P[man][min(c.n - 1, k)] if man else c.P[c.shooter][k]
         P = self.pos[d]
+        cg = self.cov.get('contest', {}).get(d)                       # opt-in: a late closer keeps coming to the shooter, hand up, and stops short of his landing
+        if cg is not None:
+            S = c.P[c.shooter][min(c.n - 1, k)]
+            if abs(P - S) > cg + 0.05:
+                return S + unit(P - S) * cg, 0j, V_RUN, 4.6, 'contest', 0.10
+            return P, 0j, 1.5, 4.0, 'contest', 0.3
         if self.cov.get('scheme') == 'zone212' and abs(P - c.P[c.shooter][k]) > 2.6 and abs(P - HOOP) < 4.2:       # the three inside men make the rebound triangle
             T = HOOP + unit(P - HOOP) * 1.9 if d != 'X5' else HOOP + complex(0.1 * P.real, 2.3)
             return (T if abs(T - P) < 1.5 else P + unit(T - P) * 1.5), 0j, 2.8, 4.0, 'boxout', 0.30

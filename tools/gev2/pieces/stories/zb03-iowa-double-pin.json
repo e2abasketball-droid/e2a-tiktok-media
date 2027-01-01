@@ -1,0 +1,170 @@
+{
+ "id": "E2A-ZB-03-Iowa-Double-Pin",
+ "about": "E2A Zone Busters 03, Iowa Double Pin vs 2-3 (owner brief 1 Jan 2027, prompts/E2A_ZB_03_Iowa_Double_Pin.txt): play gev2-zb03 (1 -> 3, the zone shifts left, 4 pins the top defender, 5 pins the bottom one, 3 skips over the top to 2, catch and shoot), one Nathaniel take (335 cr), Graphics Engine V3, format iowapin.py.",
+ "words": "zb03-iowa-double-pin.words.json",
+ "play": "gev2-zb03",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "decision_lead": 0.19,
+ "hook_lead": 0.95,
+ "hook_stop": 0.2,
+ "replay_speed": 0.5,
+ "replay_hold": 0.75,
+ "close_glide": 1.2,
+ "cut": {
+  "hook": 0,
+  "setup": 48,
+  "pins": 194,
+  "finish": 308,
+  "replay": 428,
+  "close": 534,
+  "last": 663
+ },
+ "cams": {
+  "main": [
+   4,
+   44,
+   34
+  ],
+  "main2": [
+   8,
+   48,
+   32
+  ],
+  "pins": [
+   16,
+   48,
+   30
+  ],
+  "finish": [
+   22,
+   56,
+   32
+  ],
+  "replay": [
+   8,
+   34,
+   34
+  ],
+  "question": [
+   24,
+   60,
+   30
+  ],
+  "hook": {
+   "yaw": [
+    36,
+    30
+   ],
+   "pitch": [
+    64,
+    66
+   ],
+   "fov": 34
+  }
+ },
+ "titles": {
+  "shift": [
+   "*SHIFT* LEFT"
+  ],
+  "screens": [
+   "*TWO* SCREENS"
+  ],
+  "skip": [
+   "*SKIP* THREE"
+  ],
+  "question": [
+   "WHICH SCREEN",
+   "*MATTERS MORE?*"
+  ]
+ },
+ "sound": {
+  "track": "music/cinematic/cine-03.mp3",
+  "under": 18.5,
+  "presence": [
+   0,
+   5,
+   6
+  ]
+ },
+ "end": {
+  "mark_from": 1.0,
+  "mark_args": {
+   "w": 0.13,
+   "y": 0.74
+  }
+ },
+ "script": "template/tactical/episodes/zb03iowa/script.json",
+ "numbers": {
+  "O1": 1,
+  "O2": 2,
+  "O3": 3,
+  "O4": 4,
+  "O5": 5,
+  "X1": "X1",
+  "X2": "X2",
+  "X3": "X3",
+  "X4": "X4",
+  "X5": "X5"
+ },
+ "subs": [
+  [
+   "How",
+   "get",
+   "How do you get"
+  ],
+  [
+   "a",
+   "open",
+   "a shooter open"
+  ],
+  [
+   "without",
+   "man?",
+   "without screening his man?"
+  ],
+  [
+   "Watch",
+   "right.",
+   "Watch both defenders\non the right."
+  ],
+  [
+   "The",
+   "left.",
+   "The pass goes left."
+  ],
+  [
+   "Four",
+   "defender.",
+   "Four pins the top defender."
+  ],
+  [
+   "Five",
+   "one.",
+   "Five pins the bottom one."
+  ],
+  [
+   "Now",
+   "across.",
+   "Now skip it across."
+  ],
+  [
+   "Two",
+   "catch,",
+   "Two has time to catch,"
+  ],
+  [
+   "set",
+   "shoot",
+   "set his feet and shoot"
+  ],
+  [
+   "before",
+   "there.",
+   "before either\ndefender gets there."
+  ]
+ ],
+ "replay_lead": 0.14
+}
