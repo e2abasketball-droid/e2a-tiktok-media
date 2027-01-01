@@ -5,6 +5,7 @@ last word, so the replay and the question are not left in near silence), and a f
 film knows. No ball bounce, no shoes, no crowd (owner rule 18 Nov 2026; the brief asked for them, the standing rule wins).
 
     python3 tools/gev2/pieces/zb12_audio.py tools/gev2/pieces/stories/zb12-corner-overload.json --voice take.wav --anim DIR --out DIR      # -> DIR/mix.wav, DIR/sound.report.json
+    (take.wav = the raw take, 48 kHz; story sound.tempo / sound.lead_trim slow it to the brief's 165-180 words a minute, the words file has the times after that)
     then: python3 tools/audio/e2a_audio_gate.py --events DIR/sfx/events.resolved.json --music DIR/bed.wav --mix DIR/mix.wav
 """
 import argparse
@@ -26,7 +27,8 @@ TRACK = 'music/cinematic/cine-09.mp3'
 
 def moments(r):
     M, b, A = r.M, r.b, r.A
-    return {'freeze': round(A['freeze'], 3), 'space': round(r.say('with') + 0.05, 3), 'contact': round(r.film('screen', M['contact.pin']), 3), 'net': round(r.film('finish', b.make), 3),
+    hit = next(k for k in ('screen', 'finish') if r.p0(k) <= M['contact.pin'] <= r.p1(k))           # the shot that shows X4 running into 4
+    return {'freeze': round(A['freeze'], 3), 'space': round(r.say('with') + 0.05, 3), 'contact': round(r.film(hit, M['contact.pin']), 3), 'net': round(r.film('finish', b.make), 3),
             'replay': round(r.t('replay'), 3), 'question': round(r.t('last') + 0.1, 3), 'end': round(r.t('end'), 3)}
 
 
@@ -59,7 +61,12 @@ def main():
     assert under >= 18.0, 'the brief wants the music at least 18 dB under the voice'
     told = f'{a.out}/words.json'
     json.dump([{**w, 'text': w['word']} for w in words], open(told, 'w'))
-    RA.voice(a.voice, a.out, told, {'curve': curve(S)}, end)                                   # continuous: no cut, no gap
+    snd, voice_in = S.get('sound', {}), a.voice
+    if snd.get('tempo'):                                                                       # the brief wants 165-180 words a minute: the ONE take is slowed (never regenerated), formant kept
+        voice_in = f'{a.out}/take.tempo.wav'
+        RA.run('ffmpeg', '-v', 'error', '-y', '-i', a.voice, '-af', f"rubberband=tempo={snd['tempo']}:formant=preserved,atrim=start={snd.get('lead_trim', 0.0)},asetpts=PTS-STARTPTS",
+               '-ar', str(RA.SR), '-ac', '1', '-c:a', 'pcm_s24le', voice_in)
+    RA.voice(voice_in, a.out, told, {'curve': curve(S)}, end)                                  # continuous: no cut, no gap
     track = os.path.join(ROOT, a.track or S.get('sound', {}).get('track', TRACK))
     RA.run('python3', f'{ROOT}/template/scripts/tactical-music-bed.py', '--track', track, '--voice', f'{a.out}/voice.wav', '--duration', end,
            '--events', ','.join(f'{m[k]:.2f}' for k in ('freeze', 'net', 'replay')), '--end-card', round(m['question'], 2),
@@ -87,7 +94,7 @@ def main():
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
     print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', f'{trim:.2f}').stdout[-800:])
     json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_tail': {**T0, 'from_s': round(t0, 3)},
-               'voice': 'one continuous Nathaniel take (flow PNLf2IWqHGbl4KznCLxo, generation AHQpSCYHM1PnxNcGF55d), processed with voice-dynamics --preserve', 'track': json.load(open(f'{a.out}/music.report.json'))},
+               'voice': 'one continuous Nathaniel take (flow PNLf2IWqHGbl4KznCLxo, generation AHQpSCYHM1PnxNcGF55d)' + (f", slowed to tempo {snd['tempo']} (ffmpeg rubberband, formant preserved), first {snd.get('lead_trim', 0.0)} s of silence cut" if snd.get('tempo') else '') + ', processed with voice-dynamics --preserve', 'track': json.load(open(f'{a.out}/music.report.json'))},
               open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))
 

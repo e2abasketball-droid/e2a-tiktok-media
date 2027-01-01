@@ -89,7 +89,8 @@ class Reel(V1.Reel):
         A = self.A = {}
         A['corner.catch'] = s('out,')                                                    # the ball reaches the corner on "out"; X5 leaves on "close"
         A['corner.release'] = A['corner.catch'] - (M['corner.catch'] - M['corner.release'])
-        A['freeze'] = s('Four') + 0.05                                                   # the picture stops while "Four is already there with a screen" is said
+        A['freeze'] = s('Four') + S.get('freeze_at', 0.05)                               # the picture stops while "Four is already there with a screen" is said (early enough that
+                                                                                         # the cut at the restart stays 0.12 s before the contact: cam/rules.ts badCut)
         A['feed.release'] = s('corner', a=12.0) + S.get('feed_late', 0.0)                # the feed leaves the hands on "corner"
         F = S.get('freeze', 2.0)
         f0, q0 = A['corner.catch'] + LEAD_OUT, M['corner.catch'] + LEAD_OUT
@@ -196,19 +197,24 @@ class Reel(V1.Reel):
         self.add('screen', K, T.moves(self.SCREEN, [], d, push=0.003), 'tacticalV21', 'tactical',
                  'slow: X5 closes out to the corner, X4 slides across; 4 is already planted in his way; the picture stops at X4\'s decision with the bar of the screen and the free floor at the block, then the contact',
                  [{'ids': [c['screener'], c['weak_low'], c['cutter']], 't0': K[0][1], 't1': K[-1][1]}], floor=fl,
-                 calm=[self.calm([c['screener'], c['weak_low'], c['cutter'], c['corner']], fz - 0.3, rs + 0.6, 0.55)], look='tactical', allow=['line', 'angle', 'flight', 'replay', 'speed'],
+                 calm=[self.calm([c['screener'], c['weak_low'], c['cutter'], c['corner']], fz - 0.3, min(rs + 0.6, d), 0.55)], look='tactical', allow=['line', 'angle', 'flight', 'replay', 'speed'],
                  again='the same seconds the hook teased, now slow and explained')
 
     # ---- 5 the cut under the rim (slow), then the feed, the catch, the lay-up and the net in real time
     def finish(self):
-        c, M, A, d = self.c, self.M, self.A, self.d('finish')
+        c, M, A, d, S = self.c, self.M, self.A, self.d('finish'), self.S
         w = self.within('finish')
         K = self.slice('finish')
         cc = lambda t: clip_at(K, t)
         fr, fc = cc(M['feed.release']), cc(M['feed.catch'])
-        fl = [{'painter': 'room', 'args': {'at': self.S['room_at'], 'max': 2.0}, 'clip': [0.0, round(fr - 0.12, 3)], 'in': 0.0, 'out': 0.3, 'beat': 'space'},
+        hit = cc(M['contact.pin'] + S.get('finish_bar_held', 0.25))
+        fl = [# the shot opens as the picture runs again: X4 runs into 4 here (never a cut inside the contact). The bar of the freeze goes on through the cut at full length (clip clock,
+              # delay -0.2 = already drawn; it stands at the place of the hit in both shots), stays through the contact and goes before the feed line: no off-and-on across the cut
+              {'painter': 'screenImpact', 'args': {'screener': c['screener'], 'defender': c['weak_low'], 't': M['contact.pin'], 'clock': 'clip', 'held': 99, 'delay': -0.2}, 'clip': [0.0, round(min(hit + 0.2, fr - 0.1), 3)], 'in': 0.0, 'out': 0.25, 'beat': 'screen'},
+              # the cut of 5 as a continuous arrow (brief: continuous = cut, dashed = pass, bar = screen), written by his body from the start of the cut, gone after the catch
+              {'painter': 'bodyRoute', 'args': {'id': c['cutter'], 'from': M['cut.start'], 'to': M['feed.catch']}, 'clip': [0.0, round(fc + 0.2, 3)], 'in': 0.2, 'out': 0.2, 'beat': 'cut'},
               self.line(c['corner'], self.pos(c['cutter'], M['feed.catch']), fr - 0.05, fc + 0.25, WHITE, 0.045, dash=[0.26, 0.2], draw=0.3)]
-        self.add('finish', K, T.moves(self.FINISH, [], d, push=0.004), 'tacticalV21', 'tactical', '5 comes out under the rim into the free floor; the feed, the catch on the move, the lay-up and the net in real time',
+        self.add('finish', K, T.moves(self.FINISH, [], d, push=0.004), 'tacticalV21', 'tactical', 'the picture runs again in a wider angle: X4 runs into the screen, 5 comes out under the rim into the free floor; the feed, the catch on the move, the lay-up and the net in real time',
                  [{'ids': [c['corner'], c['cutter']], 't0': K[0][1], 't1': M['feed.catch']}, {'ids': [c['cutter']], 't0': M['feed.catch'], 't1': self.b.make}], floor=fl,
                  look='tactical', allow=['line', 'angle', 'flight', 'replay', 'speed'], again='the play goes on after the stop: the cut and the finish')
 
@@ -243,7 +249,7 @@ class Reel(V1.Reel):
         a = lambda **k: {'prefer': 'top', 'align': ['left', 'center'], 'min_dur': 0.6, 'size': 66, 'min': 46, **k}
         L = [H(Ti['low'], max(s('two') - 0.05, t('low') + 0.02), s('One') - 0.04, a()),
              H(Ti['screen'], A['freeze'] - 0.18, s('with') + 0.02, a()),                  # in as the ring and the ghost route of X4 leave (reading time 1.39 s)
-             H(Ti['finish'], A['feed.release'] + 0.1, t('replay') - 0.1, a(size=72))]
+             H(Ti['finish'], self.film('finish', self.M['feed.catch']) + 0.3, t('replay') - 0.1, a(size=72))]       # after the cut arrow and the feed line: one idea at a time
         L.append({'type': 'replay', 't0': round(t('replay') + 0.1, 3), 't1': round(t('last') - 0.12, 3), 'args': {'label': 'REPLAY', 'speed': False}})             # no speed readout: the replay holds the decision frame (it would read x0.0)
         L.append({'type': 'statement', 't0': round(t('last') + 0.1, 3), 't1': round(t('end'), 3), 'args': {'lines': S['question'], 'at': [0, 0.12, 0.24], 'size': S.get('question_size', 104), 'y': S.get('question_y', 0.12), 'align': 'center', 'rule': False}})   # ends above the backboard of the loop camera
         e = S['end']
@@ -322,7 +328,8 @@ class Reel(V1.Reel):
             out.append('screen: the picture does not stand still through "Four is already there with a screen"')
         if self.pf > M['contact.pin'] + 0.05:
             out.append(f'screen: the picture stops after the contact ({self.pf:.3f} > {M["contact.pin"]})')
-        ct = self.film('screen', M['contact.pin'])
+        hit = next(k for k in ('screen', 'finish') if self.p0(k) <= M['contact.pin'] <= self.p1(k))   # the shot that shows X4 running into 4
+        ct = self.film(hit, M['contact.pin'])
         if not A['resume'] <= ct <= s('cuts') + 0.1:
             out.append(f'screen: the contact ({ct:.2f}) is not between the stop and "cuts"')
         if abs(self.film('finish', M['feed.release']) - s('corner', a=12.0)) > 0.2:
@@ -354,8 +361,9 @@ class Reel(V1.Reel):
                 out.append(f"nobody speaks from {p['t1']:.1f} to {r['t0']:.1f} s")
         for qq in self.cues:
             n = len(qq['text'].split())
-            if not 3 <= n <= 6 or len(qq['text'].split('\n')) > 2 or max(map(len, qq['text'].split('\n'))) > 32:
-                out.append(f"subtitle outside 3-6 words / 2 lines / 32 letters: {qq['text']!r}")
+            ls = qq['text'].split('\n')                                                        # brief: at most two lines of 3-6 words (read strictly: every line 3-6 words)
+            if not 3 <= n <= 6 or len(ls) > 2 or max(map(len, ls)) > 32 or any(not 3 <= len(l.split()) <= 6 for l in ls):
+                out.append(f"subtitle outside 3-6 words a line / 2 lines / 32 letters: {qq['text']!r}")
         for sh in self.shots:
             if max(y for _, y in sh['time']) > b.play['duration'] + 1e-6:
                 out.append(f"{sh['cam']['beat']}: play time beyond the end of the play")

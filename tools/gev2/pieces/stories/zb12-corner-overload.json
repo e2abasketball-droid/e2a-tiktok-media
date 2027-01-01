@@ -22,15 +22,15 @@
   "cut": {
     "hook": 0,
     "formation": 48,
-    "low": 119,
-    "screen": 204,
-    "finish": 357,
-    "replay": 450,
-    "last": 546,
-    "end": 642
+    "low": 126,
+    "screen": 217,
+    "finish": 356,
+    "replay": 480,
+    "last": 576,
+    "end": 672
   },
   "hook_from": 3.6,
-  "freeze": 2.0,
+  "freeze": 2.3,
   "replay_from": 4.6,
   "replay_speed": 0.45,
   "replay_hold": 0.65,
@@ -100,7 +100,7 @@
     [
       "The",
       "overload",
-      "The key to this\ncorner overload"
+      "The key to this corner overload"
     ],
     [
       "is",
@@ -110,7 +110,7 @@
     [
       "Watch",
       "defenders.",
-      "Watch the two\nlow defenders."
+      "Watch the two low defenders."
     ],
     [
       "One",
@@ -120,7 +120,7 @@
     [
       "the",
       "across.",
-      "The other wants\nto slide across."
+      "The other wants to slide across."
     ],
     [
       "Four",
@@ -150,10 +150,12 @@
   ],
   "sound": {
     "track": "music/cinematic/cine-09.mp3",
-    "under": 19.0
+    "under": 19.0,
+    "tempo": 0.935,
+    "lead_trim": 0.02
   },
   "end": {
-    "mark": 18.9,
+    "mark": 19.9,
     "mark_args": {
       "w": 0.12,
       "y": 0.735
@@ -162,5 +164,6 @@
   "script": "template/tactical/episodes/zb12/script.json",
   "replay_ease": 0.3,
   "replay_ease_speed": 0.25,
-  "replay_after": 0.3
+  "replay_after": 0.3,
+  "freeze_at": -0.15
 }
