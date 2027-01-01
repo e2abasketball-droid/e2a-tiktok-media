@@ -77,13 +77,18 @@
  "sound": {
   "track": "music/cinematic/cine-05.mp3",
   "under": 19.0,
-  "outro_lift_db": 7.0,
+  "outro_lift_db": 9.5,
   "loop_fade_db": -6.0,
   "presence": [
    0,
    4,
    5
-  ]
+  ],
+  "ride": {
+   "min": 19.3,
+   "ramp": 0.25,
+   "pad": 0.1
+  }
  },
  "end": {
   "mark_args": {

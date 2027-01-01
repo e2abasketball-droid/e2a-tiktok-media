@@ -32,6 +32,43 @@ def moments(r):
             'question': r.q_time[0], 'rewind': round(r.t('back'), 3), 'end': round(r.t('last'), 3)}
 
 
+def sentences(words):
+    """the take's sentences as word lists (a sentence ends on . ? !)"""
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if w['word'].rstrip().endswith(('.', '?', '!')):
+            out.append(cur)
+            cur = []
+    return out + ([cur] if cur else [])
+
+
+def ride(V, B, words, speech, trim, R):
+    """opt-in story sound.ride {min, ramp, pad}: the brief wants the music >= 18 dB under the voice in EVERY sentence, not only on
+    average (the bed's hits on the decision / the make / the question lift it under the last sentences). Each sentence that sits less
+    than `min` dB over the trimmed bed gets its own dip (flat from start-pad to end+pad, `ramp` s ramps; the deepest dip wins where
+    two meet, so gaps are not pushed down twice); a few passes because a dip spills into its neighbours. Returns the bed and the dips."""
+    k, SR_ = min(len(V), len(B)), RA.SR
+    lo, ramp, pad = R.get('min', 19.0), R.get('ramp', 0.25), R.get('pad', 0.1)
+    t = np.arange(len(B)) / SR_
+    S_ = sentences(words)
+    W = [np.clip(np.minimum((t - (c[0]['start'] - pad - ramp)) / ramp, ((c[-1]['end'] + pad + ramp) - t) / ramp), 0, 1) for c in S_]
+    M = []
+    for c in S_:
+        m = np.zeros(k, bool)
+        m[int(c[0]['start'] * SR_):int(c[-1]['end'] * SR_)] = True
+        M.append(m & speech)
+    D = np.zeros(len(S_))
+    for _ in range(6):
+        gdb = np.min([-d * w for d, w in zip(D, W)] + [np.zeros(len(B))], axis=0)
+        Bt = B * (10 ** ((gdb + trim) / 20))[:, None].astype(np.float32)
+        r = np.array([RA.loud(V[:k][m]) - RA.loud(Bt[:k][m]) for m in M])
+        if (r >= lo - 0.05).all():
+            break
+        D += np.maximum(0, lo - r)
+    return (B * (10 ** (gdb / 20))[:, None]).astype(np.float32), [round(float(d), 2) for d in D], [round(float(x), 1) for x in r]
+
+
 def curve(S):
     """voice-dynamics lines: the hook and the read at full presence, the middle a little under"""
     A = [line for _, line in json.load(open(os.path.join(ROOT, S['script'])))['lines']]
@@ -77,6 +114,13 @@ def main():
            '--end-card', round(end - 1.2, 2), '--match', track, '--out', f'{a.out}/bed.wav', '--report', f'{a.out}/music.report.json')
     V, B = RA.load(f'{a.out}/voice.wav', 2), RA.load(f'{a.out}/bed.wav', 2)
     snd = S.get('sound', {})
+    k = min(len(V), len(B))
+    s = RA.speech(words, k)
+    trim = (RA.loud(V[:k][s]) - under) - RA.loud(B[:k][s])                              # on the bed as built (the outro lift starts after the last word)
+    raw_peak = float(np.abs(B).max())
+    # the trim goes INTO the bed file (mixed at 0 dB): the bed comes at full level, and the outro lift on top of it clipped at 1.0
+    # when the file was written as 24-bit PCM (1 Jan 2027: 34k clipped samples under the question card)
+    B = (B * np.float32(10 ** (trim / 20))).astype(np.float32)
     lift, fade = snd.get('outro_lift_db', 0.0), snd.get('loop_fade_db', 0.0)
     if lift or fade:                                                                    # after the last word the music carries the question, then it lets the loop start softly
         t = np.arange(len(B)) / RA.SR
@@ -85,10 +129,15 @@ def main():
         down = np.clip((t - m['rewind']) / (end - m['rewind']), 0, 1)
         g = 10 ** ((lift * (up - up * down) + fade * down) / 20)
         B = (B * g[:, None].astype(np.float32)).astype(np.float32)
-        RA.save(B, f'{a.out}/bed.wav')
-    k = min(len(V), len(B))
-    s = RA.speech(words, k)
-    trim = (RA.loud(V[:k][s]) - under) - RA.loud(B[:k][s])
+    rode = None
+    if snd.get('ride'):                                                                 # opt-in: >= min dB under the voice in every sentence
+        B, dips, per = ride(V, B, words, s, 0.0, snd['ride'])
+        rode = {'min_db': snd['ride'].get('min', 19.0), 'dips_db': dips, 'sentence_db': per}
+        print('ride', rode)
+    peak = float(np.abs(B).max())
+    assert peak < 0.99, f'music bed would clip when written: peak {peak:.3f}'
+    RA.save(B, f'{a.out}/bed.wav')
+    print(f'bed: trim {trim:.2f} dB into the file, raw peak {raw_peak:.3f}, written peak {peak:.3f}')
     E = [dict(id='screen', type='SCREEN_IMPACT', t=m['screen'], rel_db=-15, visual='5 screens the middle defender: the bodies meet, the picture stops on the hit'),
          dict(id='decision', type='DECISION_FREEZE', sound='shutter_soft_b', t=m['decision'], rel_db=-17, visual='the play stops on the choice of the low defender: 4 with the ball, free floor drawn round him'),
          dict(id='net', type='NET', t=m['net'], rel_db=-10, visual='the lay-up falls through the ring'),
@@ -99,8 +148,8 @@ def main():
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
     print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2',
-                 '--music-db', f'{trim:.2f}').stdout[-800:])
-    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'outro_lift_db': lift, 'loop_fade_db': fade, 'lead_trim_s': lead, 'lead_level_db': round(head, 1),
+                 '--music-db', '0').stdout[-800:])
+    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_trim_in_file': True, 'bed_peak': round(peak, 3), 'music_under_voice_db': under, 'outro_lift_db': lift, 'loop_fade_db': fade, 'lead_trim_s': lead, 'lead_level_db': round(head, 1), 'ride': rode,
                'voice': 'one continuous Nathaniel take (352 cr, never regenerated), processed with voice-dynamics --preserve', 'track': json.load(open(f'{a.out}/music.report.json'))},
               open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))
