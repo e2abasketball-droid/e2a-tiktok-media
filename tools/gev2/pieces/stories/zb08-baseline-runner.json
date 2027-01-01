@@ -48,7 +48,10 @@
   "mark_args": {"w": 0.16, "y": 0.72}
  },
  "numbers": {"O1": "1", "O2": "2", "O3": "3", "O4": "4", "O5": "5", "X1": "X1", "X2": "X2", "X3": "X3", "X4": "X4", "X5": "X5"},
- "sound": {"track": "music/cinematic/cine-03.mp3", "under": 18.5},
+ "sound": {"track": "music/cinematic/cine-03.mp3", "under": 18.5,
+  "ride": {"min": 19.3, "target": 19.6, "music_win": 1.5, "smooth": 0.4, "pad": 0.15, "max": 8, "passes": 3},
+  "outro_lift_db": 8, "outro_after": 0.12, "outro_ramp": 0.7, "loop_fade_db": -6, "loop_fade_s": 1.0,
+  "rel_db": {"replay": -13, "alt": -14, "question": -9}},
  "script": "template/tactical/episodes/zb08/script.json",
  "subs": [
   ["Can", "shooter", "Can the defense\nbeat your shooter"],
