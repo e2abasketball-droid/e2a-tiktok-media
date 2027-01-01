@@ -109,13 +109,13 @@
  },
  "sound": {
   "track": "music/cinematic/cine-03.mp3",
-  "under": 18.5,
+  "under": 20.5,
   "presence": [
    0,
    4,
    5
   ],
-  "duck": 9.0,
+  "duck": 10.0,
   "drop": [
    "skip"
   ]

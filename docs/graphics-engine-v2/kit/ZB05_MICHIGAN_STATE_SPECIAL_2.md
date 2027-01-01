@@ -11,7 +11,7 @@ Reel 9:16, 25.3 s, 30 fps. One play, one Nathaniel take, Graphics Engine V3. Own
 | Voice (ONE take, never regenerate) | `template/public/zb05/take-nathaniel.mp3` (natural, 218 wpm) → `take-179.flac` (the same take at 178.8 wpm, used), script `template/tactical/episodes/zb05/script.json` |
 | Real STT | `take.stt.json` (natural take), story `zb05-michigan-state-special-2.words-179.json` (Scribe of take-179, 49/49 words) |
 | Edit | `tools/gev2/pieces/msu2.py` + story `tools/gev2/pieces/stories/zb05-michigan-state-special-2.json` |
-| Sound | `tools/gev2/pieces/msu2_audio.py` (cine-03 bed 18.5 dB under the voice, 7 library effects, −14 LUFS) |
+| Sound | `tools/gev2/pieces/msu2_audio.py` (cine-03 bed 20.5 dB under the voice while he speaks, duck 10 dB, 7 library effects, −14 LUFS) |
 | Opt-in graphics | painters `zoneShell`, `passOption` (`template/src/gev2/vfx/painters.ts`); REPLAY layer `speed: false` (`template/src/gev2/edit/graphics.tsx`) |
 
 ## Voice rate (brief: 165-180 wpm)
@@ -60,6 +60,14 @@ in the cloud (≈ 80 min). Change a title or a subtitle: edit the story, run msu
 - Close: the camera waits under the question (`close_move` 1.1 s) and then lands on the first frame (loop). With the
   camera moving the whole time, `placement.py` REMOVED the question (the rim rose into its room). No end logo: the 2026
   logo is on the floor and the banners; the question stands 2.6 s above the floor logo.
+
+## Music under the voice (brief: at least 18 dB)
+Measure it PER SENTENCE and in 3 s windows of speech, not only integrated (ZB-04 note). With `under` 18.5 the integrated gap
+passed but "One gives it up and cuts right through the zone." sat 17.8 dB over the bed and the 3 s window across "at the top. /
+Watch five" (the falling end of a sentence) 16.5. Story `sound`: `under` 20.5 + `duck` 10 (the deeper duck keeps the replay and
+the question, which have no voice, at the same bed level as a flat −1 dB would): every sentence 19.9-25.2 dB, every 3 s window
+of speech ≥ 18.3 dB, integrated 20.5; mix −14.1 LUFS, LRA 8.3, TP −2.1. Only the audio is muxed again (`-map 0:v -c:v copy`,
+AAC 192k 48 kHz as overlay.sh): the picture decodes to the same MD5.
 
 ## Accepted judge findings (reasons)
 - camera `too-small` on the wide tactical shots (whole formation in 9:16) and the hero teaser (10-14 % vs 17 %).
