@@ -69,9 +69,11 @@ class Reel(V1.Reel):
         # so every shot frames only the players its idea needs (the formation and the replay need all of them)
         fit = lambda ids, times, c, rest=0.5, rim=False, extra=(): T.fit(b.crowd(ids, times, rim=rim, extra=extra), c[0], c[1], c[2], SAFE, rest=rest)
         hs, hr = M['slide.start'], M['feed.release'] - 0.1
-        # Four sliding in behind the runner while he sprints out towards the ball: the corner (the ball) stays out of the opening, it would double the
-        # width of the group and shrink the players from 152 to 116 px (measured on the final plate); the runner leaving the picture says where the ball is
-        self.HOOK = fit(['O4', 'X4', 'X5'], [hs, (hs + hr) / 2, hr], C['hook'], rim=True)
+        # Four sliding in behind the runner while he sprints out towards the ball in the corner. The ball and its passer stay IN the opening (story hook_ids;
+        # without them the judge fails ball-out for the whole hook and the loop's last second): with the usual 16 % right margin that costs 150 -> 115 px,
+        # so this shot alone keeps 6 % (story hook_right): the corner sits at 36-46 % of the height, above the apps' buttons (lower half), players 130 px
+        hook_safe = (SAFE[0], S.get('hook_right', SAFE[1]), SAFE[2], SAFE[3])
+        self.HOOK = T.fit(b.crowd(S.get('hook_ids', ['O4', 'X4', 'X5']), [hs, (hs + hr) / 2, hr], rim=True), *C['hook'], hook_safe, rest=0.5)
         self.ASK0 = fit(['O3', 'O4', 'X4', 'X5'], [M['corner.catch'] - 0.15, M['corner.catch'], M['X4.go']], C['hook'])
         self.FORM = fit(ALL, [0.6, 1.2, 1.8, 2.4, 3.0], C['formation'])
         self.SWING = fit(['O2', 'O3', 'O5', 'X1', 'X3', 'X4', 'X5'], [3.0, M['corner.release'], M['corner.catch'], M['X4.go']], C['swing'])
@@ -216,11 +218,12 @@ class Reel(V1.Reel):
         t, s, S = self.t, self.say, self.S
         Ti = S['titles']
         H = lambda lines, t0, t1, auto: {'type': 'headline', 't0': round(t0, 3), 't1': round(t1, 3), 'args': {'lines': lines, 'at': [0.0] * len(lines), 'plate': False, 'auto': auto}}
-        A = lambda **k: {'prefer': 'top', 'align': ['left', 'center', 'right'], 'min_dur': 0.6, **k}
-        L = [H(Ti['five'], s('and') - 0.1, t('read') - 0.02, A(size=68, min=46)),
-             H(Ti['wait'], t('read') + 0.05, self.freeze[1] - 0.05, A(size=96, min=60)),
-             H(Ti['slide'], s('slide') - 0.05, t('finish') - 0.05, A(size=96, min=60)),
-             H(Ti['ask'], t('ask') + 0.02, t('last'), A(size=84, min=52, min_dur=1.6))]
+        O = S.get('title_auto', {})                              # story title_auto {"five": {"prefer": 352, "align": [...]}}: where placement looks first for one title
+        A = lambda key, **k: {'prefer': 'top', 'align': ['left', 'center'], 'min_dur': 0.6, **k, **O.get(key, {})}   # no 'right': placement's right edge is 72 px, the brief keeps 15 % free; no plate (house rule)
+        L = [H(Ti['five'], s('and') - 0.1, t('read') - 0.02, A('five', size=68, min=46)),
+             H(Ti['wait'], t('read') + S.get('wait_at', 0.05), self.freeze[1] - 0.05, A('wait', size=96, min=60)),   # wait_at: after the pull-back has taken the arena's wall sign from under it
+             H(Ti['slide'], s('slide') - 0.05, t('finish') - 0.05, A('slide', size=96, min=60)),
+             H(Ti['ask'], t('ask') + 0.02, t('last'), A('ask', size=84, min=52, min_dur=1.6))]
         L.append({'type': 'replay', 't0': round(self.replay_hold[1] + 0.15, 3), 't1': round(t('ask') - 0.1, 3), 'args': {'label': 'REPLAY'}})   # the badge prints the speed (x0.0 on the held frame): it comes once the picture moves
         L.append({'type': 'mark', 't0': round(S['end']['mark'], 3), 't1': round(t('last'), 3), 'args': S['end'].get('mark_args', {})})
         cues, a = [], 0.0

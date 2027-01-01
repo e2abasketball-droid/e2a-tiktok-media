@@ -13,6 +13,9 @@
  "voice_lead": 0.086,
  "tail_speed": 0.42,
  "replay_hold": 0.9,
+ "hook_ids": ["O3", "O4", "X4", "X5"],
+ "hook_right": 0.06,
+ "wait_at": 0.55,
  "room_at": [-1.15, 1.45],
  "cut": {"hook": 0, "formation": 48, "swing": 120, "read": 201, "finish": 360, "replay": 471, "ask": 570, "last": 639},
  "cams": {"hook": [4, 42, 30], "formation": [2, 36, 30], "swing": [6, 40, 30], "read": [6, 40, 30], "finish": [8, 46, 30], "replay": [4, 26, 30]},
@@ -26,7 +29,7 @@
           ["to", "zone.", "to slide behind the zone."],
           ["A", "corner", "A quick pass\nfrom the corner"],
           ["beats", "layup", "beats the rotation\nfor a layup."]],
- "sound": {"track": "music/cinematic/cine-06.mp3", "under": 18.5, "outro_lift_db": 8.0},
+ "sound": {"track": "music/cinematic/cine-06.mp3", "under": 19.5, "outro_lift_db": 8.0},
  "script": "template/tactical/episodes/zb13slide/script.json",
- "end": {"mark": 19.1, "mark_args": {}}
+ "end": {"mark": 19.1, "mark_args": {"w": 0.13, "x": 0.0667, "y": 0.74}}
 }

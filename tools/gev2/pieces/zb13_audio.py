@@ -14,6 +14,8 @@ Same tempo, so the words file did not move: the two stretches line up within 10 
 instead of 0.108 s so no voicing is cut, which puts the heard voice 0.017 s (half a frame) after the words file that clocks the edit.)
 The unvoiced end (replay + question, 5.6 s) lifts the bed (story sound.outro_lift_db, smoothstep 0.6 s from the last word + 0.12 s) so it does not read as dead air
 (ZB-06 / ZB-09 finding); the music stays `under` dB below the voice wherever somebody speaks.
+The bed is trimmed to its mix level BEFORE the ride and the lift and saved once (peak asserted < 0.99, mixer --music-db 0): ridden or lifted at the
+full level of tactical-music-bed.py, its crests over 1.0 were hard-clipped in the 24-bit file under the replay and the question (ZB-06 / ZB-03 finding).
 """
 import argparse
 import json
@@ -98,9 +100,10 @@ def main():
     k = min(len(V), len(B))
     s = RA.speech(words, k)
     trim = (RA.loud(V[:k][s]) - under) - RA.loud(B[:k][s])
-    rides = []
+    B = (B * 10 ** (trim / 20)).astype(np.float32)                    # the bed at its MIX level from here on: tactical-music-bed.py hands it back at full level with
+    rides = []                                                        # crests over 1.0, and a ride/lift saved as 24-bit PCM before the mixer's trim hard-clipped them (ZB-06 finding; 32k samples here)
     if S.get('sound', {}).get('ride', True):                           # the brief's 18 dB holds in EVERY sentence, not only on average: the track builds towards
-        Bt, db = B[:k] * 10 ** (trim / 20), np.zeros(len(B))            # its end, so the last sentences get the bed ridden down by what they lack
+        Bt, db = B[:k], np.zeros(len(B))                                # its end, so the last sentences get the bed ridden down by what they lack
         for ws in sentences(words):
             a0, b0 = ws[0]['start'], ws[-1]['end']
             seg = slice(int(a0 * RA.SR), int(b0 * RA.SR))
@@ -113,7 +116,6 @@ def main():
         c = np.concatenate([[0.0], np.cumsum(np.pad(db, (box // 2, box - box // 2), mode='edge'))])
         db = (c[box:] - c[:-box])[:len(B)] / box
         B *= (10 ** (db / 20)).astype(np.float32)[:, None]
-        RA.save(B, f'{a.out}/bed.wav')
     lift = S.get('sound', {}).get('outro_lift_db', 0.0)
     if lift:                                                           # the unvoiced end: replay + question
         t0 = max(w['end'] for w in words) + 0.12
@@ -121,7 +123,9 @@ def main():
         u = np.clip((t - t0) / 0.6, 0, 1)
         B *= (10 ** (lift * (u * u * (3 - 2 * u)) / 20)).astype(np.float32)[:, None]
         assert not s[np.arange(k) / RA.SR >= t0].any(), 'the lift would reach speech'
-        RA.save(B, f'{a.out}/bed.wav')
+    peak = float(np.abs(B).max())
+    assert peak < 0.99, f'bed peak {peak:.3f}: it would clip on disk'
+    RA.save(B, f'{a.out}/bed.wav')                                     # at mix level: the mixer gets --music-db 0 and the audio gate sees the bed as it is heard (ZB-10)
     E = [dict(id='freeze', type='DECISION_FREEZE', sound='shutter_soft_b', t=m['freeze'], rel_db=-16, visual='the picture stops on the runner\'s decision: WAIT'),
          dict(id='pass', type='SPACE_REVEAL', t=m['pass'], rel_db=-18, visual='the quick pass leaves the corner over the runner'),
          dict(id='net', type='NET', t=m['net'], rel_db=-10, visual='the bank layup falls through the ring'),
@@ -132,9 +136,9 @@ def main():
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1400:])
     print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2',
-                 '--music-db', f'{trim:.2f}').stdout[-900:])
+                 '--music-db', '0').stdout[-900:])
     json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'voice_lead_trimmed_s': LEAD, 'voice_lead_level_db': round(lead_db, 1), 'voice_lead_peak_10ms_db': round(lead_peak, 1),
-               'outro_lift_db': lift, 'bed_rides_db': rides, 'voice_vs_words_file_s': round(0.108 - 0.005 - LEAD, 3),
+               'outro_lift_db': lift, 'bed_rides_db': rides, 'bed_file': 'at mix level (trim folded in before the ride and the lift)', 'bed_peak': round(peak, 3), 'voice_vs_words_file_s': round(0.108 - 0.005 - LEAD, 3),
                'voice': f"one continuous Nathaniel take (eleven_v4), time-stretched once (ffmpeg atempo {S.get('voice_tempo')}, WSOLA), processed with voice-dynamics --preserve",
                'track': json.load(open(f'{a.out}/music.report.json'))}, open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))
