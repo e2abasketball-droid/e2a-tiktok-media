@@ -71,7 +71,14 @@ def main():
         t = np.arange(len(B0)) / RA.SR
         a0 = last + 0.15
         g = np.interp(t, [0, a0, a0 + 0.5, end - 1.2, end], [0, 0, lift, lift, lift - fade])
-        RA.save(B0 * (10 ** ((g - max(0.0, float(g.max()))) / 20))[:, None], f'{a.out}/bed.wav')
+        Y = B0 * (10 ** ((g - max(0.0, float(g.max()))) / 20))[:, None]
+        # tactical-music-bed.py writes MP3 inside the .wav (not PCM-limited: crests up to ~1.1) and RA.save writes 24-bit PCM, so the whole bed goes under
+        # 0.98 first or every crest over 1.0 is hard-clipped in the file (ZB-06 / ZB-03 finding). The trim below is measured on the saved bed: mix level unchanged.
+        pk = float(np.abs(Y).max())
+        if pk > 0.98:
+            Y = Y * (0.98 / pk)
+        RA.save(Y, f'{a.out}/bed.wav')
+        assert float(np.abs(RA.load(f'{a.out}/bed.wav', 2)).max()) < 0.99, 'bed clips in the file'
     V, B = RA.load(f'{a.out}/voice.wav', 2), RA.load(f'{a.out}/bed.wav', 2)
     k = min(len(V), len(B))
     s = RA.speech(words, k)
