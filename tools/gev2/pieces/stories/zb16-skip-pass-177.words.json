@@ -1,0 +1,243 @@
+{
+ "source": "Real Scribe STT words of the raw take (zb16-skip-pass.words.json, gen BeliM8IUvbBrmJiQw0dT) mapped onto take-nathaniel-177.flac = the SAME take, one even ffmpeg atempo 0.83 (pitch kept; atempo kept onsets better than rubberband: flux 158 vs 149) then the first 0.03 s of digital silence trimmed: t_new = t_raw / 0.83 - 0.03. 47 words over 15.90 s = 177.3 wpm (brief 165-180; raw 213.6).",
+ "take": "template/public/zb16skip/take-nathaniel-177.flac",
+ "tempo": 0.83,
+ "lead_trim_s": 0.03,
+ "words": [
+  {
+   "word": "The",
+   "start": 0.09,
+   "end": 0.163
+  },
+  {
+   "word": "defense",
+   "start": 0.211,
+   "end": 0.693
+  },
+  {
+   "word": "just",
+   "start": 0.765,
+   "end": 0.958
+  },
+  {
+   "word": "took",
+   "start": 1.03,
+   "end": 1.199
+  },
+  {
+   "word": "away",
+   "start": 1.295,
+   "end": 1.512
+  },
+  {
+   "word": "your",
+   "start": 1.584,
+   "end": 1.705
+  },
+  {
+   "word": "layup.",
+   "start": 1.801,
+   "end": 2.235
+  },
+  {
+   "word": "Good.",
+   "start": 2.572,
+   "end": 2.886
+  },
+  {
+   "word": "Watch",
+   "start": 3.368,
+   "end": 3.609
+  },
+  {
+   "word": "the",
+   "start": 3.657,
+   "end": 3.777
+  },
+  {
+   "word": "far",
+   "start": 3.85,
+   "end": 4.066
+  },
+  {
+   "word": "wing.",
+   "start": 4.163,
+   "end": 4.476
+  },
+  {
+   "word": "As",
+   "start": 4.86,
+   "end": 5.006
+  },
+  {
+   "word": "Four",
+   "start": 5.103,
+   "end": 5.295
+  },
+  {
+   "word": "cuts",
+   "start": 5.392,
+   "end": 5.609
+  },
+  {
+   "word": "behind",
+   "start": 5.681,
+   "end": 6.018
+  },
+  {
+   "word": "the",
+   "start": 6.042,
+   "end": 6.139
+  },
+  {
+   "word": "zone,",
+   "start": 6.235,
+   "end": 6.5
+  },
+  {
+   "word": "that",
+   "start": 6.789,
+   "end": 6.958
+  },
+  {
+   "word": "defender",
+   "start": 7.006,
+   "end": 7.488
+  },
+  {
+   "word": "drops",
+   "start": 7.56,
+   "end": 7.85
+  },
+  {
+   "word": "all",
+   "start": 8.115,
+   "end": 8.259
+  },
+  {
+   "word": "the",
+   "start": 8.331,
+   "end": 8.404
+  },
+  {
+   "word": "way",
+   "start": 8.452,
+   "end": 8.645
+  },
+  {
+   "word": "to",
+   "start": 8.717,
+   "end": 8.813
+  },
+  {
+   "word": "the",
+   "start": 8.862,
+   "end": 8.934
+  },
+  {
+   "word": "rim.",
+   "start": 9.03,
+   "end": 9.295
+  },
+  {
+   "word": "Three",
+   "start": 9.729,
+   "end": 10.018
+  },
+  {
+   "word": "spots",
+   "start": 10.115,
+   "end": 10.452
+  },
+  {
+   "word": "it",
+   "start": 10.5,
+   "end": 10.597
+  },
+  {
+   "word": "before",
+   "start": 10.645,
+   "end": 10.958
+  },
+  {
+   "word": "the",
+   "start": 11.006,
+   "end": 11.103
+  },
+  {
+   "word": "trap",
+   "start": 11.175,
+   "end": 11.392
+  },
+  {
+   "word": "closes.",
+   "start": 11.488,
+   "end": 12.018
+  },
+  {
+   "word": "Skip",
+   "start": 12.38,
+   "end": 12.621
+  },
+  {
+   "word": "the",
+   "start": 12.669,
+   "end": 12.765
+  },
+  {
+   "word": "ball",
+   "start": 12.837,
+   "end": 13.103
+  },
+  {
+   "word": "over",
+   "start": 13.199,
+   "end": 13.392
+  },
+  {
+   "word": "the",
+   "start": 13.44,
+   "end": 13.536
+  },
+  {
+   "word": "help.",
+   "start": 13.609,
+   "end": 13.898
+  },
+  {
+   "word": "One",
+   "start": 14.259,
+   "end": 14.404
+  },
+  {
+   "word": "is",
+   "start": 14.452,
+   "end": 14.572
+  },
+  {
+   "word": "waiting",
+   "start": 14.645,
+   "end": 15.03
+  },
+  {
+   "word": "on",
+   "start": 15.078,
+   "end": 15.151
+  },
+  {
+   "word": "the",
+   "start": 15.199,
+   "end": 15.247
+  },
+  {
+   "word": "other",
+   "start": 15.319,
+   "end": 15.464
+  },
+  {
+   "word": "side.",
+   "start": 15.584,
+   "end": 15.994
+  }
+ ]
+}

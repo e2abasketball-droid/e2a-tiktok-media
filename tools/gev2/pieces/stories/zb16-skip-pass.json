@@ -2,7 +2,7 @@
  "id": "E2A_ZB_16_Skip_Pass",
  "comp": "E2A-ZB-16-Skip-Pass",
  "about": "E2A Zone Busters 16, Skip Pass vs 1-3-1 (owner brief 1 Jan 2027). Play gev2-zb16-skip (the far-wing defender drops all the way to the rim on Four's cut behind the zone; the corner trap is still open; Three skips over the help to One). Film second = voice second. Basket up, one axis for every camera.",
- "words": "zb16-skip-pass.words.json",
+ "words": "zb16-skip-pass-177.words.json",
  "play": "gev2-zb16-skip",
  "kits": {
   "O": "white",
@@ -26,12 +26,12 @@
  "cut": {
   "hook": 0,
   "read": 48,
-  "finish": 338,
-  "replay": 414,
-  "last": 636
+  "finish": 400,
+  "replay": 490,
+  "last": 712
  },
  "hook_from": 3.7,
- "first_pass": 0.8,
+ "first_pass": 1.6,
  "drop_at": 2.9,
  "freeze": 3.4,
  "drop_to": 3.9,
@@ -42,7 +42,9 @@
  "push": 0.003,
  "zone_line": {
   "color": "rgba(143,211,255,0.5)",
-  "width": 0.035
+  "width": 0.035,
+  "off": 0.15,
+  "fade": 0.3
  },
  "replay": {
   "from": 2.17,
@@ -174,11 +176,12 @@
   "mark": null
  },
  "sound": {
-  "voice": "template/public/zb16skip/take-nathaniel.mp3",
+  "voice": "template/public/zb16skip/take-nathaniel-177.flac",
   "under": 20.0,
-  "court": -22.0,
-  "lift_after_voice": 8.0,
-  "track": "music/cinematic/cine-09.mp3"
+  "court": null,
+  "lift_after_voice": 12.0,
+  "track": "music/cinematic/cine-09.mp3",
+  "note": "voice = the one raw take (take-nathaniel.mp3) stretched once with atempo 0.83 to 177 wpm (brief 165-180); court = null: no crowd/sneakers (E2A Sound Design Standard, like the rest of the series); set e.g. -22 to add the low court layer the brief asked for"
  },
  "script": "template/tactical/episodes/zb16skip/script.json",
  "safe": [

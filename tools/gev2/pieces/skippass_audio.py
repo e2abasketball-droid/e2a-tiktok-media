@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Sound of E2A Zone Busters 16, Skip Pass vs 1-3-1 (skippass.py): ONE continuous Nathaniel take from the first frame (processed with voice-dynamics
---preserve: never padded inside, moved or turned down), a licensed library track at least 18 dB under the voice, six events of the E2A Sound Design
-Library on moments the film knows, and a LOW court layer (owner brief 1 Jan 2027: "bote, zapatillas, aro y publico bajos"): a discreet crowd that
-dips under the analysis, the ball into the hands on the catches, two sneaker plants, the net and the house getting up on the make. The court sounds
-are the E2A library's 11_court files (ElevenLabs sound effects made for E2A, licence in library.json). NO ball bounce: the owner's standing rule
-(18 Nov 2026, kept on 29 Dec) wins over the brief.
+--preserve: never padded inside, moved or turned down), a licensed library track at least 18 dB under the voice (it comes up after the last word,
+story sound.lift_after_voice), five events of the E2A Sound Design Library on moments the film knows (the net = the brief's "aro").
+OPT-IN court layer (story sound.court = its level in dB against the voice, null = off; the delivered reel has it OFF, like the rest of the Zone
+Busters series and the E2A Sound Design Standard, which keeps crowd and sneakers out of new reels): a discreet crowd that dips under the analysis,
+the ball into the hands on the catches, two sneaker plants, the house getting up on the make (the E2A library's 11_court files, ElevenLabs sound
+effects made for E2A, licence in library.json). NO ball bounce ever: the owner's standing rule (18 Nov 2026, kept on 29 Dec) wins over the brief.
 
     python3 tools/gev2/pieces/skippass_audio.py tools/gev2/pieces/stories/zb16-skip-pass.json --anim DIR --out DIR      # -> DIR/mix.wav, DIR/sound.report.json
     then: python3 tools/audio/e2a_audio_gate.py --events DIR/sfx/events.resolved.json --music DIR/bed.wav --mix DIR/mix.wav
@@ -120,7 +121,7 @@ def main():
     end = m['end']
     snd = S.get('sound', {})
     under = a.under if a.under is not None else snd.get('under', 20.0)
-    a.court = a.court if a.court is not None else snd.get('court', -22.0)
+    a.court = a.court if a.court is not None else snd.get('court', -22.0)          # story "court": null = no court layer
     assert under >= 18, 'the brief wants the music at least 18 dB under the voice'
     v = RA.load(os.path.join(ROOT, a.voice or snd['voice']))
     assert words[0]['start'] <= 0.12, f"first word at {words[0]['start']} s (brief: within 0.12 s)"
@@ -141,10 +142,11 @@ def main():
     k = min(len(V), len(B))
     sp = RA.speech(words, k)
     trim = (RA.loud(V[:k][sp]) - under) - RA.loud(B[:k][sp])          # measured while he speaks: the brief's 18 dB hold there
-    lift = snd.get('lift_after_voice', 6.0)                            # after the last word nobody speaks for ~8 s (finish + replay): the track comes up a little so the reel does not drop
+    lift = snd.get('lift_after_voice', 12.0)                            # after the last word nobody speaks for ~8 s (finish + replay): the track comes up a little so the reel does not drop
     t = np.arange(len(B)) / SR
     t0 = words[-1]['end'] + 0.35
-    B *= db(lift * np.clip((t - t0) / 1.0, 0, 1))[:, None].astype(np.float32)
+    u = np.clip((t - t0) / 1.0, 0, 1)
+    B *= db(lift * u * u * (3 - 2 * u))[:, None].astype(np.float32)             # smoothstep: no bump
     RA.save(B, f'{a.out}/bed.wav')
     rr = lambda x: round(float(x), 3)
     # no effect on the cut hook -> read: it falls inside "layup." (the take is continuous) and the standard bans effects over words
@@ -157,17 +159,20 @@ def main():
               open(f'{a.out}/events.json', 'w'), indent=1)
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-900:])
-    C = court_layer(m, end, a.out)
-    gain = (RA.loud(V[:k][sp]) + a.court) - RA.loud(C[:k])
     X = RA.load(f'{a.out}/sfx/sfx_sum.wav', 2)
-    n = max(len(X), len(C))
-    pad = lambda x: np.concatenate([x, np.zeros((n - len(x), 2), np.float32)])
-    RA.save(pad(X) + pad(C) * db(gain), f'{a.out}/sfx_court_sum.wav')
+    gain = None
+    if a.court is not None:                                                         # opt-in court layer (story sound.court = dB vs the voice; null = off)
+        C = court_layer(m, end, a.out)
+        gain = (RA.loud(V[:k][sp]) + a.court) - RA.loud(C[:k])
+        n = max(len(X), len(C))
+        pad = lambda x: np.concatenate([x, np.zeros((n - len(x), 2), np.float32)])
+        X = pad(X) + pad(C) * db(gain)
+    RA.save(X, f'{a.out}/sfx_court_sum.wav')
     print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx_court_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2',
                  '--music-db', f'{trim:.2f}').stdout[-800:])
-    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_lift_after_voice_db': lift, 'court_gain_db': round(float(gain), 2), 'court_vs_voice_lufs': a.court, 'track': a.track or snd.get('track', TRACK),
+    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_lift_after_voice_db': lift, 'court_gain_db': None if gain is None else round(float(gain), 2), 'court_vs_voice_lufs': a.court, 'track': a.track or snd.get('track', TRACK),
                'voice': 'one continuous Nathaniel take from 0 s, processed with voice-dynamics --preserve', 'no_bounce': True,
-               'court': ['crowd_ambience (loop, dips under the analysis)', 'crowd_cheer on the make', 'ball_catch x4 (catches)', 'sneaker_squeak x2 (cut plant, close-out)', 'net in the library NET event'],
+               'court': None if gain is None else ['crowd_ambience (loop, dips under the analysis)', 'crowd_cheer on the make', 'ball_catch x4 (catches)', 'sneaker_squeak x2 (cut plant, close-out)'],
                'music': json.load(open(f'{a.out}/music.report.json'))}, open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))
 

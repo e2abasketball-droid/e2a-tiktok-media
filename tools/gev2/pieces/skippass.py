@@ -96,13 +96,14 @@ class Reel(V1.Reel):
         cc = lambda t: clip_at(K, t)
         # the faint 1-3-1: the cross of the five defenders (point - middle - baseline, wing - middle - wing), out on the first pass
         zq = S.get('zone_line', {'color': 'rgba(143,211,255,0.6)', 'width': 0.035})
-        zone = [{'painter': 'pass', 'args': {'a': x, 'b': y, 'color': zq['color'], 'width': zq['width'], 'dash': [], 'arrow': False, 'draw': 0.3}, 'clip': [0.0, round(first + 0.45, 3)], 'in': 0.15, 'out': 0.45, 'beat': 'zone'}
+        z1 = round(first + zq.get('off', 0.45), 3)                             # the outline fades out as the first pass leaves (story zone_line.off, s after it)
+        zone = [{'painter': 'pass', 'args': {'a': x, 'b': y, 'color': zq['color'], 'width': zq['width'], 'dash': [], 'arrow': False, 'draw': 0.3}, 'clip': [0.0, z1], 'in': 0.15, 'out': zq.get('fade', 0.45), 'beat': 'zone'}
                 for x, y in ((c['top'], c['middle']), (c['middle'], c['runner']), (c['help'], c['middle']), (c['middle'], c['wing_d']))]
         spot = lambda i, t: self.pos(c[i], t)                                  # a pass line is drawn from where the ball left to where it was caught (it does not follow the passer afterwards)
         passes = [self.line(spot('shooter', M['p12.release']), spot('wing', M['p12.catch']), cc(M['p12.release']) - 0.05, cc(M['p12.catch']) + 0.3, WHITE, 0.045, dash=[0.26, 0.2], draw=0.3),
                   self.line(spot('wing', M['p23.release']), spot('passer', M['p23.catch']), cc(M['p23.release']) - 0.05, cc(M['p23.catch']) + 0.05, WHITE, 0.045, dash=[0.26, 0.2], draw=0.3)]
         p23_end = passes[1]['clip'][1]                                         # the cut's line comes when this pass line has gone (two graphics at most)
-        far = {**self.ring([c['help']], 'helper', w('Watch') - 0.1, w('that') + 0.1, 0.3, 0.2), 'beat': 'help'}   # "Watch the far wing": the helper's ring (the faint defender ring was lost at phone size); the same idea as his drop
+        far = {**self.ring([c['help']], 'helper', max(w('Watch') - 0.1, z1), w('that') + 0.1, 0.3, 0.2), 'beat': 'help'}   # "Watch the far wing": the helper's ring (the faint defender ring was lost at phone size), once the outline has gone (two graphics at most); the same idea as his drop
         four = {'painter': 'route', 'args': {'id': c['cutter'], 'from': M['cut4.start'], 'to': M['cut4.end'], 'color': GOLD, 'full': True}, 'clip': [round(max(w('As') + 0.05, p23_end), 3), round(w('that') - 0.1, 3)],
                 'in': 0.35, 'out': 0.25, 'beat': 'cut'}                                                          # a cut = one whole line
         help_ = {'painter': 'helpCommit', 'args': {'d': c['help'], 'man': c['shooter'], 't0': Dp - 0.05, 't1': S.get('drop_to', 3.9), 'ball': c['passer']},
