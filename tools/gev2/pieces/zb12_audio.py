@@ -130,9 +130,9 @@ def main():
          dict(id='net', type='NET', t=m['net'], rel_db=-10, visual='the lay-up falls through the ring'),
          dict(id='replay', type='SECOND_READ', t=m['replay'], rel_db=-19, visual='cut to the REPLAY from above'),
          dict(id='end', type='FINAL_REVEAL', sound='resolve_sting_final', t=round(S['end']['mark'], 3), rel_db=-12, visual='the question and the logo')]
-    # story sound.rel {id: rel_db} overrides the levels above. Measured on the bed at its mix level, the screen impact sat 25 dB under bed + voice in its
-    # own band, the rewind whoosh 11 dB and the final sting 8 dB under the lifted bed: inaudible, so no editorial value (standard starting values:
-    # screen impact -12, deep whoosh -9..-10, resolution -8)
+    # story sound.rel {id: rel_db} overrides the levels above. Check audibility in each effect's CLEAREST 1/3-octave band over its loudest 80 ms against
+    # voice + bed (a 0.5 s broadband window reads 10-20 dB too low, ZB-13): with these levels, on the bed at its mix level, the effects sit +1 to +12 dB
+    # there; the net is the subtlest (-1.5 dB under "to the rim"), raise it here if a listener misses it
     for e in E:
         e['rel_db'] = S.get('sound', {}).get('rel', {}).get(e['id'], e['rel_db'])
     json.dump({'version': S['id'], 'fps': SR.FPS, 'voice': f'{a.out}/voice.wav', 'words': told, 'duration': end, 'density': {'max_events': 10, 'max_impacts': 2, 'merge_window_s': 0.8}, 'events': E},
