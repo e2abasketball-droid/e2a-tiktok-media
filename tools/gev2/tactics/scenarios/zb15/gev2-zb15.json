@@ -1,0 +1,321 @@
+{
+ "id": "gev2-zb15",
+ "title": "Zone Busters 15: Baseline Overload vs the 1-3-1 zone",
+ "concept": "zone131-baseline-overload",
+ "teaches": "Against a 1-3-1 the baseline runner has the whole baseline to himself. Put three targets around him on the ball side (a flash to the elbow, a post seal at the block, a cutter along the baseline behind the post) and two defenders end up watching the same post player. The wing reads the baseline runner: if he stays on the post, the corner is open before the weak wing can cross; if he goes out, the middle man is alone on the post and the elbow is open.",
+ "target": "Three targets, two defenders: find the corner",
+ "source": "Owner brief E2A_ZB_15 (Zone Busters HTML, 1 Jan 2027), after Breakthrough Basketball 'Miller attack vs 1-3-1' (initial pass to the wing) and '131slide'. The site was not reachable from the build environment: built from the brief's sequence, not live-verified.",
+ "duration": 7.4,
+ "ball": "O1",
+ "live": false,
+ "hands": {
+  "O1": "R",
+  "O4": "R",
+  "O2": "R"
+ },
+ "offence": {
+  "O1": {
+   "at": [
+    0.15,
+    9.15
+   ],
+   "role": "Point guard at the top"
+  },
+  "O4": {
+   "at": [
+    -5.05,
+    6.45
+   ],
+   "role": "Right wing"
+  },
+  "O2": {
+   "at": [
+    5.2,
+    6.35
+   ],
+   "role": "Left wing, the baseline cutter"
+  },
+  "O3": {
+   "at": [
+    0.35,
+    6.15
+   ],
+   "role": "High post, flashes to the right elbow"
+  },
+  "O5": {
+   "at": [
+    -4.35,
+    0.9
+   ],
+   "role": "Big on the right baseline, seals the baseline runner at the block"
+  }
+ },
+ "defence": {
+  "X1": {
+   "guards": "O1",
+   "role": "Point of the 1-3-1"
+  },
+  "X2": {
+   "guards": "O2",
+   "role": "Left wing of the 1-3-1"
+  },
+  "X5": {
+   "guards": "O3",
+   "role": "Middle of the 1-3-1"
+  },
+  "X3": {
+   "guards": "O4",
+   "role": "Right wing of the 1-3-1"
+  },
+  "X4": {
+   "guards": "O5",
+   "role": "Baseline runner of the 1-3-1"
+  }
+ },
+ "coverage": {
+  "scheme": "zone131",
+  "z131": {
+   "collapse": {
+    "X5": {
+     "on": "O5",
+     "at": "seal.end-0.15"
+    }
+   },
+   "cross": {
+    "X2": {
+     "to": "O2",
+     "then": "O5",
+     "at": "base.under+0.1"
+    }
+   }
+  },
+  "braking": {
+   "closeout": 3.6
+  },
+  "closeout": {
+   "X4": 1.45
+  }
+ },
+ "actions": [
+  {
+   "id": "set",
+   "who": "O1",
+   "do": "dribble",
+   "start": 0.25,
+   "path": [
+    [
+     -1.05,
+     8.85
+    ]
+   ],
+   "pace": 2.4
+  },
+  {
+   "id": "vcut",
+   "who": "O4",
+   "do": "move",
+   "start": 0.2,
+   "path": [
+    [
+     -4.7,
+     5.05
+    ]
+   ],
+   "pace": 2.8
+  },
+  {
+   "id": "out",
+   "who": "O4",
+   "do": "cut",
+   "start": "vcut.end+0.05",
+   "path": [
+    [
+     -5.45,
+     7.0,
+     4.2,
+     "catch"
+    ]
+   ],
+   "pace": 4.6
+  },
+  {
+   "id": "entry",
+   "do": "pass",
+   "from": "O1",
+   "to": "O4",
+   "style": "chest",
+   "catch": "out.catch+0.02"
+  },
+  {
+   "id": "top",
+   "who": "O1",
+   "do": "space",
+   "start": "entry.release+0.25",
+   "path": [
+    [
+     0.35,
+     8.75
+    ]
+   ],
+   "pace": 2.2
+  },
+  {
+   "id": "flash",
+   "who": "O3",
+   "do": "cut",
+   "start": "entry.release+0.1",
+   "path": [
+    [
+     -1.0,
+     6.05
+    ],
+    [
+     -2.25,
+     5.95
+    ]
+   ],
+   "pace": 4.2
+  },
+  {
+   "id": "seal",
+   "who": "O5",
+   "do": "jog",
+   "start": "entry.release+0.2",
+   "path": [
+    [
+     -3.75,
+     1.2
+    ],
+    [
+     -2.95,
+     1.62
+    ]
+   ],
+   "pace": 2.6
+  },
+  {
+   "id": "base",
+   "who": "O2",
+   "do": "sprint",
+   "start": "entry.release-0.15",
+   "path": [
+    [
+     4.7,
+     3.65
+    ],
+    [
+     3.35,
+     1.3
+    ],
+    [
+     1.1,
+     0.62,
+     6.0,
+     "under"
+    ],
+    [
+     -1.6,
+     0.55
+    ],
+    [
+     -3.6,
+     0.6,
+     6.2,
+     "behind"
+    ],
+    [
+     -5.35,
+     0.8
+    ],
+    [
+     -6.78,
+     1.0,
+     5.0,
+     "catch"
+    ]
+   ],
+   "pace": 6.0
+  },
+  {
+   "id": "kick",
+   "do": "pass",
+   "from": "O4",
+   "to": "O2",
+   "style": "chest",
+   "speed": 10.0,
+   "catch": "base.catch"
+  },
+  {
+   "id": "three",
+   "who": "O2",
+   "do": "shoot",
+   "start": "kick.catch+0.42"
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "entry.release",
+    "entry.catch",
+    "kick.release",
+    "kick.catch",
+    "three.release"
+   ],
+   "says": "entry to the wing, kick to the corner, catch and shoot"
+  },
+  {
+   "near": [
+    "X4",
+    "O5"
+   ],
+   "at": "kick.release",
+   "max": 1.2,
+   "says": "the baseline runner is on the post when the wing decides"
+  },
+  {
+   "near": [
+    "X5",
+    "O5"
+   ],
+   "at": "kick.release",
+   "max": 1.3,
+   "says": "the middle man collapsed on the same post"
+  },
+  {
+   "open": "O2",
+   "at": "kick.catch",
+   "min": 2.2,
+   "says": "the corner is open at the catch"
+  }
+ ],
+ "key_moments": {
+  "ENTRY": "entry.catch",
+  "SEAL": "seal.end",
+  "READ": "kick.release",
+  "KICK": "kick.catch",
+  "SHOT": "three.release"
+ },
+ "camera": {
+  "shot": "high behind half court, basket up, the ten men in frame",
+  "focus": "X4"
+ },
+ "options": [
+  {
+   "if": "the baseline runner stays on the post and the middle man collapses",
+   "then": "kick to the corner before the weak wing can cross"
+  },
+  {
+   "if": "the baseline runner goes out to the corner and the middle man stays on the post",
+   "then": "pass to the flash at the elbow"
+  },
+  {
+   "if": "the middle man stays home",
+   "then": "entry to the post sealed on the high side? no: the seal is low; hit the post only when he has the lane side"
+  }
+ ],
+ "mistakes": [
+  "The cutter stops in the lane instead of running behind the post",
+  "The wing holds the ball until the weak wing has crossed",
+  "The post steps out of the block and gives the baseline runner a straight line to the corner"
+ ]
+}
