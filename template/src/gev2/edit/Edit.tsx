@@ -189,7 +189,8 @@ export const Gev2Edit: React.FC<EditSpec> = (e) => {
   React.useEffect(() => { let on = true; loadAll(e, shots, bus, W, H).then((d) => { if (on) setData(d); }, (x) => { throw x; }); return () => { on = false; }; }, [shots, bus]);
   React.useEffect(() => { if (data) continueRender(h); }, [data, h]);
   const hand = React.useMemo(() => tl.slots.map((s) => (pic: HTMLCanvasElement | HTMLImageElement, f: number) => bus.put(s.i, s.from + f, pic)), [tl, bus]);
-  const F = FORMATS[e.format ?? 'reel'], safe = safeRect(F.w, F.h, F.safe), tr = transAt(tl, frame);
+  // opt-in (Zone Busters 17): `safeRight` = a wider strip kept free on the right of the WHOLE picture for the layers (subtitles, titles, logo), e.g. 0.15 = 15 %
+  const F = FORMATS[e.format ?? 'reel'], sr = Number((e as any).safeRight ?? 0), safe = safeRect(F.w, F.h, sr > 0 ? {...F.safe, right: Math.max(F.safe.right, sr), rightLow: Math.max(F.safe.rightLow, sr)} : F.safe), tr = transAt(tl, frame);
   // V3 two passes (opt-in): pass 'overlay' = only the layers, on a transparent picture (PNG frames), to lay over a 'plate' render of the same edit without
   // layers: a new title then costs seconds instead of a new 3D render (tools/gev2/pieces/overlay.sh)
   const only = (e as any).pass === 'overlay';
