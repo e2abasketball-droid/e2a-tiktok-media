@@ -49,6 +49,18 @@ def curve(S):
     return out
 
 
+def windows(V, B, speech, w=3.0, hop=0.25, least=1.5):
+    """(start, voice minus music in LU) of every w-second window with at least `least` s of speech, measured on its speech samples only"""
+    out, n, t = [], len(V), 0.0
+    while (t + w) * RA.SR <= n:
+        i, j = int(t * RA.SR), int((t + w) * RA.SR)
+        m = speech[i:j]
+        if m.sum() >= least * RA.SR:
+            out.append((t, RA.loud(V[i:j][m]) - RA.loud(B[i:j][m])))
+        t += hop
+    return out
+
+
 def sentences(words):
     """(start, end) of every sentence of the take, in film seconds"""
     out, a = [], None
@@ -102,7 +114,9 @@ def main():
     # its contrast with the voiced part: unclipped, the lifted bed is ~1 dB louder than the clipped one was)
     spans = sentences(words)
     gap = [RA.loud(V[int(x * RA.SR):int(y * RA.SR)]) - RA.loud(B[int(x * RA.SR):int(y * RA.SR)]) for x, y in spans]   # voice over the untrimmed bed, per sentence
-    ride = max(0.0, S.get('sound', {}).get('sentence_min', 18.5) - (min(gap) - trim))
+    wgap = windows(V[:k], B[:k], s)                                                      # and in every 3 s window (EBU short-term length), on the speech samples only
+    so = S.get('sound', {})
+    ride = max(0.0, so.get('sentence_min', 18.5) - (min(gap) - trim), so.get('window_min', 18.5) - (min(g for _, g in wgap) - trim) if wgap and 'window_min' in so else 0.0)
     trim -= ride
     # the trim goes INTO the bed before it is saved (24-bit): lifted first and trimmed in the mixer, the replay music was clipped on disk (67,291 samples, invisible to the gate)
     B = B * np.float32(10 ** (trim / 20))
@@ -114,18 +128,21 @@ def main():
     assert float(np.abs(B).max()) < 0.99, f'the bed would clip on disk (peak {float(np.abs(B).max()):.3f})'
     RA.save(B, f'{a.out}/bed.wav')
     under_s = [round(g - trim, 1) for g in gap]
+    under_w = round(min(g for _, g in wgap) - trim, 1) if wgap else None
     E = [dict(id='read_freeze', type='DECISION_FREEZE', sound='shutter_soft_b', t=m['read_freeze'], rel_db=-17, visual='the picture stops as the low man runs out: his way ahead, the floor he leaves lit'),
          dict(id='feed', type='SPACE_REVEAL', t=m['feed'], rel_db=-17, visual='the bounce pass leaves the hands behind the low man (FEED THE POST)'),
          dict(id='net', type='NET', t=m['net'], rel_db=-10, visual='the lay-up off the glass falls through the ring'),
          dict(id='replay', type='SECOND_READ', t=m['replay'], rel_db=-18, visual='cut to the REPLAY from above'),
          dict(id='replay_freeze', type='DECISION_FREEZE', sound='shutter_soft_b', t=m['replay_freeze'], rel_db=-18, visual='the decision frame: the short dashed shot line if X5 stays'),
          dict(id='question', type='FINAL_REVEAL', sound='resolve_sting_final', t=m['question'], rel_db=-12, visual='SHOOT IT OR BOUNCE IT INSIDE? (not voiced)')]
+    for e in E:                                                                          # story sound.rel {event id: rel_db}: levels an effect needs to be heard (clearest 1/3-octave band, loudest 80 ms)
+        e['rel_db'] = float(so.get('rel', {}).get(e['id'], e['rel_db']))
     json.dump({'version': S['id'], 'fps': Z.FPS, 'voice': f'{a.out}/voice.wav', 'words': told, 'duration': end, 'density': {'max_events': 10, 'max_impacts': 2, 'merge_window_s': 0.8}, 'events': E},
               open(f'{a.out}/events.json', 'w'), indent=1)
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
     print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', '0').stdout[-800:])
-    json.dump({'moments': m, 'voice_tempo': tempo, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'sentence_ride_db': round(ride, 2), 'music_under_voice_by_sentence_db': under_s, 'music_after_voice_db': round(lift, 2), 'take_tail_db': round(tail, 1),
+    json.dump({'moments': m, 'voice_tempo': tempo, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'sentence_ride_db': round(ride, 2), 'music_under_voice_by_sentence_db': under_s, 'music_under_voice_worst_3s_window_db': under_w, 'music_after_voice_db': round(lift, 2), 'take_tail_db': round(tail, 1),
                'voice': 'one continuous Nathaniel take, whole' + (f', slowed with ffmpeg atempo={tempo}' if tempo else '') + ', processed with voice-dynamics --preserve', 'not_in_library': ['rim', 'crowd'], 'excluded_by_owner_rule': ['ball bounce', 'sneakers'],
                'track': json.load(open(f'{a.out}/music.report.json'))},
               open(f'{a.out}/sound.report.json', 'w'), indent=1)

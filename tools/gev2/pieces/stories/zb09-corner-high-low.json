@@ -98,6 +98,8 @@
   "track": "music/cinematic/cine-06.mp3",
   "under": 18.0,
   "sentence_min": 18.5,
+  "window_min": 18.5,
+  "rel": {"replay": -10, "question": -2},
   "presence": [
    0,
    4
