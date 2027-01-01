@@ -26,7 +26,7 @@ sys.path[:0] = [os.path.join(ROOT, 'tools', 'gev2'), os.path.join(ROOT, 'tools')
 from gev2.pieces import reads as RD  # noqa: E402
 from gev2.pieces import shortroll as V1  # noqa: E402
 from gev2.pieces import tactical as T  # noqa: E402
-from gev2.pieces.tactical21 import clip_at, follow  # noqa: E402
+from gev2.pieces.tactical21 import clip_at, follow, play_at  # noqa: E402
 
 FPS = V1.FPS
 ALL = RD.ALL
@@ -89,9 +89,14 @@ class Reel(V1.Reel):
         f1 = rel - S.get('resume', 0.25)
         F, Dp = S['freeze'], S['drop_at']
         p12, p23 = M['p12.catch'] - M['p12.release'], M['p23.catch'] - M['p23.release']
-        K = self.seg([[0, 0.0], [first, M['p12.release']], [first + p12, M['p12.catch']],                      # passes at real speed
-                      [cut - 0.2 - p23, M['p23.release']], [cut - 0.2, M['p23.catch']], [cut, M['cut4.start']],
-                      [drop, Dp], [f0, F], [f1, F + 0.0005], [rel, M['skip.release']], [d, M['skip.release'] + d - rel]])
+        s_ = S.get('pass_soft', 0.0)                                           # the renderer's time curve is a monotone cubic: between a slow and a real-speed key it
+        g_ = S.get('cut_after_catch', 0.2)                                     # overshoots (a pass ran 0.44 -> 1.2 -> 0.76 x). s_ s of real speed on both sides of a pass
+        k_ = S.get('skip_soft', 0.0)                                           # keep the ramp in the passer's hands; k_ = real speed already k_ s before the skip leaves
+        pre = lambda x, y: [[x - s_, y - s_]] if s_ else []
+        K = self.seg([[0, 0.0], *pre(first, M['p12.release']), [first, M['p12.release']], [first + p12, M['p12.catch']],                      # passes at real speed
+                      *([[first + p12 + s_, M['p12.catch'] + s_]] if s_ else []),
+                      *pre(cut - g_ - p23, M['p23.release']), [cut - g_ - p23, M['p23.release']], [cut - g_, M['p23.catch']], [cut, M['cut4.start']],
+                      [drop, Dp], [f0, F], [f1, F + 0.0005], *([[rel - k_, M['skip.release'] - k_]] if k_ else []), [rel, M['skip.release']], [d, M['skip.release'] + d - rel]])
         self.read_K, self.rel, self.f0, self.f1 = K, rel, f0, f1
         cc = lambda t: clip_at(K, t)
         # the faint 1-3-1: the cross of the five defenders (point - middle - baseline, wing - middle - wing), out on the first pass
@@ -220,9 +225,10 @@ class Reel(V1.Reel):
             out.append('finish: the shot ends before the net has moved')
         for k in ('read', 'finish', 'replay'):                                 # passes and shots at real speed; slow motion never under 0.25 x; never faster than real
             K = self.shots[self.at[k]]['time']
-            for (x0, y0), (x1, y1) in zip(K, K[1:]):
+            for j, ((x0, y0), (x1, y1)) in enumerate(zip(K, K[1:])):
                 v = (y1 - y0) / max(1e-6, x1 - x0)
-                if 0.01 < v < 0.25:
+                after_freeze = j > 0 and (K[j][1] - K[j - 1][1]) / max(1e-6, K[j][0] - K[j - 1][0]) < 0.01
+                if 0.01 < v < 0.25 and not after_freeze:                        # the ramp out of a freeze is not slow motion (the curve eases it)
                     out.append(f'{k}: slow motion {v:.2f} x under 0.25 x ({x0:.2f}-{x1:.2f} s)')
                 if v > 1.02:
                     out.append(f'{k}: time runs {v:.2f} x faster than real ({x0:.2f}-{x1:.2f} s)')
@@ -242,6 +248,17 @@ class Reel(V1.Reel):
                     out.append(f'subtitle line of {n} words (brief: 3-6): {line!r}')
             if q['text'].count('\n') > 1:
                 out.append(f"subtitle of more than 2 lines: {q['text']!r}")
+        for k in ('read', 'finish'):                                           # the curve the renderer draws (tactical21.play_at), not only its keys: every pass and the shot at 1.00 x
+            K = self.shots[self.at[k]]['time']
+            for a0, a1, name in ((M['p12.release'], M['p12.catch'], 'first pass'), (M['p23.release'], M['p23.catch'], 'corner pass'), (M['skip.release'], M['skip.catch'], 'skip'),
+                                 (M['three.release'], b.make, 'shot')):
+                c0, c1 = clip_at(K, a0), clip_at(K, a1)
+                if c1 - c0 < 0.05 or c0 >= K[-1][0] - 1e-3:
+                    continue
+                n = max(2, int((c1 - c0) * FPS))
+                v = [(play_at(K, c0 + (i + 1) * (c1 - c0) / n) - play_at(K, c0 + i * (c1 - c0) / n)) / ((c1 - c0) / n) for i in range(n)]
+                if min(v) < 0.97 or max(v) > 1.03:
+                    out.append(f'{k}: the {name} is drawn at {min(v):.2f}-{max(v):.2f} x (the renderer\'s curve; brief: real speed)')
         total = self.cut['last'] / FPS
         if not 21.0 <= total <= 27.0:
             out.append(f'length {total:.2f} s (brief: 21-27 s)')

@@ -26,17 +26,17 @@
  "cut": {
   "hook": 0,
   "read": 48,
-  "finish": 400,
+  "finish": 398,
   "replay": 490,
   "last": 712
  },
  "hook_from": 3.7,
- "first_pass": 1.6,
+ "first_pass": 1.5,
  "drop_at": 2.9,
- "freeze": 3.4,
+ "freeze": 3.35,
  "drop_to": 3.9,
  "skip_lead": 0.15,
- "resume": 0.25,
+ "resume": 0.35,
  "room_max": 1.8,
  "calm_k": 0.6,
  "push": 0.003,
@@ -191,5 +191,8 @@
   0.15,
   0.215,
   0.3
- ]
+ ],
+ "pass_soft": 0.08,
+ "cut_after_catch": 0.1,
+ "skip_soft": 0.1
 }
