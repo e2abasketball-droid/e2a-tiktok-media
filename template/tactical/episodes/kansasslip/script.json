@@ -1,0 +1,31 @@
+{
+ "episode": "E2A_ZB_06_Kansas_Slip",
+ "flow": "continuous",
+ "owner_script": "exact English voice-over of the owner brief E2A_ZB_06_Kansas_Slip.txt (1 Jan 2027): do not change a word",
+ "lines": [
+  [
+   "tag:energetic, confident, punchy start",
+   "This screen works because Four leaves early."
+  ],
+  [
+   "tag:quick, direct",
+   "Three takes one dribble and gives it back."
+  ],
+  [
+   "tag:measured, controlled emphasis",
+   "Five screens the middle defender."
+  ],
+  [
+   "tag:building intensity",
+   "Four slips straight down the lane."
+  ],
+  [
+   "tag!building suspense, then emphatic teaching",
+   "Now the low defender has a choice."
+  ],
+  [
+   "tag:emphatic teaching, stress the read",
+   "Stay with the shooter and give up the layup, or help and leave the corner open."
+  ]
+ ]
+}

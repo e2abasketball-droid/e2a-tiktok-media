@@ -27,7 +27,7 @@ Coverage dictionary (scenario spec, key "coverage"):
                               short with a hand up: he never runs into the space where the shooter has to land
   reaction      0.18          base reaction (s)
   braking       {'help': 5.6, 'closeout': 5.4}   m/s^2 of the stop (defaults 3.7 and 3.1: long, soft stops). Higher = he RUNS until the last
-                              metre and stops on two feet
+                              metre and stops on two feet. Opt-in 'on_ball' (zone23 only, default 3.8): the stop of the zone man who closes out on the ball
   meet          0.2           the helper picks one spot on the line of the drive where he is set this many seconds before the ball comes and
                               stops there with two feet (default: he keeps walking with the ball)
   rotate        'x-out'       after a kick to the helper's man: next man to the ball, helper to the other shooter, the rest stay (default: the
@@ -39,6 +39,9 @@ Coverage dictionary (scenario spec, key "coverage"):
   rim           {'X5': {'at': 'feed.release', 'watch': 'O3', 'gap': 1.2, 'speed': 4.4}}   opt-in (short roll V002): from `at` (resolved by scenario.py) the
                               man leaves his roller to the tagger and rotates to the rim on the cutter's line: a spot `gap` m from the hoop toward `watch` (never closer than `stop`, 1.1 m, to him),
                               running at most `speed` m/s, braking on two feet; then he contests the finish (after_shot). `hold` s first he sits in his drop (no closeout on the roller)
+  hesitate      {'X4': {'at': 'slip.start', 'watch': 'O4', 'home': 'O2', 'step': 0.9, 'dur': 0.5, 'gap': 1.5}}   opt-in (zone23, Kansas slip 1 Jan 2027): the low man is torn
+                              between the cutter and his shooter. From `at` (resolved by scenario.py) + his reaction he takes `step` m toward `watch` in `dur` s (a stunt,
+                              slide speed), then goes back to `home` and stays `gap` m off him on the basket side: he never steps up to the ball. Without it the zone is unchanged
   flyby         {'X2': {'at': 'fake.start', 'dur': 0.55, 'past': 1.7, 'land': 0.6}}   opt-in: the closing defender BITES on the shot fake: from `at`
                               (seconds or a mark, resolved by scenario.py) for `dur` s he sprints through the shooter's spot and ends `past` m beyond
                               it and `side` m (0.8) to his baseline side (around the body, never through it), then needs `land` s to stop and turn before he can chase again
@@ -288,6 +291,7 @@ class Defence:
         self.free_k = self.from_ = None                 # zone212: step at which the ball came off the screens with nobody on it; spot the man who steps out left
         self.rim_k = None                               # zone212: step at which the ball gets to the rim
         self.lane_k = None                              # zone23 high-post reads: step at which the ball is caught in the lane
+        self.hes0 = {}                                  # zone23 hesitate (opt-in): where the torn low man started his stunt
         self.meet, self.lost_k = None, {}               # spot of a helper who stops the drive; defender -> step at which a blind screen hit him
 
     # ---- perception
@@ -769,6 +773,16 @@ class Defence:
         # under the rim, a `late` man waits that many seconds more. Before the catch every read of the play is one and the same play
         caught = lane and fl is None and self.lane_k is not None and k >= self.lane_k
         stay = set(cov.get('stay', ())) if caught else set()
+        torn = {x for x, h in cov.get('hesitate', {}).items() if isinstance(h.get('at'), (int, float)) and k * DT >= h['at'] + self.react[x]}
+        if d in torn:                                                 # opt-in: the low man torn between the cutter and his shooter (stunt, then home)
+            h = cov['hesitate'][d]
+            self.hes0.setdefault(d, self.pos[d])
+            if k * DT < h['at'] + self.react[d] + h.get('dur', 0.5):
+                W, _ = self.see(h['watch'], k, d)
+                return self.hes0[d] + unit(W - self.hes0[d]) * h.get('step', 0.9), 0j, V_SLIDE, 5.5, 'stunt', 0.08
+            Q, VQ = self.see(h['home'], k, d)
+            return Q + unit(HOOP - Q) * h.get('gap', 1.5), VQ * 0.5, V_RUN, 5.0, 'recover', 0.12
+        stay |= torn
         ids = [x for x in self.ids if x not in stay] or self.ids
         ball_x = min(ids, key=lambda x: (0.75 * abs(self.pos[x] - G) + goal(x) if lane else 0.0) + (0.25 if lane else 1.0) * abs(spots[x] - B)
                      - (2.2 if post and x == 'X5' else 0.0))
@@ -800,7 +814,7 @@ class Defence:
             if fl is not None:
                 return T2, 0j, V_SPRINT, 3.6, 'closeout', 0.05
             far = abs(self.pos[d] - T2) > 0.6
-            return T2, VB * 0.9, V_SPRINT if far else V_SLIDE, 3.8 if far else 5.0, 'closeout' if far else 'on-ball', 0.15
+            return T2, VB * 0.9, V_SPRINT if far else V_SLIDE, cov.get('braking', {}).get('on_ball', 3.8) if far else 5.0, 'closeout' if far else 'on-ball', 0.15   # on_ball: opt-in (Kansas slip, 1 Jan 2027)
         if high:
             if flash is not None:
                 T += (flash + unit(HOOP - flash) * 0.8 - T) * 0.40

@@ -1,0 +1,297 @@
+{
+ "id": "gev2-kslip",
+ "title": "Kansas slip vs 2-3 zone (Zone Busters 06): Four fakes the screen on X2 and slips down the right lane line, Five pins the middle man, the low man is torn between the slip and the corner",
+ "concept": "zone-slip",
+ "teaches": "Against a 2-3 zone a screen that is never set beats the zone: the high screener leaves before contact and slips down the lane while Five holds the middle defender; the low man must choose between the layup and the corner three.",
+ "target": "Fake the screen, slip, read the corner",
+ "duration": 8.6,
+ "ball": "O1",
+ "live": false,
+ "hands": {
+  "O1": "R",
+  "O3": "R"
+ },
+ "offence": {
+  "O1": {
+   "at": [
+    0.35,
+    8.85
+   ],
+   "role": "Point guard, top"
+  },
+  "O2": {
+   "at": [
+    -6.7,
+    1.3
+   ],
+   "role": "Right corner shooter"
+  },
+  "O3": {
+   "at": [
+    5.3,
+    6.55
+   ],
+   "role": "Left wing"
+  },
+  "O4": {
+   "at": [
+    -2.75,
+    6.1
+   ],
+   "role": "Right elbow: fakes the screen on X2, slips"
+  },
+  "O5": {
+   "at": [
+    2.85,
+    1.25
+   ],
+   "role": "Big on the left block: screens the middle man X5"
+  }
+ },
+ "defence": {
+  "X1": {
+   "guards": "O3",
+   "role": "Top of the zone, left: takes the wing"
+  },
+  "X2": {
+   "guards": "O1",
+   "role": "Top of the zone, right"
+  },
+  "X3": {
+   "guards": "O3",
+   "role": "Low, left: protects the baseline"
+  },
+  "X4": {
+   "guards": "O2",
+   "role": "Low, right: torn between the slip and the corner"
+  },
+  "X5": {
+   "guards": "O5",
+   "role": "Middle of the zone: screened by Five"
+  }
+ },
+ "coverage": {
+  "scheme": "zone23",
+  "pin": {
+   "X5": 2.2
+  },
+  "delay": {
+   "X2": 0.25,
+   "X5": 0.32
+  },
+  "hesitate": {
+   "X4": {
+    "at": "feed.release+0.1",
+    "watch": "O4",
+    "home": "O2",
+    "step": 0.5,
+    "dur": 0.55,
+    "gap": 1.6
+   }
+  },
+  "braking": {
+   "on_ball": 2.6
+  }
+ },
+ "actions": [
+  {
+   "id": "look",
+   "who": "O1",
+   "do": "dribble",
+   "start": 0.05,
+   "path": [
+    [
+     0.75,
+     8.72
+    ],
+    [
+     0.5,
+     8.98
+    ]
+   ],
+   "pace": 0.55
+  },
+  {
+   "id": "entry",
+   "do": "pass",
+   "from": "O1",
+   "to": "O3",
+   "style": "chest",
+   "start": "look.end+0.05"
+  },
+  {
+   "id": "slide",
+   "who": "O1",
+   "do": "space",
+   "start": "entry.release+0.25",
+   "path": [
+    [
+     -0.7,
+     8.85
+    ],
+    [
+     -1.75,
+     8.62
+    ]
+   ],
+   "pace": 2.0
+  },
+  {
+   "id": "bounce",
+   "who": "O3",
+   "do": "dribble",
+   "start": "entry.catch+0.3",
+   "path": [
+    [
+     4.5,
+     7.0
+    ]
+   ],
+   "pace": 3.0
+  },
+  {
+   "id": "back",
+   "do": "pass",
+   "from": "O3",
+   "to": "O1",
+   "style": "chest",
+   "start": "bounce.end+0.06"
+  },
+  {
+   "id": "fake",
+   "who": "O4",
+   "do": "screen",
+   "kind": "flare",
+   "on": "X2",
+   "for": "O1",
+   "spot": [
+    -0.45,
+    6.95
+   ],
+   "start": "entry.release+0.47",
+   "leave": "slip.start",
+   "set": "back.release-0.02"
+  },
+  {
+   "id": "pin",
+   "who": "O5",
+   "do": "screen",
+   "kind": "back",
+   "on": "X5",
+   "for": "O4",
+   "spot": [
+    0.6,
+    2.3
+   ],
+   "via": [
+    [
+     1.6,
+     1.1,
+     3.6
+    ]
+   ],
+   "start": "back.release-0.85",
+   "set": "back.release+0.25",
+   "leave": "finish.release+0.1",
+   "pace": 4.4
+  },
+  {
+   "id": "slip",
+   "who": "O4",
+   "do": "cut",
+   "start": "back.release+0.2",
+   "path": [
+    [
+     -1.25,
+     6.2,
+     4.2
+    ],
+    [
+     -1.95,
+     5.0,
+     5.0
+    ],
+    [
+     -1.9,
+     3.6,
+     4.6,
+     "catch"
+    ]
+   ],
+   "pace": 5.0,
+   "rise": {}
+  },
+  {
+   "id": "feed",
+   "do": "pass",
+   "from": "O1",
+   "to": "O4",
+   "style": "chest",
+   "catch": "slip.catch"
+  },
+  {
+   "id": "finish",
+   "who": "O4",
+   "do": "layup",
+   "start": "slip.rise",
+   "flight": 0.52
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "entry.release",
+    "entry.catch",
+    "bounce.start",
+    "back.release",
+    "slip.start",
+    "back.catch",
+    "feed.release",
+    "feed.catch",
+    "finish.release"
+   ],
+   "says": "wing pass, one dribble and back, the slip, the feed, the layup"
+  },
+  {
+   "screen": "O5",
+   "says": "Five's screen on the middle man is legal and it hits him"
+  },
+  {
+   "open": "O4",
+   "at": "feed.catch",
+   "min": 1.2,
+   "says": "the slipper catches on the move with room"
+  },
+  {
+   "open": "O2",
+   "at": "feed.catch",
+   "min": 1.5,
+   "says": "the corner stays a real option"
+  }
+ ],
+ "key_moments": {
+  "ENTRY": "entry.release",
+  "DRIBBLE": "bounce.start",
+  "BACK": "back.release",
+  "PIN": "contact.pin",
+  "SLIP": "slip.start",
+  "DECISION": "feed.catch",
+  "FINISH": "finish.release",
+  "LOOK": "look.start"
+ },
+ "camera": {
+  "shot": "high behind half court, basket up, the ten players in frame",
+  "focus": "X4"
+ },
+ "options": [
+  {
+   "if": "the low man helps on the slip",
+   "then": "Four kicks to Two in the right corner"
+  }
+ ],
+ "mistakes": [
+  "Four waits for the contact and the zone closes",
+  "Five drifts and the middle man steps up",
+  "Four stops in the lane instead of catching on the move"
+ ]
+}
