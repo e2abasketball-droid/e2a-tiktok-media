@@ -1,0 +1,337 @@
+{
+ "id": "gev2-zb09",
+ "title": "Zone Busters 09: corner high-low vs a 3-2 zone (shot fake, drop behind, bounce feed)",
+ "concept": "corner-high-low-vs-32",
+ "teaches": "Send the ball to the corner against a 3-2: the low defender has to run out. The post drops behind him to the block; the corner sells the shot and bounces it inside before the middle man can rotate down.",
+ "target": "Corner entry, drop behind the low defender, shot fake, bounce feed, finish off the glass",
+ "duration": 8.6,
+ "ball": "O1",
+ "live": true,
+ "offence": {
+  "O1": {
+   "at": [
+    2.45,
+    8.45
+   ],
+   "role": "Point guard, top left"
+  },
+  "O2": {
+   "at": [
+    -2.45,
+    8.45
+   ],
+   "role": "Guard, top right"
+  },
+  "O3": {
+   "at": [
+    -6.85,
+    1.3
+   ],
+   "role": "Right corner: shot fake and bounce feed"
+  },
+  "O4": {
+   "at": [
+    2.75,
+    3.6
+   ],
+   "role": "Left mid-post: holds the weak-side low defender"
+  },
+  "O5": {
+   "at": [
+    -2.75,
+    3.6
+   ],
+   "role": "Right mid-post: drops behind the low defender to the block"
+  }
+ },
+ "defence": {
+  "X1": {
+   "guards": "O1",
+   "role": "Top left of the 3-2"
+  },
+  "X2": {
+   "guards": "O5",
+   "role": "Middle of the 3-2 (free-throw area): the central rotation"
+  },
+  "X3": {
+   "guards": "O2",
+   "role": "Top right of the 3-2"
+  },
+  "X4": {
+   "guards": "O4",
+   "role": "Low left: held by 4"
+  },
+  "X5": {
+   "guards": "O3",
+   "role": "Low right: runs out to the corner"
+  }
+ },
+ "coverage": {
+  "scheme": "zone32",
+  "closeout": {
+   "X5": 1.2
+  },
+  "bite32": {
+   "X5": {
+    "at": [
+     "fake1.start",
+     "fake2.start"
+    ],
+    "dur": 0.34,
+    "land": 0.36,
+    "lunge": 0.15
+   }
+  },
+  "shade32": {
+   "X5": 0.32
+  },
+  "rotate32": {
+   "X2": {
+    "at": "feed.release",
+    "gap": 0.85
+   }
+  }
+ },
+ "actions": [
+  {
+   "id": "present",
+   "who": "O2",
+   "do": "space",
+   "start": 0.05,
+   "path": [
+    [
+     -3.0,
+     8.2
+    ]
+   ],
+   "pace": 2.2
+  },
+  {
+   "id": "entry",
+   "do": "pass",
+   "from": "O1",
+   "to": "O2",
+   "style": "chest",
+   "start": 0.35
+  },
+  {
+   "id": "lift",
+   "who": "O1",
+   "do": "space",
+   "start": "entry.release+0.3",
+   "path": [
+    [
+     1.3,
+     8.75
+    ]
+   ],
+   "pace": 2.6
+  },
+  {
+   "id": "corner",
+   "do": "pass",
+   "from": "O2",
+   "to": "O3",
+   "style": "chest",
+   "start": "entry.catch+0.55"
+  },
+  {
+   "id": "fill",
+   "who": "O2",
+   "do": "space",
+   "start": "corner.release+0.3",
+   "path": [
+    [
+     -4.4,
+     7.3
+    ]
+   ],
+   "pace": 2.8
+  },
+  {
+   "id": "hold4",
+   "who": "O4",
+   "do": "space",
+   "start": "corner.release+0.1",
+   "path": [
+    [
+     2.6,
+     2.6
+    ],
+    [
+     2.45,
+     2.1
+    ]
+   ],
+   "pace": 2.6
+  },
+  {
+   "id": "fake1",
+   "who": "O3",
+   "do": "fake",
+   "start": "corner.catch+0.8",
+   "dur": 0.42
+  },
+  {
+   "id": "drop",
+   "who": "O5",
+   "do": "cut",
+   "start": "fake1.start+0.12",
+   "path": [
+    [
+     -3.0,
+     3.05
+    ],
+    [
+     -2.9,
+     2.55
+    ]
+   ],
+   "pace": 2.6
+  },
+  {
+   "id": "fake2",
+   "who": "O3",
+   "do": "fake",
+   "start": "drop.end+0.4",
+   "dur": 0.4
+  },
+  {
+   "id": "power",
+   "who": "O5",
+   "do": "cut",
+   "start": "fake2.end+0.24",
+   "path": [
+    [
+     -2.55,
+     2.25,
+     1.6,
+     "catch"
+    ]
+   ],
+   "pace": 1.8,
+   "rise": {
+    "speed": 1.8,
+    "at": 1.05,
+    "out": 0.6,
+    "bend": -10.0,
+    "curve": 0.0
+   }
+  },
+  {
+   "id": "hands",
+   "who": "O5",
+   "do": "target",
+   "start": "drop.end+0.15",
+   "end": "power.catch-0.5"
+  },
+  {
+   "id": "feed",
+   "do": "pass",
+   "from": "O3",
+   "to": "O5",
+   "style": "bounce",
+   "catch": "power.catch"
+  },
+  {
+   "id": "finish",
+   "who": "O5",
+   "do": "layup",
+   "start": "power.rise",
+   "flight": 0.49,
+   "prefer": "glass"
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "entry.release",
+    "entry.catch",
+    "corner.release",
+    "corner.catch",
+    "fake1.start",
+    "drop.start",
+    "drop.end",
+    "fake2.start",
+    "fake2.end",
+    "feed.release",
+    "feed.catch",
+    "finish.release"
+   ],
+   "says": "entry, corner, fake, drop, fake, bounce feed, finish"
+  },
+  {
+   "near": [
+    "X3",
+    "O2"
+   ],
+   "at": "corner.release",
+   "max": 2.2,
+   "says": "the top man of the 3-2 has gone out to the ball"
+  },
+  {
+   "near": [
+    "X5",
+    "O3"
+   ],
+   "at": "fake1.start",
+   "max": 2.2,
+   "says": "the low defender has run out to the corner"
+  },
+  {
+   "who": "X5",
+   "does": "bites",
+   "says": "the low defender bites on the shot fake"
+  },
+  {
+   "open": "O5",
+   "at": "feed.catch",
+   "min": 1.3,
+   "says": "the post catches behind the defender who ran out"
+  },
+  {
+   "who": "X2",
+   "does": "rotates",
+   "says": "the middle man rotates down once the pass is thrown"
+  },
+  {
+   "near": [
+    "X2",
+    "O5"
+   ],
+   "at": "finish.release",
+   "min": 0.7,
+   "max": 2.0,
+   "says": "the help arrives one step late"
+  }
+ ],
+ "options": [
+  {
+   "if": "the low defender runs out",
+   "then": "drop behind him and bounce it inside"
+  },
+  {
+   "if": "the low defender stays",
+   "then": "the corner three"
+  }
+ ],
+ "key_moments": {
+  "ENTRY": "entry.release",
+  "CORNER": "corner.catch",
+  "RUN_OUT": "out.X5",
+  "SHOT_FAKE": "fake1.start",
+  "DROP": "drop.start",
+  "SELL": "fake2.start",
+  "FEED": "feed.release",
+  "CATCH": "feed.catch",
+  "FINISH": "finish.release"
+ },
+ "camera": {
+  "shot": "high behind half court, basket up, the five zone defenders in frame",
+  "focus": "X5"
+ },
+ "mistakes": [
+  "Passing before the low defender commits",
+  "The post drops too early and brings his defender with him"
+ ]
+}

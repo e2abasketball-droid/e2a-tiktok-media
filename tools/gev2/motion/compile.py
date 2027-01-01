@@ -237,8 +237,9 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 qc, hips, con = BH.pass_body(rig, qc, hips, con, q.sc, int(round(t0 * FPS)), to.root[min(n - 1, int(round(t0 * FPS)) + 24)])
         held = [(int(round(t[0] * FPS)), int(round(t[1] * FPS))) for t in q.held]
         still = [(a + 9, max([b - 6] + [c + SC.HOLD for _, c in struck if a <= c <= b + 6])) for a, b in q.sets]
+        hold_w = [(int(round(a * FPS)), int(round(b * FPS))) for a, b in (play.get('holdStill') or {}).get(pid, ())]      # opt-in (ZB-09): a holder who fakes keeps his feet (no shuffle, no relanded pivot)
         soft = np.zeros((n, 2), int)
-        lock = lambda x, y, c=None: footlock(rig, x, y, con if c is None else c, q.sc, widen=np.maximum(np.maximum(np.maximum(sm(scr0), probe), wide), 0.55 * waits), held=held, return_dbg=True, still=still, stride=GD.stride(q, hands_off), soft=soft)      # noqa: E731
+        lock = lambda x, y, c=None: footlock(rig, x, y, con if c is None else c, q.sc, widen=np.maximum(np.maximum(np.maximum(sm(scr0), probe), wide), 0.55 * waits), held=held, return_dbg=True, still=still, stride=GD.stride(q, hands_off), soft=soft, hold=hold_w)      # noqa: E731
         meets = [SC.Meet(rig, qc, hips, q.sc, pid, M2[scr], c) for scr, c in q.hits if scr in M2]          # the screener is finished: the skins of the two meet
         for m in meets:
             for _ in range(4):
@@ -274,6 +275,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
         two = q.holdb & (q.dist33.max(1) < 0.35)
         wa = np.maximum(wa, gauss(np.repeat(two[:, None].astype(float), 2, 1), 4))
         wa = np.maximum(wa, gauss(np.repeat(q.contest[:, None].astype(float), 2, 1), 5))
+        if q.target.any():                                              # opt-in (only plays with 'crash' actions, ZB-09): the target hands of the V3.3 bake
+            wa = np.maximum(wa, gauss(np.repeat(q.target[:, None].astype(float), 2, 1), 6))
         for k, sgn in ((0, -1), (1, 1)):
             wa[:, k] = np.maximum(wa[:, k], gauss((q.dribble & (q.hand33 == sgn)).astype(float)[:, None], 4)[:, 0])
         wa = np.clip(np.maximum(wa, full[:, None]), 0, 1)

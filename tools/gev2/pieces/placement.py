@@ -35,6 +35,12 @@ W, H, CELL = 1080, 1920, 6
 GW, GH = W // CELL, H // CELL
 ANTON = json.load(open(os.path.join(TPL, 'src', 'gev2', 'edit', 'anton-outlines.json')))
 SAFE = dict(x0=0.0667 * W, y0=0.12 * H, x1=W - 0.0667 * W, y1=H - 0.2 * H, xLow=W - 0.12 * W)       # edit/design.ts FORMATS.reel
+
+
+def use_safe(e):
+    """opt-in (ZB-09): an edit's own `safe` (shares of the frame, as edit/Edit.tsx reads it) over the format's"""
+    s = {'top': 0.12, 'bottom': 0.2, 'left': 0.0667, 'right': 0.0667, 'rightLow': 0.12, **(e.get('safe') or {})}
+    SAFE.update(x0=s['left'] * W, y0=s['top'] * H, x1=W - s['right'] * W, y1=H - s['bottom'] * H, xLow=W - s['rightLow'] * W)
 SUB_SIZE, SUB_LINE = 50, 1.24                                                                       # edit/design.ts TYPE.sub, titles.tsx Subtitles
 
 
@@ -291,6 +297,7 @@ if __name__ == '__main__':
     ap.add_argument('--report')
     ap.add_argument('--audit', action='store_true', help='only check an edit: title boxes against players, ball, basket and painters, every frame')
     o = ap.parse_args()
+    use_safe(json.load(open(o.edit)))
     if o.audit:
         c = audit(o.edit)
         print(json.dumps({'conflicts': len(c), 'first': c[:20]}, ensure_ascii=False, indent=1))

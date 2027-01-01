@@ -16,7 +16,7 @@ import {applyCam, camAt, timeAt} from '../World';
 import {Compositor} from './compositor';
 import type {EditShot, LayerCtx, ShotData} from './ctx';
 import {makeShot, safeRect} from './ctx';
-import type {FormatName} from './design';
+import type {FormatName, Safe} from './design';
 import {DUR, FORMATS, go, INK} from './design';
 import {fitShot} from './fit';
 import {LAYERS} from './layers';
@@ -30,7 +30,8 @@ export type EditLayer = {type: string; t0?: number; t1?: number; /** index of th
 export type EditAudio = {src: string; from?: number; gainDb?: number; fadeIn?: number; fadeOut?: number};
 export type EditSpec = {format?: FormatName; fps?: number; /** tier of all shots that do not name one */ tier?: EditShot['tier']; shots: EditShot[]; cuts?: Cut[]; layers?: EditLayer[]; audio?: EditAudio | EditAudio[];
   /** size factor of the whole piece, layout unchanged: 0.5 = quick check at 540 x 960, about three times faster than full size */ px?: number;
-  /** draw the safe area (check only) */ guides?: boolean};
+  /** draw the safe area (check only) */ guides?: boolean;
+  /** opt-in (ZB-09): shares of the frame that text must leave free, over the format's own (e.g. {right: 0.15, rightLow: 0.15}) */ safe?: Partial<Safe>};
 
 const url = (s: string) => (/^(https?:|data:)/.test(s) ? s : staticFile(s));
 const json = <T,>(v: T | string | undefined): Promise<T | undefined> => (typeof v === 'string' ? fetch(url(v)).then((r) => { if (!r.ok) throw new Error(`gev2 edit: ${v} -> HTTP ${r.status}`); return r.json() as Promise<T>; }) : Promise.resolve(v));
@@ -85,7 +86,7 @@ const loadAll = async (e: EditSpec, shots: EditShot[], bus: Bus, W: number, H: n
   const data = await Promise.all(shots.map(async (spec): Promise<ShotData> => {
     const [anim, play, intel] = await Promise.all([loadAnim(spec.anim), json<Play>(spec.play), json<Intel>(spec.intel)]);
     const d = {spec, anim, play, intel};
-    return {...d, spec: fitShot(d, W, H, safeRect(W, H, FORMATS[e.format ?? 'reel'].safe))};
+    return {...d, spec: fitShot(d, W, H, safeRect(W, H, {...FORMATS[e.format ?? 'reel'].safe, ...(e.safe ?? {})}))};
   }));
   const L = new THREE.TextureLoader(), jobs: Promise<unknown>[] = [document.fonts.load('400 100px Anton', 'E2A 0123456789'), document.fonts.load('600 40px Inter', 'E2A'), document.fonts.load('800 40px Inter', 'E2A')];
   const raw = (t: THREE.Texture) => { t.colorSpace = THREE.NoColorSpace; t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; };
@@ -189,7 +190,7 @@ export const Gev2Edit: React.FC<EditSpec> = (e) => {
   React.useEffect(() => { let on = true; loadAll(e, shots, bus, W, H).then((d) => { if (on) setData(d); }, (x) => { throw x; }); return () => { on = false; }; }, [shots, bus]);
   React.useEffect(() => { if (data) continueRender(h); }, [data, h]);
   const hand = React.useMemo(() => tl.slots.map((s) => (pic: HTMLCanvasElement | HTMLImageElement, f: number) => bus.put(s.i, s.from + f, pic)), [tl, bus]);
-  const F = FORMATS[e.format ?? 'reel'], safe = safeRect(F.w, F.h, F.safe), tr = transAt(tl, frame);
+  const F = FORMATS[e.format ?? 'reel'], safe = safeRect(F.w, F.h, {...F.safe, ...(e.safe ?? {})}), tr = transAt(tl, frame);
   // V3 two passes (opt-in): pass 'overlay' = only the layers, on a transparent picture (PNG frames), to lay over a 'plate' render of the same edit without
   // layers: a new title then costs seconds instead of a new 3D render (tools/gev2/pieces/overlay.sh)
   const only = (e as any).pass === 'overlay';

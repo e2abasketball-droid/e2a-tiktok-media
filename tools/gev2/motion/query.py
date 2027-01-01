@@ -107,6 +107,7 @@ def build_queries(play, base):
         q.screen = np.array([q.act('screen', t) or q.act('screen', t + 0.45) for t in T])      # he arrives wide, he does not widen afterwards
         q.stance = np.array([q.act('stance', t) for t in T])
         q.contest = np.array([q.act('contest', t) for t in T])
+        q.target = np.array([q.act('crash', t) for t in T])           # opt-in (ZB-09 scenario 'target'): a post man's hands up, the V3.3 arms are kept
         for r in q.react:                       # the reaction to a shot is planned (behave.py): no V3.3 contest arms there
             q.contest[max(0, r['f0'] - 60):r['f0'] + 60] = False
         q.over = T > end + 0.5 if end > 0 else np.zeros(n, bool)

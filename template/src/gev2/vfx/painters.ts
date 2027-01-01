@@ -463,5 +463,17 @@ registerPainter('decisionTree', (g, c, a) => {
 });
 /** {at, text, size?, dx?, dy?}: word or number on the floor (words that need a quiet place: spec.labels, vfx/labels.ts) */
 registerPainter('floorWord', (g, c, a) => { const p = pt(c, a.at); floorWord(g, c, a.text, p[0] + (a.dx ?? 0), p[1] + (a.dy ?? 0), a.size ?? 0.42, a.color ?? c.pal[(a.role ?? 'ink') as Role], a.yaw ?? c.yaw, c.ink); });
+/** opt-in (ZB-09, 1 Jan 2027): the shape of a zone as a coach draws it, live and faint: one line per row through the feet of its defenders (3-2 = [[X1, X2, X3], [X4, X5]])
+ *  and a soft pool under each of them; {rows, a?, w?} */
+registerPainter('zoneShape', (g, c, a) => {
+  const on = easeOut(c.since / D), ice = col(c, a, 'defence'), A = g.globalAlpha;
+  g.globalAlpha = A * (a.a ?? 0.6) * clamp(on * 1.4);
+  for (const row of (a.rows ?? []) as string[][]) {
+    const P = row.map((id) => c.foot(id));
+    if (P.length > 1) beam(g, edges(P, false), {color: ice, w: a.w ?? 0.05, glow: 0.5, cap: 'round'}, c.ink);
+    for (const p of P) pool(g, p[0], p[1], 0.8, ice, 0.22 * (1 - 0.5 * c.ink));
+  }
+  g.globalAlpha = A;
+});
 /** soft light pool or shade around points: {at: [..], r?, role?} */
 registerPainter('glow', (g, c, a) => { for (const q of (a.at ?? [a.id]) as any[]) { const p = pt(c, q); pool(g, p[0], p[1], a.r ?? 1.4, col(c, a, 'space'), a.a ?? 0.35); } });
