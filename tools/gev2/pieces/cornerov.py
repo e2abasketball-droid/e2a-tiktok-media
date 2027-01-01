@@ -11,7 +11,7 @@ SHOTS   hook       1.6 s, real speed: the bait pass to the corner, the bottom ma
                    out with the empty block lit (DRAW HIM OUT); he steps out on "steps out"; the screener arrives on "screens": PAUSE with the bar
         cut        closer: the cutter crosses the paint behind the screen in slow motion (CUT, solid ribbon), then real speed: the feed, the lay-up, the net
                    on the last word
-        replay     higher, same side: follow the bottom defender, pause on the decision: triangle 3-1-4 and ONE short dashed diagonal to 2 (the answer
+        replay     higher, same side: follow the bottom defender, pause on the decision: triangle 3-1-4 and ONE dashed diagonal to 2, drawn on the decision frame only (the answer
                    when the far low man comes early)
         ask        the hook's first picture, frozen: the question on screen, not voiced; the reel loops into the hook (same camera, same play second)
 RULES   gold = attacker who matters, ice = defence, white dashes = passes, solid ribbon = cuts, bar = screen; never more than two graphics at once (titles
@@ -210,7 +210,7 @@ class Reel(V1.Reel):
                  calm=[self.calm([c['cutter'], c['screener'], c['screened']], 0.0, xf - t0, 0.45)], look='tactical', allow=['line', 'angle', 'flight', 'replay', 'speed'],
                  again='closer, the clock goes on: the cut and the basket')
 
-    # ---- 5 the replay, higher and on the same side: follow the bottom defender, pause on the decision: triangle 3-1-4, the short diagonal to 2
+    # ---- 5 the replay, higher and on the same side: follow the bottom defender, pause on the decision: triangle 3-1-4, the diagonal to 2 (decision frame only)
     def replay(self):
         b, c, d, t0 = self.b, self.c, self.d('replay'), self.t('replay')
         r = self.S.get('replay', {})
@@ -224,10 +224,12 @@ class Reel(V1.Reel):
         tri = [self.pos(c['wing'], dec), self.pos(c['passer'], dec), self.pos(c['cutter'], dec)]
         fl = [self.ring([c['drawn']], 'helper', 0.05, x1 - 0.12, 0.25, 0.2),
               {'painter': 'zone', 'args': {'poly': tri, 'color': GOLD, 'fill': 0.22, 'width': 0.07}, 'clip': [round(x1 - 0.02, 3), round(x1 + hold + 0.12, 3)], 'in': 0.25, 'out': 0.25, 'beat': 'read'},
-              {'painter': 'pass', 'args': {'a': c['passer'], 'b': c['weak'], 'color': WHITE, 'width': 0.05, 'dash': [0.26, 0.2], 'draw': 0.3, 'progress': r.get('diagonal', 0.36)},
+              {'painter': 'pass', 'args': {'a': c['passer'], 'b': c['weak'], 'color': WHITE, 'width': 0.05, 'dash': [0.26, 0.2], 'draw': 0.3},
                'clip': [round(x1 + 0.3, 3), round(x1 + hold + 0.12, 3)], 'in': 0.15, 'out': 0.25, 'beat': 'read'}]
+        if r.get('diagonal', 1.0) < 1.0:                                           # a share of the way only (a line that stops at the screen reads as a pass to 5)
+            fl[-1]['args']['progress'] = r['diagonal']
         self.replay_t = (t0, t0 + x1)
-        self.add('replay', K, cam, 'tacticalV21', 'aerial', 'the replay from higher on the same side: follow the bottom defender out to the corner; on the decision the triangle 3-1-4 and the one short dashed diagonal to 2 if the far low man comes early',
+        self.add('replay', K, cam, 'tacticalV21', 'aerial', 'the replay from higher on the same side: follow the bottom defender out to the corner; on the decision the triangle 3-1-4 and the one dashed diagonal to 2 if the far low man comes early',
                  [{'ids': ids, 't0': r0, 't1': K[-1][1]}], floor=fl, calm=[self.calm([c['drawn'], c['screener'], c['cutter']], 0.0, d + 0.3, 0.5)], look='tactical', judge=False,
                  allow=['replay', 'line', 'angle', 'flight', 'speed'], again='the decisive seconds again, from above: the replay')
 
@@ -253,7 +255,8 @@ class Reel(V1.Reel):
              H(Ti['cut'], s(A['cut'][0]) - 0.05, s(A['cut'][1], A['cut'][1]) + 0.3, au(size=120, min=70)),
              H(Ti['ask'], t('ask') + 0.04, self.cut['end'] / FPS, au(size=96, min=60, min_dur=1.6, align=['center', 'left']))]
         r0, r1 = self.replay_t
-        L.append({'type': 'replay', 't0': round(r0 + 0.05, 3), 't1': round(min(r0 + 1.3, r1 - 0.15), 3), 'args': {'label': 'REPLAY'}})
+        at = self.S.get('replay', {}).get('label_at')                              # [x, y] shares: beside the corner mark (the default spot is under it)
+        L.append({'type': 'replay', 't0': round(r0 + 0.05, 3), 't1': round(min(r0 + 1.3, r1 - 0.15), 3), 'args': dict({'label': 'REPLAY'}, **({'x': at[0], 'y': at[1]} if at else {}))})
         m = S.get('mark')
         if m:
             L.append({'type': 'mark', 't0': m.get('t0', -1.5), 'args': m.get('args', {})})

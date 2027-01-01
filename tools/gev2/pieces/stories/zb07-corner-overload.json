@@ -43,7 +43,8 @@
   "from": 5.75,
   "hold": 0.8,
   "tail": 0.5,
-  "diagonal": 0.36
+  "diagonal": 1.0,
+  "label_at": [0.184, 0.1333]
  },
  "anchors": {
   "pass": "passes",
