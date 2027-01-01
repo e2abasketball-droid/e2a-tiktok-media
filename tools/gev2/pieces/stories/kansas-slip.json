@@ -88,8 +88,8 @@
  "end": {
   "mark_args": {
    "w": 0.12,
-   "y": 0.266,
-   "cx": 0.1267
+   "x": 0.0667,
+   "y": 0.266
   }
  },
  "script": "template/tactical/episodes/kansasslip/script.json",
