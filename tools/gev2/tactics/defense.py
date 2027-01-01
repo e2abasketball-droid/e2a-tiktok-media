@@ -39,6 +39,17 @@ Coverage dictionary (scenario spec, key "coverage"):
   rim           {'X5': {'at': 'feed.release', 'watch': 'O3', 'gap': 1.2, 'speed': 4.4}}   opt-in (short roll V002): from `at` (resolved by scenario.py) the
                               man leaves his roller to the tagger and rotates to the rim on the cutter's line: a spot `gap` m from the hoop toward `watch` (never closer than `stop`, 1.1 m, to him),
                               running at most `speed` m/s, braking on two feet; then he contests the finish (after_shot). `hold` s first he sits in his drop (no closeout on the roller)
+  seal          {'X5': {'by': 'O5', 'at': 'seal.set', 'until': 'feed.catch', 'gap': 0.74, 'slide': 0.4}}   opt-in (zone23, Zone Busters 07): from `at` (resolved by
+                              scenario.py) a well set screener has this zone man on his chest: he may slide along the screener's body (`slide` m) but never gets round it
+                              to the far side (the side of the screener away from where he stood when he was sealed); from `until` on he is free again
+  chase         {'X4': {'who': 'O4', 'at': 'cut4.start', 'delay': 0.3, 'gap': 0.9, 'speed': 5.6}}   opt-in (zone23): from `at` + his reaction + `delay` this zone man
+                              leaves his area and runs at the cutter, to a spot `gap` m from him toward the rim (he arrives late if the cut beats him)
+  hold          {'X5': {'at': [0.45, 3.35], 'from': 'wing.release', 'until': 'back.catch+0.15', 'lean': 0.3}}   opt-in (zone23): between the two marks (plus his
+                              reaction) this zone man holds that spot instead of the table spot (the middle man sits in the middle while a guard cuts through the zone),
+                              moved `lean` m toward the ball (0: he stands still)
+  zshade        {'X3': {'gap': 1.2, 'off': [0.0, 0.9], 'chop': 1.5, 'chop_at': 2.0}}   opt-in (zone23): the zone man who closes out on the ball stops `gap` m from it, moved
+                              by `off` (engine metres; +y = toward half court: a HIGH-side closeout that gives the baseline); `chop`: within `chop_at` m of that spot he brakes hard
+                              to at most `chop` m/s (chop steps: he arrives under control)
   flyby         {'X2': {'at': 'fake.start', 'dur': 0.55, 'past': 1.7, 'land': 0.6}}   opt-in: the closing defender BITES on the shot fake: from `at`
                               (seconds or a mark, resolved by scenario.py) for `dur` s he sprints through the shooter's spot and ends `past` m beyond
                               it and `side` m (0.8) to his baseline side (around the body, never through it), then needs `land` s to stop and turn before he can chase again
@@ -288,6 +299,7 @@ class Defence:
         self.free_k = self.from_ = None                 # zone212: step at which the ball came off the screens with nobody on it; spot the man who steps out left
         self.rim_k = None                               # zone212: step at which the ball gets to the rim
         self.lane_k = None                              # zone23 high-post reads: step at which the ball is caught in the lane
+        self.seal_u = {}                                # zone23 `seal`: defender -> unit vector screener -> defender when he was sealed
         self.meet, self.lost_k = None, {}               # spot of a helper who stops the drive; defender -> step at which a blind screen hit him
 
     # ---- perception
@@ -553,7 +565,7 @@ class Defence:
             B, VB = c.P[own][c.k(fl['t1'])], 0j
         man = self.man[d]
         if cov.get('scheme') == 'zone23':
-            return self.zone(d, k, own, B, VB, fl)
+            return self.sealed(d, k, self.zone(d, k, own, B, VB, fl))
         if cov.get('scheme') == 'zone212':
             return self.zone212(d, k, own, B, VB, fl)
         M, VM = self.see(man, k, d)
@@ -758,6 +770,14 @@ class Defence:
             if o and o[0] == 'O' and c.flight[k] is None and abs(c.P[o][k].real) < 2.7 and abs(c.P[o][k] - HOOP) < 4.6:
                 self.lane_k = k
         kd = max(0, k - self.rk[d])
+        hd = cov.get('hold', {}).get(d)                              # opt-in: he sits on a given spot between two marks
+        if hd and isinstance(hd.get('from'), (int, float)) and hd['from'] + self.react[d] <= k * DT < hd.get('until', 99.0) + self.react[d]:
+            H = complex(*hd['at'])                                   # `lean` m toward the ball: he still adjusts to every pass (no frozen man)
+            return H + unit(B - H) * hd.get('lean', 0.0), 0j, V_RUN, 4.8, 'zone', (0.12 if hd.get('lean') else 0.2)
+        ch = cov.get('chase', {}).get(d)                             # opt-in: he leaves his area for a cutter (late: reaction + delay after the cut starts)
+        if ch and isinstance(ch.get('at'), (int, float)) and k * DT >= ch['at'] + self.react[d] + ch.get('delay', 0.0):
+            Q, VQ = self.see(ch['who'], k, d)
+            return Q + unit(HOOP - Q) * ch.get('gap', 0.9), VQ * 0.6, ch.get('speed', V_SPRINT), ch.get('brake', 4.6), 'help', 0.06
         T = zone_spot(d, B)
         # the ball defender of the zone: the nearest one whose area holds the ball. He closes out, the others slide.
         spots = {x: zone_spot(x, B) for x in self.ids}
@@ -797,9 +817,15 @@ class Defence:
             T2 = B + unit(HOOP - B) * gap
             if high:
                 T2 += hp.get('shade', 0.0)                            # he comes from his side: the pass by his other hip stays open
+            zs = cov.get('zshade', {}).get(d)
+            if zs and not high:                                        # opt-in: a high-side closeout (the baseline is given)
+                T2 = B + unit(HOOP - B) * zs.get('gap', gap) + complex(*zs.get('off', (0.0, 0.0)))
+            chop = zs.get('chop') if zs and abs(self.pos[d] - T2) < zs.get('chop_at', 2.0) else None   # opt-in: chop steps, he arrives under control
             if fl is not None:
-                return T2, 0j, V_SPRINT, 3.6, 'closeout', 0.05
+                return T2, 0j, chop or V_SPRINT, 6.0 if chop else 3.6, 'closeout', 0.05
             far = abs(self.pos[d] - T2) > 0.6
+            if chop:
+                return T2, VB * 0.9, min(chop, V_SPRINT if far else V_SLIDE), 6.0, 'closeout' if far else 'on-ball', 0.15
             return T2, VB * 0.9, V_SPRINT if far else V_SLIDE, 3.8 if far else 5.0, 'closeout' if far else 'on-ball', 0.15
         if high:
             if flash is not None:
@@ -809,6 +835,28 @@ class Defence:
         elif flash is not None:
             T += (flash + unit(HOOP - flash) * 0.8 - T) * 0.40
         return T, VB * 0.25, V_RUN + 0.6, 4.8, 'zone', 0.28
+
+    def sealed(self, d, k, r):
+        """opt-in `seal` (zone23): a well set screener has this man on his chest. He feels the body (no reaction delay): his spot may slide along the screener
+        (`slide` m to either side) but never crosses to the far side of him. Without the key, or outside [at, until), the zone spot is returned unchanged."""
+        sl = self.cov.get('seal', {}).get(d)
+        if not sl or not isinstance(sl.get('at'), (int, float)) or not (sl['at'] <= k * DT < sl.get('until', 99.0)):
+            return r
+        T, VT, vcap, brake, mode, dead = r
+        S = self.c.P[sl['by']][k]
+        if d not in self.seal_u:
+            self.seal_u[d] = unit(self.pos[d] - S) if abs(self.pos[d] - S) > 1e-6 else 1j
+        u = self.seal_u[d]
+        rel = T - S
+        along = dot(rel, u)
+        perp = rel - u * along
+        gap = sl.get('gap', 0.74)
+        if along > gap + 0.6:                                         # his spot is well on his own side: nothing holds him
+            return r
+        lim = sl.get('slide', 0.4)
+        if abs(perp) > lim:
+            perp = unit(perp) * lim
+        return S + u * max(along, gap) + perp, self.c.V[sl['by']][k] * 0.5, min(vcap, V_SLIDE), 6.0, 'sealed', 0.06
 
     def zone212(self, d, k, own, B, VB, fl):
         """2-1-2: every man slides a little with the ball, the top man of its side takes it. Both top men get screened, so the ball is free on the wing: `out`

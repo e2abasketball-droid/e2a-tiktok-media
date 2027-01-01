@@ -1,0 +1,206 @@
+{
+ "id": "E2A-ZB-07-Corner-Overload-23",
+ "about": "E2A Zone Busters 07, Corner Overload 23 vs 2-3 (owner brief 1 Jan 2027, prompt E2A_ZB_07_Corner_Overload_23.txt): one IG reel, no trial. Play gev2-zb07 (1 passes to the wing and cuts to the same corner, the ball comes back, the bottom man steps out, 5 screens the middle man, 4 cuts behind the screen, 1 finds him for two). ONE Nathaniel take (280 cr, never regenerated), time-stretched to tempo 0.86; word times = real Scribe STT / 0.86. Graphics Engine V3, format cornerov.py.",
+ "words": "zb07-corner-overload.words.json",
+ "play": "gev2-zb07",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "numbers": {
+  "O1": 1,
+  "O2": 2,
+  "O3": 3,
+  "O4": 4,
+  "O5": 5,
+  "X1": 11,
+  "X2": 12,
+  "X3": 13,
+  "X4": 14,
+  "X5": 15
+ },
+ "len": {
+  "hook": 1.6,
+  "formation": 2.4,
+  "after_make": 0.42,
+  "ask": 2.1
+ },
+ "target": [
+  21.0,
+  27.0
+ ],
+ "hook_lead": 0.12,
+ "hook_push": 0.012,
+ "formation_from": 0.0,
+ "freeze3_after_catch": 0.2,
+ "feed_lead": 0.27,
+ "free_spot": [
+  2.65,
+  1.8
+ ],
+ "free_r": 0.85,
+ "replay": {
+  "from": 5.75,
+  "hold": 0.8,
+  "tail": 0.5,
+  "diagonal": 0.36
+ },
+ "anchors": {
+  "pass": "passes",
+  "overload": [
+   "cuts",
+   "As"
+  ],
+  "back": [
+   "back,",
+   "ball"
+  ],
+  "steps": [
+   "steps",
+   "defender"
+  ],
+  "draw_end": [
+   "steps",
+   "out."
+  ],
+  "screens": [
+   "screens"
+  ],
+  "screen_end": [
+   "Five",
+   "middle."
+  ],
+  "cut": [
+   "Four",
+   "paint"
+  ],
+  "feed": [
+   "One",
+   "up.",
+   "finds"
+  ],
+  "make": "two."
+ },
+ "cams": {
+  "hook": [
+   -55,
+   58,
+   34,
+   0.35
+  ],
+  "formation": [
+   0,
+   34,
+   30
+  ],
+  "main": [
+   20,
+   50,
+   30
+  ],
+  "near": [
+   50,
+   50,
+   30
+  ],
+  "cut": [
+   45,
+   54,
+   30
+  ],
+  "replay": [
+   45,
+   40,
+   30
+  ]
+ },
+ "titles": {
+  "overload": [
+   "*OVERLOAD*"
+  ],
+  "draw": [
+   "DRAW HIM *OUT*"
+  ],
+  "cut": [
+   "*CUT*"
+  ],
+  "ask": [
+   "WHO COVERS",
+   "THE *BLOCK* NOW?"
+  ]
+ },
+ "mark": {
+  "t0": -1.5,
+  "args": {
+   "w": 0.095,
+   "x": 0.0667,
+   "y": 0.152
+  }
+ },
+ "sound": {
+  "track": "music/cinematic/cine-05.mp3",
+  "under": 19.5,
+  "presence": [
+   0,
+   5
+  ]
+ },
+ "script": "template/tactical/episodes/zb07/script.json",
+ "subs": [
+  [
+   "That",
+   "bait.",
+   "That corner pass is bait."
+  ],
+  [
+   "One",
+   "left",
+   "One passes left"
+  ],
+  [
+   "and",
+   "corner.",
+   "and cuts to\nthe same corner."
+  ],
+  [
+   "As",
+   "as",
+   "As soon as"
+  ],
+  [
+   "the",
+   "back,",
+   "the ball comes back,"
+  ],
+  [
+   "the",
+   "out.",
+   "the bottom defender\nsteps out."
+  ],
+  [
+   "Five",
+   "middle.",
+   "Five screens the middle."
+  ],
+  [
+   "Four",
+   "paint",
+   "Four cuts\nacross the paint"
+  ],
+  [
+   "into",
+   "space",
+   "into the space"
+  ],
+  [
+   "that",
+   "up.",
+   "that just opened up."
+  ],
+  [
+   "One",
+   "two.",
+   "One finds him for two."
+  ]
+ ]
+}

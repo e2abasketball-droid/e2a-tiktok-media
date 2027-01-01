@@ -1,0 +1,356 @@
+{
+ "id": "gev2-zb07",
+ "title": "Corner Overload 23 vs 2-3: the corner pass pulls the bottom defender out, the screen on the middle man opens the block",
+ "concept": "zone-corner-overload",
+ "teaches": "Pass to the wing and cut to the same corner. The return pass to the corner makes the bottom defender step out; the centre screens the middle man, so nobody is left on the block: the weak-side big cuts behind the screen for a lay-up.",
+ "target": "Overload, draw him out, cut",
+ "duration": 10.2,
+ "ball": "O1",
+ "live": false,
+ "hands": {
+  "O1": "R",
+  "O3": "L"
+ },
+ "flags": {
+  "room": 0.78
+ },
+ "offence": {
+  "O1": {
+   "at": [
+    0.2,
+    8.9
+   ],
+   "role": "Point guard, top: passes left and cuts to the same corner"
+  },
+  "O3": {
+   "at": [
+    5.0,
+    6.9
+   ],
+   "role": "Left wing: swings the ball back to the corner"
+  },
+  "O2": {
+   "at": [
+    -5.0,
+    6.9
+   ],
+   "role": "Right wing: keeps the width (skip option)"
+  },
+  "O5": {
+   "at": [
+    0.8,
+    2.75
+   ],
+   "role": "Centre, low post in the middle: steps to the ball side, then screens the middle man"
+  },
+  "O4": {
+   "at": [
+    -2.85,
+    1.9
+   ],
+   "role": "Right block: cuts behind the screen to the ball side"
+  }
+ },
+ "defence": {
+  "X1": {
+   "guards": "O1",
+   "role": "Top of the zone, left: pressures the wing"
+  },
+  "X2": {
+   "guards": "O2",
+   "role": "Top of the zone, right: covers the middle"
+  },
+  "X3": {
+   "guards": "O3",
+   "role": "Bottom left: steps out to the corner"
+  },
+  "X4": {
+   "guards": "O4",
+   "role": "Bottom right: closes to the rim, arrives late"
+  },
+  "X5": {
+   "guards": "O5",
+   "role": "Middle: screened, cannot slide to the block"
+  }
+ },
+ "coverage": {
+  "scheme": "zone23",
+  "pin": {
+   "X5": 3.0
+  },
+  "hold": {
+   "X5": {
+    "at": [
+     0.35,
+     3.7
+    ],
+    "from": "wing.release",
+    "until": "seal.set+0.2",
+    "lean": 0.3
+   }
+  },
+  "seal": {
+   "X5": {
+    "by": "O5",
+    "at": "seal.set",
+    "until": "finish.release+0.1",
+    "gap": 0.78,
+    "slide": 0.15
+   }
+  },
+  "chase": {
+   "X4": {
+    "who": "O4",
+    "at": "feed.release",
+    "delay": 0.22,
+    "gap": 1.25,
+    "speed": 4.6
+   }
+  },
+  "zshade": {
+   "X3": {
+    "gap": 1.15,
+    "off": [
+     0.25,
+     1.1
+    ],
+    "chop": 1.5,
+    "chop_at": 1.0
+   },
+   "X1": {
+    "gap": 1.05,
+    "chop": 1.5,
+    "chop_at": 2.0
+   }
+  }
+ },
+ "actions": [
+  {
+   "id": "out5",
+   "who": "O5",
+   "do": "relocate",
+   "start": 0.3,
+   "path": [
+    [
+     2.75,
+     3.05
+    ]
+   ],
+   "pace": 2.8
+  },
+  {
+   "id": "wing",
+   "do": "pass",
+   "from": "O1",
+   "to": "O3",
+   "style": "chest",
+   "start": 1.0
+  },
+  {
+   "id": "run",
+   "who": "O1",
+   "do": "cut",
+   "start": "wing.release+0.4",
+   "path": [
+    [
+     1.1,
+     7.7
+    ],
+    [
+     3.1,
+     5.3
+    ],
+    [
+     5.2,
+     3.3
+    ],
+    [
+     6.45,
+     2.05
+    ],
+    [
+     6.85,
+     1.35,
+     null,
+     "corner"
+    ]
+   ],
+   "pace": 4.8
+  },
+  {
+   "id": "keep3",
+   "who": "O3",
+   "do": "dribble",
+   "start": "wing.catch+0.02",
+   "path": [
+    [
+     4.93,
+     6.96
+    ]
+   ],
+   "pace": 0.5
+  },
+  {
+   "id": "wide",
+   "who": "O2",
+   "do": "drift",
+   "start": "wing.catch+0.3",
+   "path": [
+    [
+     -5.45,
+     6.35
+    ]
+   ],
+   "pace": 1.4
+  },
+  {
+   "id": "sink4",
+   "who": "O4",
+   "do": "relocate",
+   "start": "wing.catch+0.6",
+   "path": [
+    [
+     -2.75,
+     1.4
+    ]
+   ],
+   "pace": 1.4
+  },
+  {
+   "id": "back",
+   "do": "pass",
+   "from": "O3",
+   "to": "O1",
+   "style": "chest",
+   "start": "run.corner+0.3"
+  },
+  {
+   "id": "seal",
+   "who": "O5",
+   "do": "screen",
+   "kind": "down",
+   "on": "X5",
+   "for": "O4",
+   "spot": [
+    1.95,
+    3.05
+   ],
+   "start": "back.catch+0.34",
+   "leave": "finish.release+0.4",
+   "set": "back.catch+1.0",
+   "pace": 3.5
+  },
+  {
+   "id": "cut4",
+   "who": "O4",
+   "do": "cut",
+   "start": "back.catch+0.7",
+   "path": [
+    [
+     -1.6,
+     0.82
+    ],
+    [
+     0.0,
+     0.6
+    ],
+    [
+     1.3,
+     0.85
+    ],
+    [
+     2.2,
+     1.5
+    ],
+    [
+     2.5,
+     2.15
+    ],
+    [
+     2.35,
+     2.45,
+     4.0,
+     "catch"
+    ]
+   ],
+   "pace": 5.6,
+   "rise": {
+    "speed": 3.6,
+    "at": 1.2
+   }
+  },
+  {
+   "id": "feed",
+   "do": "pass",
+   "from": "O1",
+   "to": "O4",
+   "style": "bounce",
+   "catch": "cut4.catch",
+   "speed": 9.0
+  },
+  {
+   "id": "finish",
+   "who": "O4",
+   "do": "layup",
+   "start": "cut4.rise",
+   "flight": 0.55
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "wing.release",
+    "wing.catch",
+    "back.release",
+    "back.catch",
+    "feed.release",
+    "feed.catch",
+    "finish.release"
+   ],
+   "says": "wing, back to the corner, feed, lay-up"
+  },
+  {
+   "screen": "O5",
+   "says": "the screen on the middle man is legal and it hits him"
+  },
+  {
+   "near": [
+    "X3",
+    "O1"
+   ],
+   "at": "feed.release",
+   "max": 2.0,
+   "says": "the bottom defender has stepped out to the corner"
+  },
+  {
+   "open": "O4",
+   "at": "feed.catch",
+   "min": 1.3,
+   "says": "the cutter catches free on the block"
+  }
+ ],
+ "key_moments": {
+  "OVERLOAD": "run.corner",
+  "CORNER": "back.catch",
+  "SCREEN": "seal.set",
+  "CUT": "cut4.start",
+  "FEED": "feed.release",
+  "CATCH": "feed.catch",
+  "FINISH": "finish.release"
+ },
+ "camera": {
+  "shot": "high behind half court, basket up, the five zone defenders in frame",
+  "focus": "X3"
+ },
+ "options": [
+  {
+   "if": "the weak-side low man (X4) rotates early to the block",
+   "then": "skip pass to the right wing (2)"
+  }
+ ],
+ "mistakes": [
+  "Cutting before the bottom defender has left the block",
+  "Standing in the lane for more than three seconds",
+  "Screening a spot instead of the middle man"
+ ]
+}
