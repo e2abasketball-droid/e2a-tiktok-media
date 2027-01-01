@@ -60,8 +60,7 @@ const Closing: React.FC<LayerProps> = ({a, c}) => {
   );
 };
 /** MARK {w?} : small logo in the upper right corner of the safe area */
-/** MARK {w?, y?, x?}: the small logo; x (opt-in, ZB-01) = left edge as a share of the width, for pieces that keep the right side free */
-const Mark: React.FC<LayerProps> = ({a, c}) => { const w = (a.w ?? 0.13) * c.W; return <Img src={staticFile(LOGO)} style={{position: 'absolute', left: a.x !== undefined ? a.x * c.W : c.safe.x1 - w, top: a.y !== undefined ? a.y * c.H : c.safe.y0, width: w, opacity: 0.95 * go(c.since, 0, 0.4) * c.k, filter: 'drop-shadow(0 2px 8px rgba(3,8,20,.6))'}} />; };
+const Mark: React.FC<LayerProps> = ({a, c}) => { const w = (a.w ?? 0.13) * c.W; return <Img src={staticFile(LOGO)} style={{position: 'absolute', left: c.safe.x1 - w, top: a.y !== undefined ? a.y * c.H : c.safe.y0, width: w, opacity: 0.95 * go(c.since, 0, 0.4) * c.k, filter: 'drop-shadow(0 2px 8px rgba(3,8,20,.6))'}} />; };
 /** GOLDREVEAL : a gold thread crosses navy, splits and opens the picture. First second of a piece */
 const GoldReveal: React.FC<LayerProps> = ({a, c}) => {
   const d = a.d ?? 0.95, k = go(c.since, 0, d * 0.38, 'io'), o = go(c.since, d * 0.36, d * 0.64, 'io'), y = (a.y ?? 0.46) * c.H, t = y * (1 - o), b = c.H - (c.H - y) * (1 - o), L = LINE.bold * c.u;

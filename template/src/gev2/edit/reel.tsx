@@ -90,7 +90,8 @@ const Mark: React.FC<LayerProps> = ({a, c}) => {
   const lw = (a.w ?? 0.2) * c.W, lh = lw / LOGO_ASPECT, cy = (a.y ?? 0.8) * c.H, line = a.line ? String(a.line) : '', S = (a.size ?? 46) * c.u;
   return (
     <div style={{position: 'absolute', inset: 0, opacity: 1 - leave(c)}}>
-      <LogoReveal s={c.since} w={lw} whole={1.0} style={{position: 'absolute', left: (c.W - lw) / 2, top: cy - lh / 2}} />
+      {/* opt-in (ZB-01): with `x` the small logo stands at a given place, its top-left corner at (x, y) (the box tools/gev2/pieces/placement.py keeps titles away from); without it, centred at y as before */}
+      <LogoReveal s={c.since} w={lw} whole={1.0} style={{position: 'absolute', left: a.x !== undefined ? a.x * c.W : (c.W - lw) / 2, top: a.x !== undefined ? cy : cy - lh / 2}} />
       {line ? <div style={{position: 'absolute', left: 0, right: 0, top: cy + lh / 2 + 22 * c.u, display: 'flex', justifyContent: 'center'}}>
         <Rise k={go(c.since, a.lineAt ?? 0.45, 0.5)} size={S}>{parts(line).map((p, j) => <span key={j} style={{color: p.gold ? INK.goldLight : INK.white, whiteSpace: 'pre'}}>{p.t}</span>)}</Rise>
       </div> : null}
