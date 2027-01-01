@@ -124,8 +124,12 @@ def main():
         ramp = S.get('sound', {}).get('after_voice_ramp', 0.7)
         assert not s[int(t0 * RA.SR):].any(), 'the music would come up under a word'
         u = np.clip((np.arange(len(B)) / RA.SR - t0) / ramp, 0, 1)
-        B = B * (10 ** (lift / 20 * (u * u * (3 - 2 * u) - 1)))[:, None].astype(np.float32)  # smoothstep; the whole bed is scaled so the lifted end keeps the file's level (24-bit PCM: no sample over full scale)
-        RA.save(B, f'{a.out}/bed.wav')
+        B = B * (10 ** (lift / 20 * (u * u * (3 - 2 * u) - 1)))[:, None].astype(np.float32)  # smoothstep; the whole bed is scaled so the lifted end keeps the file's level
+    pk = float(np.abs(B).max())                                                          # tactical-music-bed.py writes MP3 inside the .wav: it decodes with crests over full scale
+    if pk > 0.98:                                                                        # (1.17 on cine-09 here, in the lifted tail) and 24-bit PCM clipped 47 of them (ZB-14 saw the same):
+        B = B * np.float32(0.98 / pk)                                                    # the whole bed comes down under 0.98 and the trim measured below gives its level back
+    assert float(np.abs(B).max()) < 0.99, 'the bed would clip'
+    RA.save(B, f'{a.out}/bed.wav')
     trim = (RA.loud(V[:k][s]) - under) - RA.loud(B[:k][s])                              # measured while he speaks: the music stays `under` dB below the voice
     target = S.get('sound', {}).get('ride_target_db', under)                             # ... and no sentence less than `target` dB under it (brief: at least 18)
     g, rode = ride(V, B, trim, words, target, t0)
