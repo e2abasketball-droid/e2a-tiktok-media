@@ -7,7 +7,7 @@ with speed, braking <= 7, turning <= 7.5, slides <= 3.6 m/s, sprints <= 6.3 m/s)
 "Beaten", "late help", "hit by the screen" are therefore results of the physics, not of the script.
 
 Coverage dictionary (scenario spec, key "coverage"):
-  scheme        'man' (default) | 'zone23' | 'zone212' | 'zone32'
+  scheme        'man' (default) | 'zone23' | 'zone212' | 'zone32dump'
   out           'X3' | 'X5'   (zone212) who of the second line leaves his area when the ball comes off the screens free (default: nobody, they stay home)
   stay          ['X5']        (zone23) from the catch in the lane on, these men never step up to the ball and hold their spot (high-post read: the middle man stays low)
   collapse      {'X3': 'O4'}  (zone23) from the catch in the lane on, this man leaves his area for this attacker under the rim (the corner is left open)
@@ -39,17 +39,17 @@ Coverage dictionary (scenario spec, key "coverage"):
   rim           {'X5': {'at': 'feed.release', 'watch': 'O3', 'gap': 1.2, 'speed': 4.4}}   opt-in (short roll V002): from `at` (resolved by scenario.py) the
                               man leaves his roller to the tagger and rotates to the rim on the cutter's line: a spot `gap` m from the hoop toward `watch` (never closer than `stop`, 1.1 m, to him),
                               running at most `speed` m/s, braking on two feet; then he contests the finish (after_shot). `hold` s first he sits in his drop (no closeout on the roller)
-  zone32 keys   (opt-in, ZB-10 Weakside Dump-Off, 1 Jan 2027; numbering of the Zone Busters 3-2 briefs: X1 left top, X2 middle (a little sunk), X3 right top,
+  zone32dump    (opt-in, ZB-10 Weakside Dump-Off, 1 Jan 2027; numbering of the Zone Busters 3-2 briefs: X1 left top, X2 middle (a little sunk), X3 right top,
                 X4 low left, X5 low right; left/right = offence facing the basket, engine +x = offence LEFT)
-                The five slide as one unit with the ball (settled 3-2 spots by ball location, _Z32); the defender whose spot holds the ball takes it.
-  late          {'X1': {'at': 'feed.release', 's': 0.35}}   (zone32) from `at` (a mark, resolved by scenario.py) this man sees the ball `s` s later than
+                The five slide as one unit with the ball (settled 3-2 spots by ball location, _Z32D); the defender whose spot holds the ball takes it.
+  late          {'X1': {'at': 'feed.release', 's': 0.35}}   (zone32dump) from `at` (a mark, resolved by scenario.py) this man sees the ball `s` s later than
                 the others (he watches the ball in the corner, his weak-side drop starts late). Before `at` he is a normal zone defender
-  scramble      {'at': 'dump.release', 'to': 'O4', 'chase': {'X4': 1.35, 'X1': 1.15}}   (zone32) the pass across the rim: from its release (+ reaction)
+  scramble      {'at': 'dump.release', 'to': 'O4', 'chase': {'X4': 1.35, 'X1': 1.15}}   (zone32dump) the pass across the rim: from its release (+ reaction)
                 every `chase` man runs at the receiver from where he stands and stops that many metres from him (hand up, never through his
                 path to the rim); the others keep the spot they had for the ball before the pass (they turn their heads, nobody rotates in 0.5 s)
-  shade32       {'X5': [0.0, 0.5]}   (zone32) metres added to this man's spot when he has the ball (a high closeout that leaves the bounce pass under
+  shade32       {'X5': [0.0, 0.5]}   (zone32dump) metres added to this man's spot when he has the ball (a high closeout that leaves the bounce pass under
                 him; a low stop between the post and the rim)
-  commit32      {'X4': {'at': 'feed.catch+0.95', 'from': 1.95, 'over': 0.4}}   (zone32) when this man takes the ball he first stops in help, `from` m off it
+  commit32      {'X4': {'at': 'feed.catch+0.95', 'from': 1.95, 'over': 0.4}}   (zone32dump) when this man takes the ball he first stops in help, `from` m off it
                 (between the ball and the rim, his own man still behind him), and from `at` (a mark) steps up to his `closeout` distance over `over` s:
                 the moment he commits to the ball, the one the weak-side post waits for
   flyby         {'X2': {'at': 'fake.start', 'dur': 0.55, 'past': 1.7, 'land': 0.6}}   opt-in: the closing defender BITES on the shot fake: from `at`
@@ -190,29 +190,29 @@ _Z212 = {'SLOT': ((4.2, 9.4), {'X1': (2.50, 7.00), 'X2': (-1.55, 6.65), 'X3': (-
 KEYS_212 = _mirrored(_Z212)
 
 
-# settled 3-2 spots (opt-in scheme 'zone32', ZB-10, 1 Jan 2027). Numbering of the Zone Busters 3-2 briefs: X1 left top, X2 middle, X3 right top, X4 low left,
+# settled 3-2 spots (opt-in scheme 'zone32dump', ZB-10, 1 Jan 2027; not ZB-08's 'zone32' of claude/project-thread-xnsrpk, whose ball-in-the-lane rule shrinks all five to the rim). Numbering of the Zone Busters 3-2 briefs: X1 left top, X2 middle, X3 right top, X4 low left,
 # X5 low right (left/right = offence facing the basket = engine +x is LEFT). Written for the ball on the offence RIGHT (engine -x), mirrored X1<->X3, X4<->X5.
 # Coach's Clipboard 3-2 page: the middle man sags into the high post; the corner is covered by the ball-side low man; a post entry brings the opposite low man
 # across (diagram C), the weak-side top man drops to the weak block late
-_Z32 = {'TOP': ((0.0, 8.75), {'X1': (3.3, 6.8), 'X2': (0.0, 7.55), 'X3': (-3.3, 6.8), 'X4': (2.05, 2.45), 'X5': (-2.05, 2.45)}),
+_Z32D = {'TOP': ((0.0, 8.75), {'X1': (3.3, 6.8), 'X2': (0.0, 7.55), 'X3': (-3.3, 6.8), 'X4': (2.05, 2.45), 'X5': (-2.05, 2.45)}),
         'SLOT': ((-2.15, 8.5), {'X1': (2.9, 6.85), 'X2': (-0.4, 6.05), 'X3': (-1.85, 7.4), 'X4': (1.55, 2.55), 'X5': (-3.3, 2.1)}),
         'WING': ((-5.0, 7.0), {'X1': (1.3, 5.9), 'X2': (-1.65, 4.9), 'X3': (-4.3, 6.2), 'X4': (0.95, 2.4), 'X5': (-2.75, 2.3)}),
         'CORNER': ((-6.85, 1.3), {'X1': (1.45, 5.55), 'X2': (-1.75, 4.05), 'X3': (-4.15, 5.25), 'X4': (0.6, 2.3), 'X5': (-5.85, 1.6)}),
         'BLOCK': ((-2.6, 2.3), {'X1': (2.9, 5.55), 'X2': (-1.45, 3.75), 'X3': (-3.05, 5.05), 'X4': (-1.6, 1.65), 'X5': (-4.1, 1.45)}),
         'HIGH': ((0.0, 5.3), {'X1': (2.2, 6.2), 'X2': (0.0, 4.35), 'X3': (-2.2, 6.2), 'X4': (1.6, 2.5), 'X5': (-1.6, 2.5)})}
-_MIR32 = {'X1': 'X3', 'X3': 'X1', 'X4': 'X5', 'X5': 'X4', 'X2': 'X2'}
+_MIR32D = {'X1': 'X3', 'X3': 'X1', 'X4': 'X5', 'X5': 'X4', 'X2': 'X2'}
 
 
-def _mirrored32(table):
+def _mirrored32d(table):
     out = []
     for b, s in table.values():
         out.append((complex(*b), {i: complex(*p) for i, p in s.items()}))
         if abs(b[0]) > 0.1:
-            out.append((complex(-b[0], b[1]), {_MIR32[i]: complex(-p[0], p[1]) for i, p in s.items()}))
+            out.append((complex(-b[0], b[1]), {_MIR32D[i]: complex(-p[0], p[1]) for i, p in s.items()}))
     return out
 
 
-KEYS_32 = _mirrored32(_Z32)
+KEYS_32D = _mirrored32d(_Z32D)
 
 
 def zone_spot(d, B, keys=ZONE_KEYS):
@@ -322,11 +322,11 @@ class Defence:
         self.start = start or {}
         self.contact, self.stopping = {}, {}
         self.stand = {}
-        self.zonal = cov.get('scheme') in ('zone23', 'zone212', 'zone32')
+        self.zonal = cov.get('scheme') in ('zone23', 'zone212', 'zone32dump')
         self.free_k = self.from_ = None                 # zone212: step at which the ball came off the screens with nobody on it; spot the man who steps out left
         self.rim_k = None                               # zone212: step at which the ball gets to the rim
         self.lane_k = None                              # zone23 high-post reads: step at which the ball is caught in the lane
-        self.seen32 = {}                                # zone32 scramble: ball spot each defender had when the pass across the rim left
+        self.seen32d = {}                                # zone32dump scramble: ball spot each defender had when the pass across the rim left
         self.meet, self.lost_k = None, {}               # spot of a helper who stops the drive; defender -> step at which a blind screen hit him
 
     # ---- perception
@@ -347,7 +347,7 @@ class Defence:
             if d in self.start:
                 self.pos[d] = complex(*self.start[d])
             elif self.zonal:
-                self.pos[d] = zone_spot(d, B0, KEYS_212 if self.cov['scheme'] == 'zone212' else KEYS_32 if self.cov['scheme'] == 'zone32' else ZONE_KEYS)
+                self.pos[d] = zone_spot(d, B0, KEYS_212 if self.cov['scheme'] == 'zone212' else KEYS_32D if self.cov['scheme'] == 'zone32dump' else ZONE_KEYS)
             elif self.man[d] == self.c.owner[0]:
                 self.pos[d] = guard_spot(B0, shade=self.cov.get('shade', {}).get(d, 0.0))
             else:
@@ -595,8 +595,8 @@ class Defence:
             return self.zone(d, k, own, B, VB, fl)
         if cov.get('scheme') == 'zone212':
             return self.zone212(d, k, own, B, VB, fl)
-        if cov.get('scheme') == 'zone32':
-            return self.zone32(d, k, own, B, VB, fl)
+        if cov.get('scheme') == 'zone32dump':
+            return self.zone32dump(d, k, own, B, VB, fl)
         M, VM = self.see(man, k, d)
         if d in self.lost_k and (fl is not None or man == own or k >= self.lost_k[d] + int(round(0.45 / DT))):
             return self.trail(d, k, M, VM)
@@ -875,7 +875,7 @@ class Defence:
             T = complex(s * 1.55, 5.35) if (d == 'X2') == (s < 0) else complex(-s * 0.55, 6.0)
         return T, VB * 0.12, V_RUN if d in ('X1', 'X2') else 2.6, 4.2, 'zone', 0.22
 
-    def zone32(self, d, k, own, B, VB, fl):
+    def zone32dump(self, d, k, own, B, VB, fl):
         """3-2 (opt-in): the five slide with the ball as one unit; the man whose settled spot holds the ball takes it (closeout on the flight, then on the ball,
         `closeout` metres off). `late`: from a mark on, one man sees the ball later (he watches the corner: the weak-side drop starts late). `scramble`: on the
         pass across the rim the `chase` men run at the receiver from where they are and stop short of him; the rest keep their spot and turn to the ball"""
@@ -894,11 +894,11 @@ class Defence:
             if gap is not None:                                                        # he runs at the receiver from where he is, stops short, hand up
                 T = R + unit(P - R) * gap
                 return T, VR * 0.5, V_SPRINT, cov.get('braking', {}).get('help', 4.6), 'help', 0.06
-            if d not in self.seen32:
-                self.seen32[d] = c.P[c.owner[max(0, c.k(sc['at']) - 1)] or own][max(0, c.k(sc['at']) - 1)]
-            return zone_spot(d, self.seen32[d], KEYS_32), 0j, V_SLIDE, 5.0, 'zone', 0.25
-        T = zone_spot(d, B, KEYS_32)
-        spots = {x: zone_spot(x, B, KEYS_32) for x in self.ids}
+            if d not in self.seen32d:
+                self.seen32d[d] = c.P[c.owner[max(0, c.k(sc['at']) - 1)] or own][max(0, c.k(sc['at']) - 1)]
+            return zone_spot(d, self.seen32d[d], KEYS_32D), 0j, V_SLIDE, 5.0, 'zone', 0.25
+        T = zone_spot(d, B, KEYS_32D)
+        spots = {x: zone_spot(x, B, KEYS_32D) for x in self.ids}
         ball_x = min(self.ids, key=lambda x: abs(spots[x] - B) + 0.15 * abs(self.pos[x] - B))
         if d == ball_x:
             gap = cov.get('closeout', {}).get(d, 1.05 if abs(B - HOOP) < 7.1 else 1.5)

@@ -69,7 +69,7 @@
   }
  },
  "coverage": {
-  "scheme": "zone32",
+  "scheme": "zone32dump",
   "late": {
    "X1": {
     "at": "feed.release",

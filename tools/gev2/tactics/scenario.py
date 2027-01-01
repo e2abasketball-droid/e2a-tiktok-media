@@ -326,11 +326,11 @@ def simulate(spec, verbose=False, iters=10):
             cov['flyby'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 0.0)} for x, f in cov['flyby'].items()}
         if cov.get('rim'):                                              # marks of the rotation to the rim (defense.py: rim)
             cov['rim'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} for x, f in cov['rim'].items()}
-        if cov.get('scheme') == 'zone32' and isinstance(cov.get('late'), dict):   # zone32 marks (defense.py: late, commit32, scramble), opt-in
+        if cov.get('scheme') == 'zone32dump' and isinstance(cov.get('late'), dict):   # zone32dump marks (defense.py: late, commit32, scramble), opt-in
             cov['late'] = {x: ({**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} if isinstance(f, dict) else f) for x, f in cov['late'].items()}
-        if cov.get('scheme') == 'zone32' and isinstance(cov.get('commit32'), dict):
+        if cov.get('scheme') == 'zone32dump' and isinstance(cov.get('commit32'), dict):
             cov['commit32'] = {x: ({**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} if isinstance(f, dict) else f) for x, f in cov['commit32'].items()}
-        if cov.get('scheme') == 'zone32' and cov.get('scramble'):
+        if cov.get('scheme') == 'zone32dump' and cov.get('scramble'):
             cov['scramble'] = {**cov['scramble'], 'at': ev(cov['scramble']['at'], {**marks, **mk}, 99.0)}
         df = D.Defence(ctx, players, cov, {x: v['at'] for x, v in spec['defence'].items() if 'at' in v})
         rec = df.run()
