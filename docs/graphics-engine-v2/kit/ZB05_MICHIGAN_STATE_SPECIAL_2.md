@@ -8,31 +8,35 @@ Reel 9:16, 25.3 s, 30 fps. One play, one Nathaniel take, Graphics Engine V3. Own
 |---|---|
 | Play (scenario, validator PASS) | `tools/gev2/tactics/scenarios/zb05/gev2-msu2.json` → `template/tactical/plays/gev2-msu2.json` (+ `.intel.json`) |
 | Zone opt-ins used by the play | `tools/gev2/tactics/defense.py` coverage `shadow` (X5 rides the cutter) and `follow` (X3 chases 1 to the corner) |
-| Voice (ONE take, never regenerate) | `template/public/zb05/take-nathaniel.mp3` (natural, 218 wpm) → `take-179.flac` (the same take at 178.8 wpm, used), script `template/tactical/episodes/zb05/script.json` |
-| Real STT | `take.stt.json` (natural take), story `zb05-michigan-state-special-2.words-179.json` (Scribe of take-179, 49/49 words) |
+| Voice (ONE take, never regenerate) | `template/public/zb05/take-nathaniel.mp3` (natural, 218 wpm) → `take-179a.flac` (the same take at 179.0 wpm with ffmpeg atempo, used) · `take-179.flac` (rubberband, superseded), script `template/tactical/episodes/zb05/script.json` |
+| Real STT | `take.stt.json` (natural take), story `zb05-michigan-state-special-2.words-179.json` (Scribe of take-179: the picture is cut on it) and `…words-179a.json` (Scribe of take-179a, the voice in the mix: 49/49 words, every start within 0.02 s of words-179) |
 | Edit | `tools/gev2/pieces/msu2.py` + story `tools/gev2/pieces/stories/zb05-michigan-state-special-2.json` |
-| Sound | `tools/gev2/pieces/msu2_audio.py` (cine-03 bed 20.5 dB under the voice while he speaks, duck 10 dB, 7 library effects, −14 LUFS) |
+| Sound | `tools/gev2/pieces/msu2_audio.py` (cine-03 bed 20.5 dB under the voice while he speaks, duck 10 dB, +3 dB after the last word, tail effects raised by story `sound.rel`, 7 library effects, −14 LUFS) |
 | Opt-in graphics | painters `zoneShell`, `passOption` (`template/src/gev2/vfx/painters.ts`); REPLAY layer `speed: false` (`template/src/gev2/edit/graphics.tsx`) |
 
 ## Voice rate (brief: 165-180 wpm)
 Nathaniel read the 49 words in 13.48 s = 218 wpm (3.64 words/s: `e2a_script_integrity` rate FAIL). The take was NOT regenerated:
-it is time-stretched once, as ZB-13 and ZB-02 did, and the edit is cut on the stretched take (story `voice`):
-`ffmpeg -i take-nathaniel.mp3 -af "aresample=48000,rubberband=tempo=0.82:transients=mixed:detector=soft:formant=preserved:pitchq=quality:window=standard,atrim=start=0.024,asetpts=PTS-STARTPTS"`
-→ 16.44 s from the first to the last word = 178.8 wpm (2.98 words/s, integrity PASS, narration validator PASS, first word 0.08 s).
+it is time-stretched once (story `voice`):
+`ffmpeg -i take-nathaniel.mp3 -af "aresample=48000,atempo=0.82,atrim=start=0.017,asetpts=PTS-STARTPTS"` → `take-179a.flac`,
+16.42 s from the first to the last word = 179.0 wpm (2.98 words/s, integrity PASS with its real STT, narration validator PASS raw /
+processed / render, first word 0.10 s). atempo (WSOLA), not rubberband, as ZB-02/07/09/12/13 measured: on this take rubberband 0.82
+lost 2.1 LU and shifted the median f0 +2.4 %, and its consonant onsets rose 7.6 dB/5 ms (p99) against 11.1 with atempo and 13.9 in the
+raw take. atempo runs ~7 ms earlier than rubberband, so it trims 17 ms (not 24) and the time line stays: every word start of take-179a
+is within 0.02 s of `words-179.json` (the first cut was made on the rubberband version), so the picture and the subtitles did not change.
 
 ## Commands (from the repo root; scratch in /tmp/ms)
 ```bash
 python3 tools/gev2/tactics/scenario.py tools/gev2/tactics/scenarios/zb05/gev2-msu2.json
 python3 tools/gev2/tactics/intel.py gev2-msu2
 python3 tools/gev2/bodies.py gev2-msu2 --out /tmp/ms/anim
-ffmpeg -i template/public/zb05/take-179.flac -c:a pcm_s24le /tmp/ms/take-179.wav
+ffmpeg -i template/public/zb05/take-179a.flac -c:a pcm_s24le /tmp/ms/take-179a.wav
 S=tools/gev2/pieces/stories/zb05-michigan-state-special-2.json
 python3 tools/gev2/pieces/msu2.py $S --anim /tmp/ms/anim --check                       # sync, real speed, loop, subtitles (+ SPEEDS of the clock)
 python3 tools/gev2/pieces/msu2.py $S --anim /tmp/ms/anim --out /tmp/ms/edit/edit0.json --srt /tmp/ms/edit/subs.srt
 python3 tools/gev2/pieces/upgrade.py /tmp/ms/edit/edit0.json /tmp/ms/edit/edit.json --look v3
 GEV2_ANIM=/tmp/ms/anim python3 tools/gev2/pieces/placement.py /tmp/ms/edit/edit.json /tmp/ms/edit/placed.json --report /tmp/ms/edit/placement.json
-python3 tools/gev2/pieces/msu2_audio.py $S --voice /tmp/ms/take-179.wav --anim /tmp/ms/anim --out /tmp/ms/audio
-python3 tools/audio/e2a_audio_gate.py --events /tmp/ms/audio/sfx/events.resolved.json --music /tmp/ms/audio/bed.wav --mix /tmp/ms/audio/mix.wav
+python3 tools/gev2/pieces/msu2_audio.py $S --voice /tmp/ms/take-179a.wav --anim /tmp/ms/anim --out /tmp/ms/audio
+python3 tools/audio/e2a_audio_gate.py --events /tmp/ms/audio/sfx/events.resolved.json --music /tmp/ms/audio/bed_mix.wav --mix /tmp/ms/audio/mix.wav   # bed_mix = the bed at its mix level (G5b means something)
 mkdir -p /tmp/ms/anim_final && cp /tmp/ms/anim/gev2-msu2.anim.json /tmp/ms/anim_final/
 cd template && GEV2_ATHLETES=/none GEV2_ANIM=/tmp/ms/anim_final GEV2_SEQ=/none bash scripts/gev2-bundle.sh /tmp/ms/bundle
 python3 -c "import json;e=json.load(open('/tmp/ms/edit/placed.json'));e['layers']=[];json.dump(e,open('/tmp/ms/edit/plate.json','w'))"
@@ -68,6 +72,14 @@ Watch five" (the falling end of a sentence) 16.5. Story `sound`: `under` 20.5 + 
 the question, which have no voice, at the same bed level as a flat −1 dB would): every sentence 19.9-25.2 dB, every 3 s window
 of speech ≥ 18.3 dB, integrated 20.5; mix −14.1 LUFS, LRA 8.3, TP −2.1. Only the audio is muxed again (`-map 0:v -c:v copy`,
 AAC 192k 48 kHz as overlay.sh): the picture decodes to the same MD5.
+
+After the voice the duck lets the bed up 10 dB, and the tail effects (set against the voice) sank under it: in their least-masked band
+the net was 6.9 dB, the rewind whoosh 8.6 and the final sting 11.5 dB under the bed, and the gate's G5b saw rises of 0.05-0.6 LU (=
+inaudible; give the gate `bed_mix.wav`, the bed at its mix level, or G5b compares against a bed 11 dB too loud). Story `sound.rel`
+{net −1, replay −6, decision −14, end −2.5, back_to_start −17} + `outro_lift_db` 3 (smoothstep 0.5 s from the last word + 0.15 s; the trim
+and the lift are folded into `bed_mix.wav` before the 24-bit save, peak asserted < 0.99, mixer at `--music-db 0`): net +2.5, whoosh +1.2,
+shutter +2.6 dB over the bed in their band, sting −2.0 dB with a 3.4 LU rise (G5b limit 4); replay/question −17.8 LUFS against −13.0
+with the voice (ZB-13: −17.7 / −13.1), master −14.1 LUFS, LRA 5.2, TP −2.0.
 
 ## Accepted judge findings (reasons)
 - camera `too-small` on the wide tactical shots (whole formation in 9:16) and the hero teaser (10-14 % vs 17 %).

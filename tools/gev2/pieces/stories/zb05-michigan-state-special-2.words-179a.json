@@ -1,0 +1,250 @@
+{
+ "source": "ElevenLabs Scribe (real STT) of template/public/zb05/take-179a.flac = the ONE Nathaniel take of ZB-05 (flow ub9kcsAKDV9COKbu1i0r, TTS generation 3RCtqVulCAcRqXCuNJsn, never regenerated) time-stretched once to the brief's 165-180 wpm with ffmpeg atempo 0.82 (WSOLA: level, pitch and consonant onsets kept; first 17 ms of silence trimmed so the timeline matches take-179; media commit 57132307). Scribe generation M66pwBBAPoFKN1wf5otS (92 cr): 49/49 words exact, 16.42 s from the first to the last word = 179.0 wpm (2.98 words/s). Every word start within 0.02 s of take-179 (words-179.json). The film starts at 0 s of this file (first word 0.10 s).",
+ "words": [
+  {
+   "word": "Lose",
+   "start": 0.1,
+   "end": 0.36
+  },
+  {
+   "word": "track",
+   "start": 0.44,
+   "end": 0.68
+  },
+  {
+   "word": "of",
+   "start": 0.74,
+   "end": 0.82
+  },
+  {
+   "word": "the",
+   "start": 0.86,
+   "end": 0.96
+  },
+  {
+   "word": "point",
+   "start": 1.02,
+   "end": 1.24
+  },
+  {
+   "word": "guard",
+   "start": 1.32,
+   "end": 1.54
+  },
+  {
+   "word": "for",
+   "start": 1.62,
+   "end": 1.7
+  },
+  {
+   "word": "a",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "word": "second",
+   "start": 2,
+   "end": 2.46
+  },
+  {
+   "word": "and",
+   "start": 2.54,
+   "end": 2.62
+  },
+  {
+   "word": "it's",
+   "start": 2.68,
+   "end": 2.92
+  },
+  {
+   "word": "three",
+   "start": 3.02,
+   "end": 3.32
+  },
+  {
+   "word": "points.",
+   "start": 3.48,
+   "end": 3.98
+  },
+  {
+   "word": "One",
+   "start": 4.64,
+   "end": 4.82
+  },
+  {
+   "word": "gives",
+   "start": 4.92,
+   "end": 5.12
+  },
+  {
+   "word": "it",
+   "start": 5.16,
+   "end": 5.26
+  },
+  {
+   "word": "up",
+   "start": 5.34,
+   "end": 5.48
+  },
+  {
+   "word": "and",
+   "start": 5.56,
+   "end": 5.7
+  },
+  {
+   "word": "cuts",
+   "start": 5.74,
+   "end": 5.98
+  },
+  {
+   "word": "right",
+   "start": 6.24,
+   "end": 6.46
+  },
+  {
+   "word": "through",
+   "start": 6.5,
+   "end": 6.74
+  },
+  {
+   "word": "the",
+   "start": 6.78,
+   "end": 6.88
+  },
+  {
+   "word": "zone.",
+   "start": 6.96,
+   "end": 7.32
+  },
+  {
+   "word": "Four",
+   "start": 7.78,
+   "end": 8.02
+  },
+  {
+   "word": "replaces",
+   "start": 8.1,
+   "end": 8.64
+  },
+  {
+   "word": "him",
+   "start": 8.66,
+   "end": 8.78
+  },
+  {
+   "word": "at",
+   "start": 8.82,
+   "end": 8.9
+  },
+  {
+   "word": "the",
+   "start": 8.94,
+   "end": 9.04
+  },
+  {
+   "word": "top.",
+   "start": 9.1,
+   "end": 9.42
+  },
+  {
+   "word": "Watch",
+   "start": 9.72,
+   "end": 9.94
+  },
+  {
+   "word": "five",
+   "start": 10.06,
+   "end": 10.36
+  },
+  {
+   "word": "on",
+   "start": 10.4,
+   "end": 10.48
+  },
+  {
+   "word": "the",
+   "start": 10.52,
+   "end": 10.6
+  },
+  {
+   "word": "weak",
+   "start": 10.66,
+   "end": 10.82
+  },
+  {
+   "word": "side.",
+   "start": 10.92,
+   "end": 11.26
+  },
+  {
+   "word": "That",
+   "start": 11.56,
+   "end": 11.72
+  },
+  {
+   "word": "screen",
+   "start": 11.84,
+   "end": 12.22
+  },
+  {
+   "word": "buys",
+   "start": 12.28,
+   "end": 12.56
+  },
+  {
+   "word": "one",
+   "start": 12.64,
+   "end": 12.82
+  },
+  {
+   "word": "just",
+   "start": 13.04,
+   "end": 13.3
+  },
+  {
+   "word": "enough",
+   "start": 13.36,
+   "end": 13.62
+  },
+  {
+   "word": "time",
+   "start": 13.68,
+   "end": 13.94
+  },
+  {
+   "word": "to",
+   "start": 13.98,
+   "end": 14.08
+  },
+  {
+   "word": "get",
+   "start": 14.12,
+   "end": 14.26
+  },
+  {
+   "word": "to",
+   "start": 14.3,
+   "end": 14.4
+  },
+  {
+   "word": "the",
+   "start": 14.44,
+   "end": 14.52
+  },
+  {
+   "word": "corner.",
+   "start": 14.58,
+   "end": 14.98
+  },
+  {
+   "word": "Catch,",
+   "start": 15.28,
+   "end": 15.66
+  },
+  {
+   "word": "shoot",
+   "start": 16.1,
+   "end": 16.52
+  }
+ ]
+}

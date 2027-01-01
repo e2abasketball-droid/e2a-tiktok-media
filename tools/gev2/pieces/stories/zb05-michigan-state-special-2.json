@@ -118,7 +118,15 @@
   "duck": 10.0,
   "drop": [
    "skip"
-  ]
+  ],
+  "outro_lift_db": 3.0,
+  "rel": {
+   "back_to_start": -17.0,
+   "net": -1.0,
+   "replay": -6.0,
+   "decision": -14.0,
+   "end": -2.5
+  }
  },
  "end": {
   "mark": null,
@@ -185,11 +193,13 @@
  "pin_at": 0.15,
  "skip_at": 0.26,
  "voice": {
-  "take": "template/public/zb05/take-179.flac",
+  "take": "template/public/zb05/take-179a.flac",
   "from": "template/public/zb05/take-nathaniel.mp3",
   "tempo": 0.82,
-  "lead_trim_s": 0.024,
-  "how": "ffmpeg -i take-nathaniel.mp3 -af \"aresample=48000,rubberband=tempo=0.82:transients=mixed:detector=soft:formant=preserved:pitchq=quality:window=standard,atrim=start=0.024,asetpts=PTS-STARTPTS\" (ONE take, never regenerated: 218 wpm natural -> 178.8 wpm, brief 165-180)"
+  "lead_trim_s": 0.017,
+  "how": "ffmpeg -i take-nathaniel.mp3 -af \"aresample=48000,atempo=0.82,atrim=start=0.017,asetpts=PTS-STARTPTS\" (ONE take, never regenerated: 218 wpm natural -> 179.0 wpm, brief 165-180). atempo (WSOLA) instead of rubberband: level, pitch and consonant onsets kept (rubberband 0.82 lost 2.1 LU and about 45 % of the onset rise, take-179.flac).",
+  "stt": "zb05-michigan-state-special-2.words-179a.json",
+  "anchors": "the picture is cut on words-179.json (Scribe of take-179, the rubberband version): every word start of take-179a is within 0.02 s of it (one Scribe step, under a frame), so the cut and the subtitles stay"
  },
  "impact_speed": 0.45
 }
