@@ -1,0 +1,282 @@
+{
+ "source": "ElevenLabs Scribe (eleven_scribe_v1), real STT of the FINAL master audio (template/public/zb13slide/qc-master-full.mp3 @ 0d3d08f), flow 29ldYlvBCaZKO1bRjn46, generation 0JsITFMJv3jc8PkrH4qE, 117 cr",
+ "text": "One defender has the entire baseline. Make him leave it. Swing the ball to the corner and keep five high. Watch the last defender sprint out. That's four's cue to slide behind the zone. A quick pass from the corner beats the rotation for a layup.",
+ "words": [
+  {
+   "word": "One",
+   "text": "One",
+   "start": 0.14,
+   "end": 0.28
+  },
+  {
+   "word": "defender",
+   "text": "defender",
+   "start": 0.34,
+   "end": 0.8
+  },
+  {
+   "word": "has",
+   "text": "has",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "word": "the",
+   "text": "the",
+   "start": 1.1,
+   "end": 1.18
+  },
+  {
+   "word": "entire",
+   "text": "entire",
+   "start": 1.22,
+   "end": 1.84
+  },
+  {
+   "word": "baseline.",
+   "text": "baseline.",
+   "start": 1.92,
+   "end": 2.56
+  },
+  {
+   "word": "Make",
+   "text": "Make",
+   "start": 2.92,
+   "end": 3.1
+  },
+  {
+   "word": "him",
+   "text": "him",
+   "start": 3.14,
+   "end": 3.26
+  },
+  {
+   "word": "leave",
+   "text": "leave",
+   "start": 3.38,
+   "end": 3.64
+  },
+  {
+   "word": "it.",
+   "text": "it.",
+   "start": 3.7,
+   "end": 3.86
+  },
+  {
+   "word": "Swing",
+   "text": "Swing",
+   "start": 4.22,
+   "end": 4.42
+  },
+  {
+   "word": "the",
+   "text": "the",
+   "start": 4.48,
+   "end": 4.54
+  },
+  {
+   "word": "ball",
+   "text": "ball",
+   "start": 4.58,
+   "end": 4.76
+  },
+  {
+   "word": "to",
+   "text": "to",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "word": "the",
+   "text": "the",
+   "start": 4.94,
+   "end": 5.02
+  },
+  {
+   "word": "corner",
+   "text": "corner",
+   "start": 5.08,
+   "end": 5.38
+  },
+  {
+   "word": "and",
+   "text": "and",
+   "start": 5.44,
+   "end": 5.58
+  },
+  {
+   "word": "keep",
+   "text": "keep",
+   "start": 5.66,
+   "end": 5.92
+  },
+  {
+   "word": "five",
+   "text": "five",
+   "start": 6,
+   "end": 6.28
+  },
+  {
+   "word": "high.",
+   "text": "high.",
+   "start": 6.34,
+   "end": 6.68
+  },
+  {
+   "word": "Watch",
+   "text": "Watch",
+   "start": 7.18,
+   "end": 7.44
+  },
+  {
+   "word": "the",
+   "text": "the",
+   "start": 7.5,
+   "end": 7.58
+  },
+  {
+   "word": "last",
+   "text": "last",
+   "start": 7.64,
+   "end": 7.84
+  },
+  {
+   "word": "defender",
+   "text": "defender",
+   "start": 7.9,
+   "end": 8.36
+  },
+  {
+   "word": "sprint",
+   "text": "sprint",
+   "start": 8.46,
+   "end": 8.9
+  },
+  {
+   "word": "out.",
+   "text": "out.",
+   "start": 9.02,
+   "end": 9.24
+  },
+  {
+   "word": "That's",
+   "text": "That's",
+   "start": 9.58,
+   "end": 9.86
+  },
+  {
+   "word": "four's",
+   "text": "four's",
+   "start": 9.92,
+   "end": 10.24
+  },
+  {
+   "word": "cue",
+   "text": "cue",
+   "start": 10.32,
+   "end": 10.52
+  },
+  {
+   "word": "to",
+   "text": "to",
+   "start": 10.6,
+   "end": 10.72
+  },
+  {
+   "word": "slide",
+   "text": "slide",
+   "start": 10.82,
+   "end": 11.14
+  },
+  {
+   "word": "behind",
+   "text": "behind",
+   "start": 11.18,
+   "end": 11.5
+  },
+  {
+   "word": "the",
+   "text": "the",
+   "start": 11.54,
+   "end": 11.62
+  },
+  {
+   "word": "zone.",
+   "text": "zone.",
+   "start": 11.72,
+   "end": 12.02
+  },
+  {
+   "word": "A",
+   "text": "A",
+   "start": 12.42,
+   "end": 12.5
+  },
+  {
+   "word": "quick",
+   "text": "quick",
+   "start": 12.56,
+   "end": 12.76
+  },
+  {
+   "word": "pass",
+   "text": "pass",
+   "start": 12.82,
+   "end": 13.06
+  },
+  {
+   "word": "from",
+   "text": "from",
+   "start": 13.1,
+   "end": 13.22
+  },
+  {
+   "word": "the",
+   "text": "the",
+   "start": 13.26,
+   "end": 13.34
+  },
+  {
+   "word": "corner",
+   "text": "corner",
+   "start": 13.4,
+   "end": 13.72
+  },
+  {
+   "word": "beats",
+   "text": "beats",
+   "start": 13.86,
+   "end": 14.12
+  },
+  {
+   "word": "the",
+   "text": "the",
+   "start": 14.16,
+   "end": 14.24
+  },
+  {
+   "word": "rotation",
+   "text": "rotation",
+   "start": 14.28,
+   "end": 14.86
+  },
+  {
+   "word": "for",
+   "text": "for",
+   "start": 14.94,
+   "end": 15.04
+  },
+  {
+   "word": "a",
+   "text": "a",
+   "start": 15.1,
+   "end": 15.14
+  },
+  {
+   "word": "layup.",
+   "text": "layup.",
+   "start": 15.22,
+   "end": 15.66
+  }
+ ]
+}
