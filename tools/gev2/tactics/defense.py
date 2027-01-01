@@ -16,6 +16,17 @@ Coverage dictionary (scenario spec, key "coverage"):
   gap131        [1.25, 1.0]   (zone131) metres the 1-3-1 ball man stays in front of the ball, far from (> 7.1 m) / near the hoop
   shade131      {'X1': 0.4}   (zone131, default) metres the ball man shades the ball's middle shoulder above the free-throw line: the point forces the ball
                               to the side. Closeouts brake with braking.closeout (3.1)
+  zone131 play reads, opt-in, named per defender (ZB-16 Skip Pass; checked in this order before the zone rules: recover131 > drop131 > trap131 > stick131):
+  spots131      {'X2': {'WING': [3.4, 5.6]}}   this zone's variant: a man's settled spot for a ball key of _Z131 (TOP, SLOT, WING, CORNER, SHORT, HIGH), written
+                              for the ball on the engine -x side (offence right) and mirrored by itself
+  stick131      {'X5': 'O5'}  the middle man is held by this attacker: he plays him (ball side, between him and the rim) instead of his spot
+  trap131       {'X4': {'at': 'p23.release', 'on': 'O3', 'side': [0.6, -0.8], 'gap': 1.0, 'delay': 0.0}}   from `at` (+ reaction + delay) he runs at the ball
+                              handler `on` and sets `gap` m from him on `side` (engine vector, mirrored with the ball), only while `on` has the ball or it flies
+                              to him. Marks X4.trap (set) and trap.closed (every trapper set)
+  drop131       {'X2': {'at': 'cut4.start', 'watch': 'O4', 'gap': 1.2, 'delay': 0.0}}   from `at` (+ reaction + delay) he leaves his area and drops all the way to the rim, goal
+                              side of `watch`. Marks X2.drop (he starts) and X2.paint (first step inside the lane): the offence can read them
+  recover131    {'X1': {'at': 'skip.release', 'to': 'O1', 'gap': 1.9, 'delay': 0.1}, 'X2': {..., 'steps': 2.4}}   from `at` (+ reaction + delay) he runs
+                              back out to `to`: a late closeout that stops `gap` m short, hand up; with `steps` he only gets that many metres out (visible, too late)
   out           'X3' | 'X5'   (zone212) who of the second line leaves his area when the ball comes off the screens free (default: nobody, they stay home)
   stay          ['X5']        (zone23) from the catch in the lane on, these men never step up to the ball and hold their spot (high-post read: the middle man stays low)
   collapse      {'X3': 'O4'}  (zone23) from the catch in the lane on, this man leaves his area for this attacker under the rim (the corner is left open)
@@ -201,6 +212,17 @@ KEYS_131 = _mirrored(_Z131, _MIR131)
 ZONE_TABLES = {'zone23': ZONE_KEYS, 'zone212': KEYS_212, 'zone131': KEYS_131}
 
 
+def keys131(over=None):
+    """KEYS_131 with this zone's variant (coverage `spots131`: {defender: {ball key: [x, y]}}, ball on the engine -x side) written in"""
+    if not over:
+        return KEYS_131
+    tab = {k: (b, dict(s)) for k, (b, s) in _Z131.items()}
+    for d, ks in over.items():
+        for key, p in ks.items():
+            tab[key][1][d] = tuple(p)
+    return _mirrored(tab, _MIR131)
+
+
 def zone_spot(d, B, keys=ZONE_KEYS):
     """zone: the five slide as one unit with the ball (inverse-distance blend of the settled spots)"""
     w = [(1 / (0.04 + abs(B - b) ** 3), s[d]) for b, s in keys]
@@ -310,6 +332,8 @@ class Defence:
         self.stand = {}
         self.zonal = cov.get('scheme') in ('zone23', 'zone212', 'zone131')
         self.bx131, self.from131 = {}, {}               # zone131: ball man as each defender last saw it (hysteresis); where a `wait` man started his show step
+        self.k131 = keys131(cov.get('spots131')) if cov.get('scheme') == 'zone131' else None
+        self.out0 = {}                                  # zone131 recover131 `steps`: spot the man started his run back out from
         self.free_k = self.from_ = None                 # zone212: step at which the ball came off the screens with nobody on it; spot the man who steps out left
         self.rim_k = None                               # zone212: step at which the ball gets to the rim
         self.lane_k = None                              # zone23 high-post reads: step at which the ball is caught in the lane
@@ -333,7 +357,7 @@ class Defence:
             if d in self.start:
                 self.pos[d] = complex(*self.start[d])
             elif self.zonal:
-                self.pos[d] = zone_spot(d, B0, ZONE_TABLES[self.cov['scheme']])
+                self.pos[d] = zone_spot(d, B0, self.k131 or ZONE_TABLES[self.cov['scheme']])
             elif self.man[d] == self.c.owner[0]:
                 self.pos[d] = guard_spot(B0, shade=self.cov.get('shade', {}).get(d, 0.0))
             else:
@@ -503,7 +527,8 @@ class Defence:
         if self.cov.get('scheme') == 'zone131':                        # 1-3-1: the new ball man closes out during the flight, the old one shifts with the ball
             rcv, C = e['to'], c.P[e['to']][c.k(e['t1'])]
             self.marks['pass.' + rcv] = e['t0']
-            old, new = self.ball_man131(c.P[e['from']][c.k(e['t0'])]), self.ball_man131(C)
+            busy = tuple(x for x in self.ids if self.reading131(x, e['t0'] + self.react[x]))    # (opt-in reads: nobody when the coverage has none)
+            old, new = self.ball_man131(c.P[e['from']][c.k(e['t0'])]), self.ball_man131(C, busy)
             st = {'stimulus': f"pass {e['from']}->{rcv}", 'stim': round(e['t0'], 2)}
             if new:
                 self.log.append({'who': new, 'what': 'closes out to ' + rcv, **st, 'delay': round(self.react[new], 2)})
@@ -933,7 +958,7 @@ class Defence:
         if abs(B.real) < 2.2 and abs(B - HOOP) < 4.6 and 'X5' in ids:
             return 'X5'
         top = [x for x in ids if x in ('X1', 'X2', 'X3')] or ids
-        sc = {x: abs(zone_spot(x, B, KEYS_131) - B) + 0.25 * abs(self.pos[x] - B) + (1.2 if dot(self.pos[x] - B, unit(HOOP - B)) < -0.3 else 0.0) for x in top}
+        sc = {x: abs(zone_spot(x, B, self.k131) - B) + 0.25 * abs(self.pos[x] - B) + (1.2 if dot(self.pos[x] - B, unit(HOOP - B)) < -0.3 else 0.0) for x in top}
         best = min(sc, key=sc.get)
         return keep if keep in sc and sc[keep] < sc[best] + 0.35 else best
 
@@ -941,9 +966,12 @@ class Defence:
         """1-3-1 (opt-in): the five slide as one unit with the ball (settled spots KEYS_131), one man takes the ball (ball_man131), a man whose
         area holds a cutter takes one step at him. On a pass the new ball man closes out during the flight, the others slide. From the moment the
         ball comes off a ball screen free (mark `free`) the coverage's `free` reactions replace these rules for their men (each after his reaction)"""
+        r = self.reads131(d, k, own, B, VB, fl)                        # opt-in play reads first (ZB-16)
+        if r:
+            return r
         c, cov, P = self.c, self.cov, self.pos[d]
         fr = cov.get('free', {})
-        T = zone_spot(d, B, KEYS_131)
+        T = zone_spot(d, B, self.k131)
         if abs(B - HOOP) < 2.6 and fl is None:                         # ball at the rim: everybody shrinks to it, nobody runs away from it
             return HOOP + unit(P - HOOP) * clamp(abs(P - HOOP) * 0.7, 1.3, 3.6), 0j, V_RUN, 4.8, 'zone', 0.25
         act = lambda x: self.free_k is not None and k >= self.free_k + self.rk[x]
@@ -968,8 +996,12 @@ class Defence:
             Q, VQ = self.see(fr['stay'][d], k, d)
             T = Q + unit(unit(B - Q) * 0.8 + unit(HOOP - Q) * 0.6) * 0.72
             return T, VQ * 0.8, V_RUN, 5.0, 'front', 0.08
-        skip = tuple(x for x in self.ids if act(x) and any(x in fr.get(r, {}) for r in ('drop', 'wait', 'stay')))
-        bx = self.bx131[d] = self.ball_man131(B, skip, self.bx131.get(d))
+        skip = tuple(x for x in self.ids if (act(x) and any(x in fr.get(r, {}) for r in ('drop', 'wait', 'stay'))) or self.reading131(x, k * DT))
+        trap = [x for x in cov.get('trap131', {}) if self.reading131(x, k * DT)]
+        if trap:                                                      # opt-in trap131: the trappers have the ball, nobody else steps out to it
+            bx = self.bx131[d] = trap[0]
+        else:
+            bx = self.bx131[d] = self.ball_man131(B, skip, self.bx131.get(d))
         if d == bx:
             far, near = cov.get('gap131', (1.25, 1.0))
             u = unit(HOOP - B)
@@ -984,7 +1016,7 @@ class Defence:
             farp = abs(P - T2) > 0.6
             return T2, VB * 0.9, V_SPRINT if farp else V_SLIDE, brk if farp else 5.0, 'closeout' if farp else 'on-ball', 0.15
         kd = max(0, k - self.rk[d])
-        spots = {x: zone_spot(x, B, KEYS_131) for x in self.ids}
+        spots = {x: zone_spot(x, B, self.k131) for x in self.ids}
         for o in c.P:                                                 # a man standing inside his area pulls him one step (never out of it)
             if o == own:
                 continue
@@ -995,6 +1027,71 @@ class Defence:
                 T += (Q + unit(HOOP - Q) * 0.8 - T) * 0.40
                 break
         return T, VB * 0.25, V_RUN + 0.6, 4.8, 'zone', 0.28
+
+    def reading131(self, d, t):
+        """zone131: is this man on one of his opt-in reads right now (then he is not the ball man of the zone)?"""
+        cov = self.cov
+        for key in ('recover131', 'drop131'):
+            f = cov.get(key, {}).get(d)
+            if f and isinstance(f.get('at'), (int, float)) and t >= f['at'] + self.react[d] + f.get('delay', 0.0):
+                return True
+        f = cov.get('trap131', {}).get(d)
+        if f and isinstance(f.get('at'), (int, float)) and t >= f['at'] + self.react[d] + f.get('delay', 0.0):
+            k = int(round(t / DT))
+            e = self.c.flight[max(0, k - self.rk[d])]
+            return (e is not None and e['to'] == f['on']) or (e is None and self.c.owner[max(0, k - self.rk[d])] == f['on'])
+        return d in cov.get('stick131', {})
+
+    def reads131(self, d, k, own, B, VB, fl):
+        """zone131 opt-in play reads, in this order: recover131 > drop131 > trap131 > stick131. None = he plays his zone"""
+        c, cov, P, t = self.c, self.cov, self.pos[d], k * DT
+        kd = max(0, k - self.rk[d])
+        brk = cov.get('braking', {})
+        e = c.flight[kd]
+        r = cov.get('recover131', {}).get(d)
+        if r and isinstance(r.get('at'), (int, float)) and t >= r['at'] + self.react[d] + r.get('delay', 0.0):
+            Q, _ = self.see(r['to'], k, d)
+            if e is not None and e['to'] == r['to']:                  # the ball is still in the air: he runs to where it will be caught
+                Q = c.P[r['to']][c.k(e['t1'])]
+            if r.get('steps') is not None:                            # he only gets this far back out: visible, too late
+                o = self.out0.setdefault(d, P)
+                T = o + unit(Q - o) * min(r['steps'], max(0.0, abs(Q - o) - r.get('gap', 1.9)))
+                return T, 0j, V_SPRINT, brk.get('closeout', 4.5), 'recover', 0.08
+            return closeout_spot(Q, r.get('gap', 1.9)), 0j, V_SPRINT, brk.get('closeout', 4.5), 'closeout', 0.05
+        dr = cov.get('drop131', {}).get(d)
+        if dr and isinstance(dr.get('at'), (int, float)) and t >= dr['at'] + self.react[d] + dr.get('delay', 0.0):
+            if d + '.drop' not in self.marks:
+                self.marks[d + '.drop'] = round(dr['at'] + self.react[d] + dr.get('delay', 0.0), 3)
+                self.log.append({'who': d, 'what': 'drops to the rim on ' + dr['watch'], 'stimulus': dr['watch'] + ' cuts', 'stim': round(dr['at'], 2), 'delay': round(self.react[d], 2)})
+            if d + '.paint' not in self.marks and abs(P.real) <= 2.45 and P.imag <= 5.8:
+                self.marks[d + '.paint'] = round(t, 3)
+            W, VW = self.see(dr['watch'], k, d)
+            L = abs(W - HOOP)
+            T = HOOP + unit(W - HOOP) * clamp(min(L * 0.55, L - dr.get('stop', 0.7)), 0.0, dr.get('gap', 1.2))    # goal side: between the cutter and the rim
+            return T, VW * 0.5, dr.get('speed', V_SPRINT), brk.get('help', 4.6), 'help', 0.06
+        tr = cov.get('trap131', {}).get(d)
+        if tr and isinstance(tr.get('at'), (int, float)) and t >= tr['at'] + self.react[d] + tr.get('delay', 0.0):
+            on = tr['on']
+            coming = e is not None and e['to'] == on
+            if coming or (e is None and c.owner[kd] == on):
+                H = c.P[on][c.k(e['t1'])] if coming else self.see(on, k, d)[0]
+                sv = complex(*tr.get('side', (0.6, -0.8)))
+                if H.real > 0:
+                    sv = complex(-sv.real, sv.imag)
+                T = H + unit(sv) * tr.get('gap', 1.0)
+                if d + '.trap' not in self.marks and not coming and abs(P - c.P[on][k]) < tr.get('gap', 1.0) + 0.3:
+                    self.marks[d + '.trap'] = round(t, 3)
+                    if all(x + '.trap' in self.marks for x in cov['trap131']):
+                        self.marks['trap.closed'] = round(t, 3)
+                return T, 0j, V_SPRINT, brk.get('closeout', 4.2), 'closeout', 0.06
+        so = cov.get('stick131', {}).get(d)
+        if so:
+            M, VM = self.see(so, k, d)
+            if e is None and c.owner[kd] == so:                       # he has the ball: the middle man is on him
+                return M + unit(HOOP - M) * 1.05, VM * 0.9, V_SLIDE, 5.0, 'on-ball', 0.15
+            T = M + unit(unit(HOOP - M) * 0.85 + unit(B - M) * 0.45) * 0.95
+            return T, VM * 0.8, V_RUN, 5.0, 'deny', 0.15
+        return None
 
     def trail(self, d, k, M, VM):
         """hit by a screen he did not see: he was watching the ball, so he looks for his man late and stays behind him"""

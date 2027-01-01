@@ -324,6 +324,9 @@ def simulate(spec, verbose=False, iters=10):
             cov['flyby'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 0.0)} for x, f in cov['flyby'].items()}
         if cov.get('rim'):                                              # marks of the rotation to the rim (defense.py: rim)
             cov['rim'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} for x, f in cov['rim'].items()}
+        for key in ('drop131', 'trap131', 'recover131'):                # marks of the zone131 play reads (defense.py, opt-in)
+            if cov.get(key):
+                cov[key] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} for x, f in cov[key].items()}
         df = D.Defence(ctx, players, cov, {x: v['at'] for x, v in spec['defence'].items() if 'at' in v})
         rec = df.run()
         bumps = D.solid(rec, ctx)

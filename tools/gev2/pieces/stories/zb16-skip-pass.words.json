@@ -1,0 +1,241 @@
+{
+ "source": "ElevenLabs Scribe v1 real STT of the raw Nathaniel take (flow o3SIDjXhmIZdNlo9ZIVM, STT generation BeliM8IUvbBrmJiQw0dT, 74 cr); word text from the script. Replaces the TTS alignment (its ends ran late into the pauses).",
+ "take": "template/public/zb16skip/take-nathaniel.mp3",
+ "words": [
+  {
+   "word": "The",
+   "start": 0.1,
+   "end": 0.16
+  },
+  {
+   "word": "defense",
+   "start": 0.2,
+   "end": 0.6
+  },
+  {
+   "word": "just",
+   "start": 0.66,
+   "end": 0.82
+  },
+  {
+   "word": "took",
+   "start": 0.88,
+   "end": 1.02
+  },
+  {
+   "word": "away",
+   "start": 1.1,
+   "end": 1.28
+  },
+  {
+   "word": "your",
+   "start": 1.34,
+   "end": 1.44
+  },
+  {
+   "word": "layup.",
+   "start": 1.52,
+   "end": 1.88
+  },
+  {
+   "word": "Good.",
+   "start": 2.16,
+   "end": 2.42
+  },
+  {
+   "word": "Watch",
+   "start": 2.82,
+   "end": 3.02
+  },
+  {
+   "word": "the",
+   "start": 3.06,
+   "end": 3.16
+  },
+  {
+   "word": "far",
+   "start": 3.22,
+   "end": 3.4
+  },
+  {
+   "word": "wing.",
+   "start": 3.48,
+   "end": 3.74
+  },
+  {
+   "word": "As",
+   "start": 4.059,
+   "end": 4.18
+  },
+  {
+   "word": "Four",
+   "start": 4.26,
+   "end": 4.42
+  },
+  {
+   "word": "cuts",
+   "start": 4.5,
+   "end": 4.68
+  },
+  {
+   "word": "behind",
+   "start": 4.74,
+   "end": 5.02
+  },
+  {
+   "word": "the",
+   "start": 5.04,
+   "end": 5.12
+  },
+  {
+   "word": "zone,",
+   "start": 5.2,
+   "end": 5.42
+  },
+  {
+   "word": "that",
+   "start": 5.66,
+   "end": 5.8
+  },
+  {
+   "word": "defender",
+   "start": 5.84,
+   "end": 6.24
+  },
+  {
+   "word": "drops",
+   "start": 6.3,
+   "end": 6.54
+  },
+  {
+   "word": "all",
+   "start": 6.76,
+   "end": 6.88
+  },
+  {
+   "word": "the",
+   "start": 6.94,
+   "end": 7.0
+  },
+  {
+   "word": "way",
+   "start": 7.04,
+   "end": 7.2
+  },
+  {
+   "word": "to",
+   "start": 7.26,
+   "end": 7.34
+  },
+  {
+   "word": "the",
+   "start": 7.38,
+   "end": 7.44
+  },
+  {
+   "word": "rim.",
+   "start": 7.52,
+   "end": 7.74
+  },
+  {
+   "word": "Three",
+   "start": 8.1,
+   "end": 8.34
+  },
+  {
+   "word": "spots",
+   "start": 8.42,
+   "end": 8.7
+  },
+  {
+   "word": "it",
+   "start": 8.74,
+   "end": 8.82
+  },
+  {
+   "word": "before",
+   "start": 8.86,
+   "end": 9.12
+  },
+  {
+   "word": "the",
+   "start": 9.16,
+   "end": 9.24
+  },
+  {
+   "word": "trap",
+   "start": 9.3,
+   "end": 9.48
+  },
+  {
+   "word": "closes.",
+   "start": 9.56,
+   "end": 10.0
+  },
+  {
+   "word": "Skip",
+   "start": 10.3,
+   "end": 10.5
+  },
+  {
+   "word": "the",
+   "start": 10.54,
+   "end": 10.62
+  },
+  {
+   "word": "ball",
+   "start": 10.68,
+   "end": 10.9
+  },
+  {
+   "word": "over",
+   "start": 10.98,
+   "end": 11.14
+  },
+  {
+   "word": "the",
+   "start": 11.18,
+   "end": 11.26
+  },
+  {
+   "word": "help.",
+   "start": 11.32,
+   "end": 11.56
+  },
+  {
+   "word": "One",
+   "start": 11.86,
+   "end": 11.98
+  },
+  {
+   "word": "is",
+   "start": 12.02,
+   "end": 12.12
+  },
+  {
+   "word": "waiting",
+   "start": 12.18,
+   "end": 12.5
+  },
+  {
+   "word": "on",
+   "start": 12.54,
+   "end": 12.6
+  },
+  {
+   "word": "the",
+   "start": 12.64,
+   "end": 12.68
+  },
+  {
+   "word": "other",
+   "start": 12.74,
+   "end": 12.86
+  },
+  {
+   "word": "side.",
+   "start": 12.96,
+   "end": 13.3
+  }
+ ]
+}
