@@ -3,7 +3,7 @@
 
     python3 tools/gev2/pieces/zb12.py tools/gev2/pieces/stories/zb12-corner-overload.json --anim DIR --out edit.json [--srt subs.srt] [--mix mix.wav] [--clean] [--check]
 
-Play tools/gev2/tactics/scenarios/zb12/gev2-zb12.json (opt-in 3-2 zone `zone32` of defense.py): 1 swings to 2, 2 finds the corner, X5 (low, ball side) closes out, X4 (low, weak side)
+Play tools/gev2/tactics/scenarios/zb12/gev2-zb12.json (opt-in 3-2 zone `zone32co` of defense.py): 1 swings to 2, 2 finds the corner, X5 (low, ball side) closes out, X4 (low, weak side)
 slides across and runs into 4's screen, 5 cuts under the rim to the right block, 3 feeds him, lay-up. The possession ends once; the replay stops before its basket.
 SHOTS   hook       1.6 s, real time: the early screen on the weak-side low man, cut on the contact (before the outcome), no title; the first word at 0.12 s
         formation  elevated, ten men, real time; a faint "3-2" written on the floor goes with the first pass (the movement starts during the hook line)
@@ -14,7 +14,7 @@ SHOTS   hook       1.6 s, real time: the early screen on the weak-side low man, 
         replay     from above, the same side, half speed, REPLAY: the two low men first, the bar of the screen, then at the decision frame ONE dashed line: the skip to 1 (X1 dropped)
         last       the question on the picture, which runs slowly into the first picture of the hook (same camera, same play second): loop
 RULES   one forward play clock from formation to finish; passes, the lay-up and the ball in the air at real speed; slow motion never under 0.25 x; one freeze in the action; never more
-        than two graphics at once (titles count); whole line = run, dashes = passes only, bar = screen; titles placed by placement.py; basket up, every camera on the same side (yaw 8-16).
+        than two graphics at once (titles count); whole line = run, dashes = passes only, bar = screen; titles placed by placement.py; basket up, every camera on the same side of the court (yaw 4-24, offence's right: the corner side).
 """
 import argparse
 import json

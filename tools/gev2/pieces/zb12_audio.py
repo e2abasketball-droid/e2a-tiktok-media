@@ -62,9 +62,13 @@ def main():
     told = f'{a.out}/words.json'
     json.dump([{**w, 'text': w['word']} for w in words], open(told, 'w'))
     snd, voice_in = S.get('sound', {}), a.voice
-    if snd.get('tempo'):                                                                       # the brief wants 165-180 words a minute: the ONE take is slowed (never regenerated), formant kept
+    if snd.get('tempo'):                                                                       # the brief wants 165-180 words a minute: the ONE take is slowed (never regenerated), pitch kept
         voice_in = f'{a.out}/take.tempo.wav'
-        RA.run('ffmpeg', '-v', 'error', '-y', '-i', a.voice, '-af', f"rubberband=tempo={snd['tempo']}:formant=preserved,atrim=start={snd.get('lead_trim', 0.0)},asetpts=PTS-STARTPTS",
+        # atempo (WSOLA) by default: measured on this take at 0.935 it keeps pitch (169.0 Hz = raw), level (+0.2 LU) and the attacks of the consonants (onsets -1 %);
+        # rubberband (formant preserved) lost 0.9 LU, +1.2 Hz and 18 % of the onset sharpness (ZB-09 found the same at 0.87). Both follow the same time line within 6 ms
+        algo = snd.get('tempo_filter', 'atempo')
+        filt = f"atempo={snd['tempo']}" if algo == 'atempo' else f"rubberband=tempo={snd['tempo']}:formant=preserved"
+        RA.run('ffmpeg', '-v', 'error', '-y', '-i', a.voice, '-af', f"{filt},atrim=start={snd.get('lead_trim', 0.0)},asetpts=PTS-STARTPTS",
                '-ar', str(RA.SR), '-ac', '1', '-c:a', 'pcm_s24le', voice_in)
     RA.voice(voice_in, a.out, told, {'curve': curve(S)}, end)                                  # continuous: no cut, no gap
     track = os.path.join(ROOT, a.track or S.get('sound', {}).get('track', TRACK))
@@ -94,7 +98,7 @@ def main():
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
     print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', f'{trim:.2f}').stdout[-800:])
     json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_tail': {**T0, 'from_s': round(t0, 3)},
-               'voice': 'one continuous Nathaniel take (flow PNLf2IWqHGbl4KznCLxo, generation AHQpSCYHM1PnxNcGF55d)' + (f", slowed to tempo {snd['tempo']} (ffmpeg rubberband, formant preserved), first {snd.get('lead_trim', 0.0)} s of silence cut" if snd.get('tempo') else '') + ', processed with voice-dynamics --preserve', 'track': json.load(open(f'{a.out}/music.report.json'))},
+               'voice': 'one continuous Nathaniel take (flow PNLf2IWqHGbl4KznCLxo, generation AHQpSCYHM1PnxNcGF55d)' + (f", slowed to tempo {snd['tempo']} (ffmpeg {snd.get('tempo_filter', 'atempo')}), first {snd.get('lead_trim', 0.0)} s of silence cut" if snd.get('tempo') else '') + ', processed with voice-dynamics --preserve', 'track': json.load(open(f'{a.out}/music.report.json'))},
               open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))
 
