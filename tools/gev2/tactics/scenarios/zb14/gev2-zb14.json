@@ -163,7 +163,7 @@
      8.75
     ]
    ],
-   "start": "drib.start+0.3",
+   "start": "drib.start-0.3",
    "exit": "pop",
    "toward": [
     -1.6,
@@ -178,7 +178,21 @@
    "from": "O3",
    "to": "O1",
    "style": "chest",
-   "start": "max(gs.set+0.2, open1.end+0.1)"
+   "start": "max(gs.set+0.2, open1.end+0.1)",
+   "eyes": 1.05
+  },
+  {
+   "id": "open2",
+   "who": "O1",
+   "do": "relocate",
+   "start": "ret.release+0.15",
+   "path": [
+    [
+     3.7,
+     9.4
+    ]
+   ],
+   "pace": 1.2
   },
   {
    "id": "drift3",
@@ -197,14 +211,18 @@
    "id": "set1",
    "who": "O1",
    "do": "dribble",
-   "start": "ret.catch+0.2",
+   "start": "open2.end",
    "path": [
     [
-     3.6,
-     9.35
+     3.88,
+     9.3
+    ],
+    [
+     4.05,
+     9.12
     ]
    ],
-   "pace": 1.1
+   "pace": 0.75
   },
   {
    "id": "use",
@@ -304,7 +322,8 @@
    "id": "pu",
    "who": "O1",
    "do": "pullup",
-   "start": "use.end+0.05"
+   "start": "use.end+0.05",
+   "flight": 0.94
   }
  ],
  "expect": [
