@@ -31,8 +31,8 @@ from gev2.pieces.tactical21 import clip_at, follow  # noqa: E402
 
 FPS = V1.FPS
 ALL = RD.ALL
-ORDER = ['hook', 'setup', 'pins', 'finish', 'replay', 'close', 'last']
-CLOCKED = ('setup', 'pins', 'finish')
+ORDER = ['hook', 'setup', 'pins', 'finish', 'catch', 'replay', 'close', 'last']
+CLOCKED = ('setup', 'pins', 'finish', 'catch')
 WHITE, GOLD, ICE = '#FFFFFF', '#C9A24D', '#9FC3E6'
 SAFE = (0.04, 0.15, 0.215, 0.30)          # left, right, top, bottom kept free: titles above, subtitles below, the apps' buttons on the right (brief: right 15 %)
 CAST = {'point': 'O1', 'shooter': 'O2', 'passer': 'O3', 'top_pin': 'O4', 'low_pin': 'O5', 'top': 'X2', 'low': 'X4', 'ball_d': 'X1', 'wing_d': 'X3', 'mid': 'X5'}
@@ -155,22 +155,32 @@ class Reel(V1.Reel):
                  [{'ids': self.right, 't0': p0, 't1': self.p_dec}], floor=fl, calm=[self.calm(focus, w('Four') - 0.3, d + 0.3, 0.55)], look='tactical',
                  allow=['line', 'angle', 'flight', 'replay', 'speed'], again='the play goes on, closer to the right side: the two pins')
 
-    # ---- 5 the finish at real speed: the skip leaves on "skip", the catch, set, shot, net; the bigs crash
+    # ---- 5 the skip at real speed, wide: it leaves on "skip", the whole flight over the top of the zone, the two pins still hold (a steady camera: no push-in)
     def finish(self):
-        b, c, d, t0, M = self.b, self.c, self.d('finish'), self.t('finish'), self.M
-        w = lambda s, *q, **k: self.say(s, *q, **k) - t0
+        b, c, d, M = self.b, self.c, self.d('finish'), self.M
         p0 = self.pins_end
         K = self.seg([[0, p0], [d, p0 + d]])
         self.finish_end = K[-1][1]
         cc = lambda t: clip_at(K, t)
-        rel, cat = cc(M['skip.release']), cc(M['skip.catch'])
+        rel = cc(M['skip.release'])
         catch_at = self.pos(c['shooter'], M['skip.catch'])
         fl = self.bars({'top': 0.0, 'low': 0.0}, max(cc(M.get('contact.pin5', M['skip.release'] + 0.4)), cc(M.get('contact.pin4', M['skip.release'] + 0.4))) + 0.1, i=0.0) + \
-            [self.beat(self.line(c['passer'], catch_at, rel - 0.05, cat + 0.3, WHITE, 0.05, dash=[0.26, 0.2], draw=0.3), 'skip')]
-        cam = T.moves(self.FW, [(rel + 0.12, cat + 0.15, self.FT)], d, push=0.002)
-        self.add('finish', K, cam, 'tacticalV21', 'tactical', 'real speed: the skip over the top, 2 catches outside the arc with his feet ready and shoots, the two defenders come too late, the bigs crash',
-                 [{'ids': [c['passer'], c['shooter'], c['top'], c['low']], 't0': p0, 't1': M['shot.release']}, {'ids': [c['shooter']], 't0': M['shot.release'], 't1': b.make}], floor=fl,
-                 look='tactical', allow=['line', 'angle', 'flight', 'replay'], again='the moment the hook showed, now in its place: skip, catch, shot')
+            [self.beat(self.line(c['passer'], catch_at, rel - 0.05, d, WHITE, 0.05, dash=[0.26, 0.2], draw=0.3), 'skip')]
+        cam = T.moves(self.FW, [], d, push=0.002)
+        self.add('finish', K, cam, 'tacticalV21', 'tactical', 'real speed, wide: the skip over the top of the zone from 3 to 2, the two pins hold X2 and X4',
+                 [{'ids': [c['passer'], c['shooter'], c['top'], c['low']], 't0': p0, 't1': K[-1][1]}], floor=fl,
+                 look='tactical', allow=['line', 'angle', 'flight', 'replay'], again='the moment the hook showed, now in its place: the skip')
+
+    # ---- 5b cut in on the catch (same side, motivated by the ball and by "Two"): catch outside the arc with the feet ready, shot, follow-through, net; the bigs crash
+    def catch(self):
+        b, c, d, M = self.b, self.c, self.d('catch'), self.M
+        p0 = self.finish_end
+        K = self.seg([[0, p0], [d, p0 + d]])
+        self.catch_end = K[-1][1]
+        cam = T.moves(self.FT, [], d, push=0.002)
+        self.add('catch', K, cam, 'tacticalV21', 'tactical', 'cut in on the catch: 2 catches outside the arc with his feet ready and shoots before X2 and X4 get there, follow-through held, net; the bigs crash',
+                 [{'ids': [c['shooter'], c['top'], c['low']], 't0': p0, 't1': M['shot.release']}, {'ids': [c['shooter']], 't0': M['shot.release'], 't1': b.make}], floor=[],
+                 look='tactical', allow=['line', 'angle', 'flight', 'replay'], again='the moment the hook showed, now in its place: catch and shot')
 
     # ---- 6 the replay from above, same side, slower: X2 and X4 followed, frozen on the catch with the other read (5 seals inside)
     def replay(self):
@@ -224,11 +234,11 @@ class Reel(V1.Reel):
                                                    **({'beat': beat} if beat else {})}
         A = lambda **k: {'prefer': 'top', 'align': ['left', 'center'], 'min_dur': 0.9, **k}                # never in the right 15 % (brief)
         pins_stop = t('pins') + next(u[0] for u, v in zip(self.shots[self.at['pins']]['time'], self.shots[self.at['pins']]['time'][1:]) if abs(v[1] - u[1]) < 0.01)
-        catch = t('finish') + clip_at(self.shots[self.at['finish']]['time'], self.M['skip.catch'])
-        skip = t('finish') + clip_at(self.shots[self.at['finish']]['time'], self.M['skip.release'])
+        catch = self.film('catch', self.M['skip.catch'])
+        skip = self.film('finish', self.M['skip.release'])
         L = [H(Ti['shift'], s('goes') + 0.08, s('Four') + 0.4, A(size=84, min=56)),
              H(Ti['screens'], s('pins') - 0.05, pins_stop - 0.05, A(size=84, min=56), 'screens'),
-             H(Ti['skip'], max(skip - 0.2, t('finish') + 0.02), catch - S.get('skip_title_before_catch', 0.28), A(size=84, min=56, min_dur=1.0), 'skip')]   # on "skip it across", with the dashes (one idea), off before the camera brings the basket up
+             H(Ti['skip'], max(skip - 0.2, t('finish') + 0.02), min(catch - S.get('skip_title_before_catch', 0.28), t('catch') - 0.05), A(size=84, min=56, min_dur=1.0), 'skip')]   # on "skip it across", with the dashes (one idea), off before the camera brings the basket up
         q0, q1 = self.q_window
         L.append(H(Ti['question'], t('close') + q0, t('close') + q1, {'size': 96, 'min': 60, 'prefer': 'top', 'align': ['center', 'left'], 'min_dur': 1.6, 'pad': 8}, 'question'))
         L.append({'type': 'replay', 't0': round(t('replay') + 0.08, 3), 't1': round(t('replay') + self.replay_hold_at, 3), 'args': {'label': 'REPLAY'}, 'beat': 'replay'})
@@ -247,7 +257,7 @@ class Reel(V1.Reel):
         return L
 
     def edit(self):
-        self.hook(), self.setup(), self.pins(), self.finish(), self.replay(), self.close()
+        self.hook(), self.setup(), self.pins(), self.finish(), self.catch(), self.replay(), self.close()
         got = sum(round(s['duration'] * FPS) for s in self.shots)
         assert got == self.cut['last'], (got, self.cut['last'])
         return {'format': 'reel', 'fps': FPS, 'id': self.S['id'], 'shots': self.shots, 'cuts': [], 'layers': [] if self.clean else self.layers()}
@@ -273,14 +283,18 @@ class Reel(V1.Reel):
             got = self.film(k, p)
             if abs(got - want) > tol:
                 out.append(f'{text} ({got:.2f} s against {want:.2f} s)')
-        catch = self.film('finish', M['skip.catch'])
+        catch = self.film('catch', M['skip.catch'])
         if not s('Two') - 0.1 <= catch <= s('Two', 'catch,'):
             out.append(f'the catch ({catch:.2f} s) is not between "Two" and "catch"')
-        if clip_at(self.shots[self.at['finish']]['time'], b.make) > self.d('finish') - 0.3:
-            out.append('finish: the shot ends before the net has moved')
+        if not 0.05 <= catch - self.t('catch') <= 0.3:
+            out.append(f"the cut in comes {catch - self.t('catch'):.2f} s before the catch (0.05-0.3: on the action)")
+        if self.t('catch') - self.film('finish', M['skip.release']) < 0.8:
+            out.append('the wide shot shows less than 0.8 s of the skip flight')
+        if clip_at(self.shots[self.at['catch']]['time'], b.make) > self.d('catch') - 0.3:
+            out.append('catch: the shot ends before the net has moved')
         if self.shots[self.at['hook']]['time'][-1][1] > M['shot.release'] - 0.1:
             out.append('hook: the ball leaves the hands inside the hook (the outcome must not be seen)')
-        for kk in ('hook', 'setup', 'pins', 'finish'):                      # main action: real speed, a little slower at most, or a freeze
+        for kk in ('hook', 'setup', 'pins', 'finish', 'catch'):                      # main action: real speed, a little slower at most, or a freeze
             K = self.shots[self.at[kk]]['time']
             for (x0, y0), (x1, y1) in zip(K, K[1:]):
                 v = (y1 - y0) / max(1e-6, x1 - x0)
@@ -322,8 +336,8 @@ class Reel(V1.Reel):
         return {'swing_release': round(self.film('setup', M['swing.release']), 3), 'swing_catch': round(self.film('setup', M['swing.catch']), 3),
                 'pin4_set': round(self.film('pins', M['pin4.set']), 3), 'pin5_set': round(self.film('pins', M['pin5.set']), 3), 'decision_freeze': frz('pins'),
                 'skip_release': round(self.film('finish', M['skip.release']), 3), 'contact_pin4': round(self.film('finish', M['contact.pin4']), 3),
-                'contact_pin5': round(self.film('finish', M['contact.pin5']), 3), 'catch': round(self.film('finish', M['skip.catch']), 3),
-                'shot_release': round(self.film('finish', M['shot.release']), 3), 'net': round(self.film('finish', b.make), 3), 'replay': self.t('replay'),
+                'contact_pin5': round(self.film('finish', M['contact.pin5']), 3), 'catch': round(self.film('catch', M['skip.catch']), 3),
+                'shot_release': round(self.film('catch', M['shot.release']), 3), 'net': round(self.film('catch', b.make), 3), 'replay': self.t('replay'),
                 'replay_hold': round(self.t('replay') + self.replay_hold_at, 3), 'close': self.t('close'), 'question': [round(self.t('close') + x, 3) for x in self.q_window],
                 'loop': round(self.cut['last'] / FPS, 3)}
 

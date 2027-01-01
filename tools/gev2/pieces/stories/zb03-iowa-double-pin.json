@@ -18,6 +18,7 @@
   "setup": 48,
   "pins": 194,
   "finish": 308,
+  "catch": 345,
   "replay": 428,
   "close": 534,
   "last": 663
@@ -166,5 +167,6 @@
    "before either\ndefender gets there."
   ]
  ],
- "replay_lead": 0.14
+ "replay_lead": 0.14,
+ "skip_title_before_catch": 0.22
 }
