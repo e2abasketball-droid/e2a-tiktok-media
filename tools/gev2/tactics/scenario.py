@@ -129,6 +129,8 @@ def offence(spec, marks, spots, notes):
                 e['arc'] = a.get('arc', 3.0)
             if a.get('lob'):
                 e['lob'] = True                                      # high arc, caught above the head (motion/behave.py lob_catch)
+            if a.get('catchFace'):                                   # opt-in (ZB-13): the receiver already faces this way as he catches (e.g. 'rim':
+                e['catchFace'] = a['catchFace']                      # a set corner shooter catches with his feet to the basket, no square-up turn = no pivot steps)
             v = abs(rb(t1 + 0.03) - rb(t1 - 0.03)) / 0.06
             if v > 1.5:
                 e['lead'] = True
@@ -381,7 +383,7 @@ def engine_actions(R, dur):
             if e['from'] == o:
                 cuts.append((max(0, e['t0'] - e.get('eyes', 0.35)), e['t0'] + 0.22, 'face', e['to']))
             if e['to'] == o:
-                cuts.append((max(0, e['t1'] - 0.45), e['t1'] + 0.12, 'catchReady', e['from']))
+                cuts.append((max(0, e['t1'] - 0.45), e['t1'] + 0.12, 'catchReady', e.get('catchFace', e['from'])))
                 nxt = next((x['t0'] for x in passes if x['from'] == o and x['t0'] > e['t1']), fin['t0'] if fin and fin['player'] == o else dur)
                 cuts.append((e['t1'] + 0.12, max(e['t1'] + 0.14, nxt - 0.36), 'face', 'rim'))
         for s in R['screens']:

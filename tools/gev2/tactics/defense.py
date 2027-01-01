@@ -1052,6 +1052,12 @@ class Defence:
             if Q.imag > 4.4 and abs(Q.real) < 3.8 and abs(T - Q) < 2.2 and abs(B - HOOP) > 2.6:
                 T = Q + unit(T - Q + unit(Q - HOOP) * 1.6) * 1.2            # above him, on the ball side of the top: no walk round his body
                 return T, VB * 0.2, V_RUN, 4.8, 'zone', 0.22
+            if Q.imag > 4.4 and abs(Q.real) < 3.8 and abs(B - HOOP) <= 2.6 and abs(P - Q) < 2.6:
+                u = unit(T - P)                                           # ball at the rim: he sinks, but round the high man, not through him
+                a = dot(Q - P, u)
+                C = P + u * a
+                if 0 < a < abs(T - P) and abs(C - Q) < 1.15:
+                    return Q + (unit(C - Q) if abs(C - Q) > 1e-3 else u * 1j) * 1.25, 0j, V_RUN, 4.8, 'zone', 0.15
         if d in sl.get('weak', {}):
             w = sl['weak'][d]
             s = 1 if zone_spot(d, complex(0, 8.9), KEYS_131).real > 0 else -1      # his side of the floor
