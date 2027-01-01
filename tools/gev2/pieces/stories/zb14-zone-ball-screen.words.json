@@ -1,0 +1,236 @@
+{
+ "source": "stretched copy of template/tactical/episodes/zb14/words-stt.json (real Scribe STT of the ONE Nathaniel take, flow m96EoFPAziwaeoELcMG4 gen Ss2TdIoNMB9mYbbC5RrN): times / 0.9624 = the take played at tempo 0.9624 (template/public/zb14/take-nathaniel-t0962.flac, 179 wpm), voice starts at second 0 of the film",
+ "tempo": 0.9624,
+ "words": [
+  {
+   "word": "A",
+   "start": 0.062,
+   "end": 0.125
+  },
+  {
+   "word": "guard",
+   "start": 0.208,
+   "end": 0.478
+  },
+  {
+   "word": "screening",
+   "start": 0.54,
+   "end": 0.873
+  },
+  {
+   "word": "for",
+   "start": 0.935,
+   "end": 1.039
+  },
+  {
+   "word": "another",
+   "start": 1.081,
+   "end": 1.434
+  },
+  {
+   "word": "guard",
+   "start": 1.517,
+   "end": 1.746
+  },
+  {
+   "word": "can",
+   "start": 1.829,
+   "end": 1.995
+  },
+  {
+   "word": "split",
+   "start": 2.099,
+   "end": 2.452
+  },
+  {
+   "word": "a",
+   "start": 2.515,
+   "end": 2.556
+  },
+  {
+   "word": "one-three-one.",
+   "start": 2.618,
+   "end": 3.367
+  },
+  {
+   "word": "Move",
+   "start": 3.761,
+   "end": 3.928
+  },
+  {
+   "word": "the",
+   "start": 3.969,
+   "end": 4.032
+  },
+  {
+   "word": "ball",
+   "start": 4.094,
+   "end": 4.281
+  },
+  {
+   "word": "left",
+   "start": 4.426,
+   "end": 4.697
+  },
+  {
+   "word": "first.",
+   "start": 4.821,
+   "end": 5.237
+  },
+  {
+   "word": "On",
+   "start": 5.507,
+   "end": 5.569
+  },
+  {
+   "word": "the",
+   "start": 5.59,
+   "end": 5.653
+  },
+  {
+   "word": "return",
+   "start": 5.673,
+   "end": 6.027
+  },
+  {
+   "word": "pass,",
+   "start": 6.131,
+   "end": 6.401
+  },
+  {
+   "word": "Two",
+   "start": 6.671,
+   "end": 6.858
+  },
+  {
+   "word": "screens",
+   "start": 6.941,
+   "end": 7.273
+  },
+  {
+   "word": "the",
+   "start": 7.336,
+   "end": 7.419
+  },
+  {
+   "word": "top",
+   "start": 7.502,
+   "end": 7.689
+  },
+  {
+   "word": "defender.",
+   "start": 7.731,
+   "end": 8.209
+  },
+  {
+   "word": "One",
+   "start": 8.583,
+   "end": 8.749
+  },
+  {
+   "word": "turns",
+   "start": 8.853,
+   "end": 9.102
+  },
+  {
+   "word": "the",
+   "start": 9.144,
+   "end": 9.227
+  },
+  {
+   "word": "corner.",
+   "start": 9.289,
+   "end": 9.622
+  },
+  {
+   "word": "The",
+   "start": 10.037,
+   "end": 10.141
+  },
+  {
+   "word": "wing",
+   "start": 10.183,
+   "end": 10.349
+  },
+  {
+   "word": "stays",
+   "start": 10.474,
+   "end": 10.765
+  },
+  {
+   "word": "wide,",
+   "start": 10.848,
+   "end": 11.139
+  },
+  {
+   "word": "the",
+   "start": 11.388,
+   "end": 11.471
+  },
+  {
+   "word": "middle",
+   "start": 11.534,
+   "end": 11.741
+  },
+  {
+   "word": "drops,",
+   "start": 11.845,
+   "end": 12.219
+  },
+  {
+   "word": "and",
+   "start": 12.406,
+   "end": 12.51
+  },
+  {
+   "word": "that",
+   "start": 12.552,
+   "end": 12.677
+  },
+  {
+   "word": "little",
+   "start": 12.884,
+   "end": 13.092
+  },
+  {
+   "word": "pocket",
+   "start": 13.217,
+   "end": 13.57
+  },
+  {
+   "word": "is",
+   "start": 13.633,
+   "end": 13.882
+  },
+  {
+   "word": "all",
+   "start": 14.007,
+   "end": 14.194
+  },
+  {
+   "word": "One",
+   "start": 14.256,
+   "end": 14.422
+  },
+  {
+   "word": "needs",
+   "start": 14.485,
+   "end": 14.776
+  },
+  {
+   "word": "for",
+   "start": 14.817,
+   "end": 14.9
+  },
+  {
+   "word": "a",
+   "start": 14.963,
+   "end": 15.046
+  },
+  {
+   "word": "pull-up.",
+   "start": 15.087,
+   "end": 15.482
+  }
+ ]
+}

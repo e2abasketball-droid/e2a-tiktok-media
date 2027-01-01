@@ -253,9 +253,10 @@ registerPainter('pass', (g, c, a) => {
 });
 /** lane: {a, b, w0, w1} */
 registerPainter('corridor', (g, c, a) => corridor(g, arg(c, a.a), arg(c, a.b), a.w0 ?? 0.5, a.w1 ?? 1.4, {color: a.color ?? c.pal.attack, fill: a.fill}));
-/** polygon zone: {poly, color?, hatch?} ; circle zone: {at, r} */
+/** polygon zone: {poly, color?, hatch?} ; circle zone: {at, r}. A corner of `poly` may be a player id (opt-in): it follows the ground point under his drawn body, so the shape of a zone
+ *  defence moves with its men (ZB-14 1-3-1 outline); corners given as [x, y] stay where they are, as before */
 registerPainter('zone', (g, c, a) => {
-  if (a.poly) zone(g, a.poly, {color: a.color ?? c.pal.space, fill: a.fill ?? 0.2, hatch: a.hatch, width: a.width});
+  if (a.poly) zone(g, (a.poly as (V2 | string)[]).map((p) => (typeof p === 'string' ? c.foot(p) : p)), {color: a.color ?? c.pal.space, fill: a.fill ?? 0.2, hatch: a.hatch, width: a.width});
   else { const [x, y] = arg(c, a.at); ring(g, x, y, a.r ?? 1, {color: a.color ?? c.pal.space, fill: a.fill ?? 0.5, width: a.width ?? 0.05, dash: a.dash}); }
 });
 /** screen mark: a bar on the floor where the screen is set, square to the screened defender: {id, on} */
