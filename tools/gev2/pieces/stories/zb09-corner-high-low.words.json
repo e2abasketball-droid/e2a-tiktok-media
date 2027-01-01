@@ -1,0 +1,240 @@
+{
+ "source": "ElevenLabs alignment of take YOISVZCPT7NJl8KR0eZS (flow EkMio8A4MZQIQYf8Ozkm, node w5o6jcPgKmGsLQv66I8C, 283 cr, Nathaniel eleven_v4, 14.37 s), direction tag removed. The aligner runs 0.2-0.4 s into the pauses, so each phrase was mapped linearly onto its real span on the waveform (silencedetect -38 dB, d 0.06): P1 0.026-2.062, P2 2.472-4.820, P3 5.137-7.257, P4 7.539-9.547, P5 9.843-10.895, P6 10.992-12.212, P7 12.469-14.029. Whole take = master voice (no alt hook).",
+ "words": [
+  {
+   "word": "This",
+   "start": 0.026,
+   "end": 0.169
+  },
+  {
+   "word": "shot",
+   "start": 0.24,
+   "end": 0.383
+  },
+  {
+   "word": "fake",
+   "start": 0.455,
+   "end": 0.669
+  },
+  {
+   "word": "gets",
+   "start": 0.776,
+   "end": 0.883
+  },
+  {
+   "word": "your",
+   "start": 0.955,
+   "end": 1.026
+  },
+  {
+   "word": "center",
+   "start": 1.098,
+   "end": 1.383
+  },
+  {
+   "word": "a",
+   "start": 1.455,
+   "end": 1.526
+  },
+  {
+   "word": "layup.",
+   "start": 1.633,
+   "end": 2.062
+  },
+  {
+   "word": "Send",
+   "start": 2.472,
+   "end": 2.614
+  },
+  {
+   "word": "the",
+   "start": 2.65,
+   "end": 2.685
+  },
+  {
+   "word": "ball",
+   "start": 2.757,
+   "end": 2.899
+  },
+  {
+   "word": "to",
+   "start": 2.934,
+   "end": 2.97
+  },
+  {
+   "word": "the",
+   "start": 3.041,
+   "end": 3.112
+  },
+  {
+   "word": "corner",
+   "start": 3.184,
+   "end": 3.397
+  },
+  {
+   "word": "against",
+   "start": 3.539,
+   "end": 3.753
+  },
+  {
+   "word": "a",
+   "start": 3.824,
+   "end": 3.895
+  },
+  {
+   "word": "three-two.",
+   "start": 4.037,
+   "end": 4.82
+  },
+  {
+   "word": "Watch",
+   "start": 5.137,
+   "end": 5.211
+  },
+  {
+   "word": "the",
+   "start": 5.286,
+   "end": 5.36
+  },
+  {
+   "word": "low",
+   "start": 5.435,
+   "end": 5.509
+  },
+  {
+   "word": "defender",
+   "start": 5.621,
+   "end": 5.955
+  },
+  {
+   "word": "run",
+   "start": 6.03,
+   "end": 6.104
+  },
+  {
+   "word": "out",
+   "start": 6.178,
+   "end": 6.327
+  },
+  {
+   "word": "to",
+   "start": 6.364,
+   "end": 6.402
+  },
+  {
+   "word": "contest.",
+   "start": 6.811,
+   "end": 7.257
+  },
+  {
+   "word": "Five",
+   "start": 7.539,
+   "end": 7.75
+  },
+  {
+   "word": "drops",
+   "start": 7.856,
+   "end": 7.962
+  },
+  {
+   "word": "behind",
+   "start": 8.032,
+   "end": 8.314
+  },
+  {
+   "word": "him",
+   "start": 8.384,
+   "end": 8.455
+  },
+  {
+   "word": "and",
+   "start": 8.525,
+   "end": 8.596
+  },
+  {
+   "word": "shows",
+   "start": 8.666,
+   "end": 8.807
+  },
+  {
+   "word": "a",
+   "start": 8.948,
+   "end": 9.136
+  },
+  {
+   "word": "hand.",
+   "start": 9.324,
+   "end": 9.547
+  },
+  {
+   "word": "Three",
+   "start": 9.843,
+   "end": 10.068
+  },
+  {
+   "word": "sells",
+   "start": 10.144,
+   "end": 10.369
+  },
+  {
+   "word": "the",
+   "start": 10.444,
+   "end": 10.519
+  },
+  {
+   "word": "shot,",
+   "start": 10.594,
+   "end": 10.895
+  },
+  {
+   "word": "then",
+   "start": 10.992,
+   "end": 11.066
+  },
+  {
+   "word": "bounces",
+   "start": 11.103,
+   "end": 11.362
+  },
+  {
+   "word": "it",
+   "start": 11.436,
+   "end": 11.51
+  },
+  {
+   "word": "inside.",
+   "start": 11.842,
+   "end": 12.212
+  },
+  {
+   "word": "The",
+   "start": 12.469,
+   "end": 12.534
+  },
+  {
+   "word": "help",
+   "start": 12.631,
+   "end": 12.729
+  },
+  {
+   "word": "arrives",
+   "start": 12.794,
+   "end": 13.119
+  },
+  {
+   "word": "one",
+   "start": 13.184,
+   "end": 13.249
+  },
+  {
+   "word": "step",
+   "start": 13.379,
+   "end": 13.574
+  },
+  {
+   "word": "late.",
+   "start": 13.704,
+   "end": 14.029
+  }
+ ]
+}
