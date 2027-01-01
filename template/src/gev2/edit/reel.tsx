@@ -87,8 +87,8 @@ const Cta: React.FC<LayerProps> = ({a, c}) => {
 /** MARK {w?: share of the width, y?: middle of the logo (share of the height), line?: 'FOLLOW FOR MORE *BASKETBALL IQ*'} : the 2026 logo, small, over the running picture (no card, no dark screen),
  *  uncovered (never redrawn), and one quiet line under it */
 const Mark: React.FC<LayerProps> = ({a, c}) => {
-  // x (opt-in, share of the width) = centre of the logo; without it the mark stands in the middle as before
-  const lw = (a.w ?? 0.2) * c.W, lh = lw / LOGO_ASPECT, cy = (a.y ?? 0.8) * c.H, cx = a.x === undefined ? c.W / 2 : a.x * c.W, line = a.line ? String(a.line) : '', S = (a.size ?? 46) * c.u;
+  // cx (opt-in, share of the width) = centre of the logo; without it the mark stands in the middle as before (ZB-01's `x` = left edge belongs to identity.tsx)
+  const lw = (a.w ?? 0.2) * c.W, lh = lw / LOGO_ASPECT, cy = (a.y ?? 0.8) * c.H, cx = a.cx === undefined ? c.W / 2 : a.cx * c.W, line = a.line ? String(a.line) : '', S = (a.size ?? 46) * c.u;
   return (
     <div style={{position: 'absolute', inset: 0, opacity: 1 - leave(c)}}>
       <LogoReveal s={c.since} w={lw} whole={1.0} style={{position: 'absolute', left: cx - lw / 2, top: cy - lh / 2}} />

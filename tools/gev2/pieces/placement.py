@@ -99,7 +99,7 @@ def fixed_boxes(layer, t):
     elif ty == 'mark':
         lw = a.get('w', 0.2) * W
         cy = a.get('y', 0.8) * H
-        cx = a.get('x', 0.5) * W                     # opt-in x: centre of the logo (reel.tsx Mark)
+        cx = a.get('cx', 0.5) * W                    # opt-in cx: centre of the logo (reel.tsx Mark)
         out.append((cx - lw / 2, cy - lw * 0.5, cx + lw / 2, cy + lw * 0.5 + (90 if a.get('line') else 0)))
         if a.get('line'):
             ww = real(plain(a['line'])) * a.get('size', 46)
