@@ -16,6 +16,19 @@ Coverage dictionary (scenario spec, key "coverage"):
   gap131        [1.25, 1.0]   (zone131) metres the 1-3-1 ball man stays in front of the ball, far from (> 7.1 m) / near the hoop
   shade131      {'X1': 0.4}   (zone131, default) metres the ball man shades the ball's middle shoulder above the free-throw line: the point forces the ball
                               to the side. Closeouts brake with braking.closeout (3.1)
+  slide131      (zone131, opt-in, Zone Busters 13 "Slide": the runner leaves the baseline, the weak-side post slides behind the zone)
+                  {'runner': {'X4': {'wait': 0.3, 'shade': 0.7, 'gap': 1.0, 'brake': 3.6, 'recover': 0.25}}, 'high': {'X5': 'O5'},
+                   'weak': {'X2': {'watch': 'O1', 'share': 0.45, 'late': 0.2}}}
+                `runner` closes out on a corner ball only once it is CAUGHT there: while it flies he takes one adjustment step of `shade` m toward it,
+                  then he waits `wait` s more than his reaction (the man behind him) and sprints out (mark `X4.go` = his first step). When the ball leaves
+                  the corner past him he needs `recover` s to stop and turn, then runs back at the ball and the rim (mark `X4.recover`; after the shot he
+                  keeps recovering to the rim);
+                `high` middle man stays with that attacker while he is high (free-throw line, elbows): between him and the rim, shaded to the ball,
+                  instead of dropping to the ball-side post; a team mate whose spot falls on that attacker keeps his top side. A pass to the rim makes
+                  him turn (0.2 s) and collapse late from where he stands;
+                `weak` wing keeps the skip pass in mind: with the ball low on the other side he stays `share` of the way from his rim spot to the split
+                  between `watch` and the rim, and rotates to the rim only when an attacker slides under the basket to the ball side (seen `late` s
+                  after his reaction; mark `X2.help`). Reactions are logged (sprints out to / recovers to / helps on)
   out           'X3' | 'X5'   (zone212) who of the second line leaves his area when the ball comes off the screens free (default: nobody, they stay home)
   stay          ['X5']        (zone23) from the catch in the lane on, these men never step up to the ball and hold their spot (high-post read: the middle man stays low)
   collapse      {'X3': 'O4'}  (zone23) from the catch in the lane on, this man leaves his area for this attacker under the rim (the corner is left open)
@@ -310,6 +323,7 @@ class Defence:
         self.stand = {}
         self.zonal = cov.get('scheme') in ('zone23', 'zone212', 'zone131')
         self.bx131, self.from131 = {}, {}               # zone131: ball man as each defender last saw it (hysteresis); where a `wait` man started his show step
+        self.s131 = {'kc': {}, 'on': {}, 'kr': {}, 'from': {}, 'help': {}}     # zone131 slide131: corner catch / man / release steps of the runner, his step start, weak help step
         self.free_k = self.from_ = None                 # zone212: step at which the ball came off the screens with nobody on it; spot the man who steps out left
         self.rim_k = None                               # zone212: step at which the ball gets to the rim
         self.lane_k = None                              # zone23 high-post reads: step at which the ball is caught in the lane
@@ -505,9 +519,14 @@ class Defence:
             self.marks['pass.' + rcv] = e['t0']
             old, new = self.ball_man131(c.P[e['from']][c.k(e['t0'])]), self.ball_man131(C)
             st = {'stimulus': f"pass {e['from']}->{rcv}", 'stim': round(e['t0'], 2)}
-            if new:
+            sl = self.cov.get('slide131', {})                          # slide131 (opt-in): its own roles log what they really do
+            if new and new in sl.get('runner', {}):
+                self.log.append({'who': new, 'what': 'shades toward ' + rcv, **st, 'delay': round(self.react[new], 2)})
+            elif new and new in sl.get('high', {}) and abs(C - HOOP) < 2.8:
+                self.log.append({'who': new, 'what': 'collapses late on ' + rcv, **st, 'delay': round(self.react[new], 2)})
+            elif new:
                 self.log.append({'who': new, 'what': 'closes out to ' + rcv, **st, 'delay': round(self.react[new], 2)})
-            if old and old != new:
+            if old and old != new and not (old in sl.get('runner', {}) and abs(C - HOOP) < 2.8):
                 self.log.append({'who': old, 'what': 'shifts with the ball', **st, 'delay': round(self.react[old], 2)})
             return
         if self.zonal:
@@ -905,6 +924,10 @@ class Defence:
         area holds a cutter takes one step at him. On a pass the new ball man closes out during the flight, the others slide. From the moment the
         ball comes off a ball screen free (mark `free`) the coverage's `free` reactions replace these rules for their men (each after his reaction)"""
         c, cov, P = self.c, self.cov, self.pos[d]
+        if 'slide131' in cov:                                         # opt-in roles of the Slide read (runner, high post, weak wing) come first
+            r = self.slide131(d, k, own, B, VB, fl)
+            if r:
+                return r
         fr = cov.get('free', {})
         T = zone_spot(d, B, KEYS_131)
         if abs(B - HOOP) < 2.6 and fl is None:                         # ball at the rim: everybody shrinks to it, nobody runs away from it
@@ -959,6 +982,118 @@ class Defence:
                 break
         return T, VB * 0.25, V_RUN + 0.6, 4.8, 'zone', 0.28
 
+    def slide131(self, d, k, own, B, VB, fl):
+        """zone131 + slide131 (opt-in): the three roles of the Slide read. Returns a decision, or None = the normal 1-3-1 rules"""
+        c, sl, P, st = self.c, self.cov['slide131'], self.pos[d], self.s131
+        low = lambda Q: Q.imag < 3.3 and abs(Q.real) > 4.6                       # corner or deep short corner: the runner's ball
+        kd = max(0, k - self.rk[d])
+        if d in sl.get('runner', {}):
+            r = sl['runner'][d]
+            if d not in st['kc']:                                     # the REAL catch in the corner: he sees it one reaction later, then waits
+                o = c.owner[k]
+                if o and o[0] == 'O' and c.flight[k] is None and low(c.P[o][k]):
+                    st['kc'][d], st['on'][d] = k, o
+                    self.marks[d + '.go'] = c.t[k] + self.react[d] + r.get('wait', 0.0)
+                    self.log.append({'who': d, 'what': 'sprints out to ' + o, 'stimulus': 'catch in the corner', 'stim': round(c.t[k], 2),
+                                     'delay': round(self.react[d] + r.get('wait', 0.0), 2)})
+            on = st['on'].get(d)
+            if on and d not in st['kr']:                              # the ball leaves the corner: release step of that pass
+                e = c.flight[k]
+                if e is not None and e['from'] == on:
+                    st['kr'][d] = k
+                    self.marks[d + '.recover'] = c.t[k] + self.react[d] + r.get('recover', 0.25)
+                    self.log.append({'who': d, 'what': 'recovers to ' + e['to'], 'stimulus': f"pass {on}->{e['to']}", 'stim': round(c.t[k], 2),
+                                     'delay': round(self.react[d] + r.get('recover', 0.25), 2)})
+            if d in st['kr']:
+                k1 = st['kr'][d] + self.rk[d]
+                if k < k1:
+                    pass                                              # he has not seen the pass yet: the closeout goes on (below)
+                elif k < k1 + int(round(r.get('recover', 0.25) / DT)):
+                    return P, 0j, 1.0, 6.5, 'closeout', 0.05          # stop and turn (chop steps): his run carries him on
+                else:
+                    e = next(x for x in c.ball if x['type'] == 'pass' and x['from'] == st['on'][d] and c.k(x['t0']) == st['kr'][d])
+                    R = c.P[e['to']][min(c.n - 1, k)]
+                    return R + unit(P - R) * 1.3, 0j, V_SPRINT, 4.5, 'recover', 0.10
+            if d in st['kc']:
+                kgo = st['kc'][d] + self.rk[d] + int(round(r.get('wait', 0.0) / DT))
+                if k >= kgo:                                          # sprint out at the corner man, stop short of him with two feet
+                    Q = c.P[st['on'][d]][kd]
+                    gap = r.get('gap', self.cov.get('gap131', (1.25, 1.0))[1])
+                    T = Q + unit(HOOP - Q) * gap                      # a sprint while far, the closeout (chop steps) in the last metre
+                    return T, 0j, V_SPRINT, r.get('brake', 3.6), 'closeout' if abs(T - P) < 1.0 else 'recover', 0.05
+            if (fl is not None and low(c.P[fl['to']][c.k(fl['t1'])])) or d in st['kc']:
+                P0 = st['from'].setdefault(d, P)                      # one adjustment step to the ball side while the ball flies / he reads
+                Cn = c.P[fl['to']][c.k(fl['t1'])] if fl is not None else c.P[st['on'][d]][kd]
+                return P0 + unit(Cn - P0) * r.get('shade', 0.7), 0j, V_SLIDE, 5.0, 'zone', 0.10
+        if d in sl.get('high', {}):
+            A = sl['high'][d]
+            Q, VQ = self.see(A, k, d)
+            R = None
+            if fl is not None and abs(c.P[fl['to']][c.k(fl['t1'])] - HOOP) < 2.8 and fl['to'] != A:
+                R, t0 = fl['to'], fl['t0']
+            elif fl is None and own and own != A and abs(B - HOOP) < 2.8:
+                R, t0 = own, next((e['t0'] for e in reversed(c.ball) if e['type'] == 'pass' and e['to'] == own and e['t0'] <= k * DT), k * DT)
+            if R is not None:                                         # a pass to the rim behind him: he turns, then collapses late
+                if k * DT < t0 + self.react[d] + 0.2:
+                    return P, 0j, 1.0, 6.0, 'zone', 0.05
+                X = c.P[R][min(c.n - 1, k)]                           # second line: he arrives 1.9 m off the finisher, the weak wing has the first hand
+                return X + unit(P - X) * 1.9, 0j, V_SPRINT, 4.5, 'help', 0.08
+            if Q.imag > 4.4 and abs(Q.real) < 3.8 and own != A:
+                T = Q + unit(unit(HOOP - Q) + unit(B - Q) * 0.35) * 1.0
+                return T, VQ * 0.8, V_RUN, 5.0, 'deny', 0.12
+        for x, A in sl.get('high', {}).items():                       # the point (or a wing) whose spot falls on the high man keeps his top side
+            if d == x or own == A:
+                continue
+            bx = self.bx131[d] = self.ball_man131(B, (), self.bx131.get(d))
+            if d == bx:
+                break
+            Q, _ = self.see(A, k, d)
+            T = zone_spot(d, B, KEYS_131)
+            if Q.imag > 4.4 and abs(Q.real) < 3.8 and abs(T - Q) < 2.2 and abs(B - HOOP) > 2.6:
+                T = Q + unit(T - Q + unit(Q - HOOP) * 1.6) * 1.2            # above him, on the ball side of the top: no walk round his body
+                return T, VB * 0.2, V_RUN, 4.8, 'zone', 0.22
+        if d in sl.get('weak', {}):
+            w = sl['weak'][d]
+            s = 1 if zone_spot(d, complex(0, 8.9), KEYS_131).real > 0 else -1      # his side of the floor
+            lk = max(0, k - self.rk[d] - int(round(w.get('late', 0.0) / DT)))
+            if d not in st['help'] and k < (c.shot_k if c.shot_k is not None else 10 ** 9):
+                for o in c.P:
+                    if o == c.owner[lk] and c.flight[lk] is None:
+                        continue
+                    Q, VQ = c.P[o][lk], c.V[o][lk]
+                    if abs(Q - HOOP) < 3.2 and Q.imag < 2.6 and dot(VQ, complex(-s, 0)) > 1.6 and B.real * s < -1.0:
+                        st['help'][d] = (k, o)
+                        self.marks[d + '.help'] = c.t[k]
+                        self.log.append({'who': d, 'what': 'helps on ' + o, 'stimulus': o + ' slides under the rim', 'stim': round(c.t[lk], 2),
+                                         'delay': round(c.t[k] - c.t[lk], 2)})
+                        break
+            if d in st['help']:
+                o = st['help'][d][1]
+                Q, VQ = self.see(o, k, d)
+                Qa = Q + VQ * 0.3
+                return Qa + unit(P - Qa) * 1.0, 0j, V_SPRINT, 4.5, 'help', 0.06
+            if B.real * s < -1.0 and B.imag < 4.6:
+                Wp, _ = self.see(w['watch'], k, d)
+                T = zone_spot(d, B, KEYS_131)
+                sp = Wp + unit(HOOP - Wp) * min(2.6, abs(HOOP - Wp) * 0.45)
+                return T + (sp - T) * w.get('share', 0.45), 0j, V_RUN, 4.8, 'zone', 0.20
+        return None
+
+    def after_shot_slide131(self, d, k):
+        """slide131 after the shot: the runner keeps recovering to the rim, the late helpers arrive with a hand up a metre from the shooter"""
+        sl, c, P = self.cov['slide131'], self.c, self.pos[d]
+        S = c.P[c.shooter][min(c.n - 1, k)]
+        if d in sl.get('runner', {}) and d in self.s131['kr'] and abs(P - HOOP) > 2.0:
+            return HOOP + unit(P - HOOP) * 1.8, 0j, V_SPRINT, 4.5, 'recover', 0.15
+        late = [x for x in list(sl.get('weak', {})) + list(sl.get('high', {})) if x in sl.get('high', {}) or x in self.s131['help']]
+        if d in late and abs(P - S) < 3.8:
+            if 'cont' not in self.s131:                                # ONE late helper contests (the nearest when the ball goes up),
+                self.s131['cont'] = min(late, key=lambda x: abs(self.pos[x] - S))   # the other walls up behind him: no pile-up
+            if d == self.s131['cont']:
+                return S + unit(P - S) * 0.95, 0j, V_RUN, 5.5, 'contest', 0.15
+            return S + unit(P - S) * max(1.9, min(abs(P - S), 3.0)), 0j, V_RUN, 5.0, 'boxout', 0.2
+        return None
+
     def trail(self, d, k, M, VM):
         """hit by a screen he did not see: he was watching the ball, so he looks for his man late and stays behind him"""
         P, far = self.pos[d], self.cov['trail'][d]
@@ -974,6 +1109,10 @@ class Defence:
         M = c.P[man][min(c.n - 1, k)] if man else c.P[c.shooter][k]
         P = self.pos[d]
         if self.cov.get('scheme') == 'zone131':
+            if 'slide131' in self.cov:
+                r = self.after_shot_slide131(d, k)
+                if r:
+                    return r
             S = c.P[c.shooter][min(c.n - 1, k)]
             if d in self.cov.get('free', {}).get('drop', {}) and abs(P - S) < 4.5:
                 return S + unit(P - S) * 1.0, 0j, V_RUN, 5.5, 'contest', 0.2      # the late contest goes on: hand up, he stops a metre from the shooter

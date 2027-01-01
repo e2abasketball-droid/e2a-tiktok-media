@@ -1,0 +1,60 @@
+{
+ "id": "gev2-zb13",
+ "title": "Zone Busters 13: Slide behind the 1-3-1",
+ "concept": "zone-131-slide",
+ "teaches": "One defender of the 1-3-1 owns the whole baseline. Swing the ball to the corner and keep Five high at the elbow so the middle man cannot drop. The runner has to sprint out to the corner; his first step is Four's cue to slide behind the zone. A quick pass from the corner beats the late rotation of the weak-side wing for a layup.",
+ "target": "Corner ball, runner out, slide behind the zone, layup",
+ "duration": 8.2,
+ "ball": "O1",
+ "live": true,
+ "hands": {"O1": "R"},
+ "offence": {
+  "O1": {"at": [2.5, 8.45], "role": "Point guard, top left: first pass, then the weak-side wing (the skip if the wing sinks)"},
+  "O2": {"at": [-2.5, 8.45], "role": "Guard, top right: swings the ball to the corner"},
+  "O3": {"at": [-6.85, 1.3], "role": "Right corner: catches with the shot ready, feeds the slide"},
+  "O5": {"at": [-0.2, 6.15], "role": "High post: steps to the right elbow without going down, holds the middle man"},
+  "O4": {"at": [3.2, 0.95], "role": "Left short corner: waits for the runner's first step, slides behind the zone"}
+ },
+ "defence": {
+  "X1": {"guards": "O2", "role": "Point of the 1-3-1: on the ball at the top, chases the swing, keeps the top side of the high post"},
+  "X2": {"guards": "O4", "role": "Left wing: weak side on the corner ball, rim and skip, rotates late"},
+  "X3": {"guards": "O5", "role": "Right wing: steps out to the wing, sinks on the corner ball"},
+  "X4": {"guards": "O3", "role": "Baseline runner: owns both corners, sprints out on the corner catch"},
+  "X5": {"guards": "O5", "role": "Middle: stays with the high post, held at the elbow"}
+ },
+ "coverage": {
+  "scheme": "zone131",
+  "slide131": {
+   "runner": {"X4": {"wait": 0.3, "shade": 0.8, "gap": 1.0, "brake": 5.0, "recover": 0.35}},
+   "high": {"X5": "O5"},
+   "weak": {"X2": {"watch": "O1", "share": 0.45, "late": 0.2}}
+  }
+ },
+ "actions": [
+  {"id": "set", "who": "O1", "do": "dribble", "start": 0.3, "path": [[2.0, 8.55]], "pace": 1.4},
+  {"id": "wing", "do": "pass", "from": "O1", "to": "O2", "style": "chest", "start": 1.5},
+  {"id": "fill", "who": "O1", "do": "space", "start": "wing.catch+0.15", "path": [[3.5, 7.95], [4.3, 7.25]], "pace": 3.0},
+  {"id": "corner", "do": "pass", "from": "O2", "to": "O3", "style": "overhead", "arc": 3.0, "speed": 9.5, "start": "wing.catch+1.15"},
+  {"id": "back", "who": "O2", "do": "space", "start": "corner.release+0.35", "path": [[-1.9, 8.65], [-1.1, 8.75]], "pace": 2.2},
+  {"id": "elbow", "who": "O5", "do": "space", "start": "corner.release+0.3", "path": [[-1.3, 6.1], [-2.3, 5.95]], "pace": 3.0},
+  {"id": "slide", "who": "O4", "do": "cut", "start": "X4.go+0.25", "guess": 4.6, "path": [[2.2, 0.8], [0.9, 0.72], [-0.55, 0.95], [-1.3, 1.5, 3.6, "catch"], [-1.15, 1.95]], "pace": 4.8},
+  {"id": "feed", "do": "pass", "from": "O3", "to": "O4", "style": "overhead", "arc": 3.2, "speed": 9.0, "catch": "slide.catch"},
+  {"id": "finish", "who": "O4", "do": "layup", "start": "feed.catch+0.45", "flight": 0.55}
+ ],
+ "expect": [
+  {"order": ["wing.release", "wing.catch", "corner.release", "corner.catch", "X4.go", "slide.start", "feed.release", "feed.catch", "finish.release"], "says": "swing, corner, the runner goes, only then the slide, the feed, the layup"},
+  {"order": ["X4.go", "slide.start"], "says": "Four waits for the runner's first step"},
+  {"near": ["X5", "O5"], "at": "feed.release", "max": 1.5, "says": "Five stays high at the elbow and holds the middle man"},
+  {"near": ["X4", "O3"], "at": "feed.release", "min": 1.7, "max": 3.6, "says": "the runner has left the baseline and is sprinting out at the corner"},
+  {"open": "O4", "at": "feed.catch", "min": 1.2, "says": "Four catches next to the rim with nobody on him"},
+  {"near": ["X2", "O4"], "at": "feed.catch", "min": 1.2, "says": "the weak-side wing has not completed the help"},
+  {"who": "X4", "does": "sprints out", "says": "the runner sprints out on the corner catch"},
+  {"who": "X2", "does": "helps on O4", "says": "the weak-side wing rotates, late"},
+  {"who": "X4", "does": "recovers", "says": "the runner recovers after the pass"},
+  {"moves": ["X1", "X2", "X3", "X5"], "from": "corner.release", "to": "feed.release", "min": 0.6, "says": "the zone shifts with the ball: nobody stands still"}
+ ],
+ "options": [{"if": "the runner stays home", "then": "the corner shoots (Four does not slide)"}, {"if": "the runner sprints out", "then": "Four slides behind the zone, quick pass from the corner, layup"}, {"if": "the weak-side wing sinks early", "then": "diagonal skip 3 -> 1"}],
+ "key_moments": {"SWING": "corner.release", "CORNER": "corner.catch", "HIGH": "elbow.end", "DECISION": "X4.go", "SLIDE": "slide.start", "FEED": "feed.release", "CATCH": "feed.catch", "FINISH": "finish.release"},
+ "camera": {"shot": "high behind half court, basket up, the 1-3-1 in frame; decision frame on the runner's first step", "focus": "X4"},
+ "mistakes": ["Four slides before the runner leaves (the runner stays and takes him)", "Five drops to the block and brings the middle man to the rim", "The corner holds the ball: the weak-side wing completes the rotation"]
+}
