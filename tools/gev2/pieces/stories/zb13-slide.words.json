@@ -1,0 +1,235 @@
+{
+ "source": "film seconds = real STT of the raw take x 1/0.865 (rubberband tempo 0.865, formant preserved) - 0.108 s (lead trimmed so the first word starts at 0.10 s)",
+ "words": [
+  {
+   "word": "One",
+   "start": 0.1,
+   "end": 0.262
+  },
+  {
+   "word": "defender",
+   "start": 0.331,
+   "end": 0.794
+  },
+  {
+   "word": "has",
+   "start": 0.863,
+   "end": 1.025
+  },
+  {
+   "word": "the",
+   "start": 1.094,
+   "end": 1.164
+  },
+  {
+   "word": "entire",
+   "start": 1.21,
+   "end": 1.811
+  },
+  {
+   "word": "baseline.",
+   "start": 1.904,
+   "end": 2.551
+  },
+  {
+   "word": "Make",
+   "start": 2.898,
+   "end": 3.083
+  },
+  {
+   "word": "him",
+   "start": 3.106,
+   "end": 3.268
+  },
+  {
+   "word": "leave",
+   "start": 3.36,
+   "end": 3.615
+  },
+  {
+   "word": "it.",
+   "start": 3.684,
+   "end": 3.846
+  },
+  {
+   "word": "Swing",
+   "start": 4.193,
+   "end": 4.401
+  },
+  {
+   "word": "the",
+   "start": 4.447,
+   "end": 4.516
+  },
+  {
+   "word": "ball",
+   "start": 4.563,
+   "end": 4.724
+  },
+  {
+   "word": "to",
+   "start": 4.794,
+   "end": 4.863
+  },
+  {
+   "word": "the",
+   "start": 4.909,
+   "end": 5.002
+  },
+  {
+   "word": "corner",
+   "start": 5.071,
+   "end": 5.372
+  },
+  {
+   "word": "and",
+   "start": 5.418,
+   "end": 5.557
+  },
+  {
+   "word": "keep",
+   "start": 5.649,
+   "end": 5.904
+  },
+  {
+   "word": "five",
+   "start": 5.996,
+   "end": 6.25
+  },
+  {
+   "word": "high.",
+   "start": 6.343,
+   "end": 6.69
+  },
+  {
+   "word": "Watch",
+   "start": 7.152,
+   "end": 7.406
+  },
+  {
+   "word": "the",
+   "start": 7.476,
+   "end": 7.568
+  },
+  {
+   "word": "last",
+   "start": 7.615,
+   "end": 7.823
+  },
+  {
+   "word": "defender",
+   "start": 7.869,
+   "end": 8.354
+  },
+  {
+   "word": "sprint",
+   "start": 8.447,
+   "end": 8.886
+  },
+  {
+   "word": "out.",
+   "start": 9.002,
+   "end": 9.233
+  },
+  {
+   "word": "That's",
+   "start": 9.557,
+   "end": 9.811
+  },
+  {
+   "word": "four's",
+   "start": 9.904,
+   "end": 10.227
+  },
+  {
+   "word": "cue",
+   "start": 10.297,
+   "end": 10.505
+  },
+  {
+   "word": "to",
+   "start": 10.574,
+   "end": 10.713
+  },
+  {
+   "word": "slide",
+   "start": 10.828,
+   "end": 11.106
+  },
+  {
+   "word": "behind",
+   "start": 11.175,
+   "end": 11.476
+  },
+  {
+   "word": "the",
+   "start": 11.522,
+   "end": 11.615
+  },
+  {
+   "word": "zone.",
+   "start": 11.684,
+   "end": 12.008
+  },
+  {
+   "word": "A",
+   "start": 12.424,
+   "end": 12.47
+  },
+  {
+   "word": "quick",
+   "start": 12.539,
+   "end": 12.747
+  },
+  {
+   "word": "pass",
+   "start": 12.817,
+   "end": 13.048
+  },
+  {
+   "word": "from",
+   "start": 13.071,
+   "end": 13.21
+  },
+  {
+   "word": "the",
+   "start": 13.256,
+   "end": 13.326
+  },
+  {
+   "word": "corner",
+   "start": 13.395,
+   "end": 13.695
+  },
+  {
+   "word": "beats",
+   "start": 13.857,
+   "end": 14.112
+  },
+  {
+   "word": "the",
+   "start": 14.135,
+   "end": 14.204
+  },
+  {
+   "word": "rotation",
+   "start": 14.274,
+   "end": 14.852
+  },
+  {
+   "word": "for",
+   "start": 14.921,
+   "end": 15.013
+  },
+  {
+   "word": "a",
+   "start": 15.083,
+   "end": 15.129
+  },
+  {
+   "word": "layup",
+   "start": 15.198,
+   "end": 15.638
+  }
+ ]
+}
