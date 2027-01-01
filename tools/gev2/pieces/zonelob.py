@@ -117,7 +117,8 @@ class Reel(V1.Reel):
               self.line(c['ball'], c['cutter'], cc(r0) - 0.05, cc(c0) + 0.3, WHITE, 0.045),
               self.ring([c['low_r']], 'helper', cc(c0) - 0.1, ws - 0.1, 0.25, 0.25),
               {**self.line(c['cutter'], c['lobber'], ws - 0.05, ws + s1 - s0 + 0.3, WHITE, 0.045), 'beat': 'skip'}]
-        self.add('main', K, cam, 'tacticalV21', 'tactical',
+        # role 'wide' = the engine's halfCourt shot (ten players, both corners): with basket up and the formation ~12 m across, a portrait picture cannot make them tactical size
+        self.add('main', K, cam, 'tacticalV21', 'wide',
                  'ten men from above, basket up: the 2-3 drawn faintly until the first pass; 2 in the corner pulls the low man out; the skip across on "skips"',
                  [{'ids': ALL, 't0': K[0][1], 't1': r0}, {'ids': [c['ball'], c['cutter'], c['low_r']], 't0': r0, 't1': s0}, {'ids': [c['cutter'], c['lobber'], c['top_l'], c['low_l']], 't0': s0, 't1': s1}],
                  floor=fl, look='tactical', allow=['line', 'angle', 'flight', 'replay', 'speed'], again='the play from its first second, after the teaser')
@@ -154,7 +155,7 @@ class Reel(V1.Reel):
         cam = T.moves(self.cam('pin', two, [p0, hit, p1], rest=0.35, extra=corner + paint, rim=S.get('pin_rim', False)), [], d, push=0.004)
         fl = [{'painter': 'screenImpact', 'args': {'screener': c['screener'], 'defender': c['low_r'], 't': hit, 'held': 0.8}, 'clip': [round(cc(hit) - 0.05, 3), round(d, 3)], 'in': 0.05, 'out': 0.2, 'beat': 'pin'}]
         self.add('pin', K, cam, 'tacticalV21', 'tactical', '"Now watch Five": the low man comes back from the corner and runs into 5, who stops his recovery (bar on the floor on "screen")',
-                 [{'ids': [c['screener'], c['low_r']], 't0': p0, 't1': p1}], floor=fl, look='tactical', allow=['line', 'angle', 'flight', 'replay', 'speed'],
+                 [{'ids': [c['screener'], c['low_r']], 't0': p0, 't1': p1}], floor=fl, look='tactical', allow=['line', 'angle', 'flight', 'replay', 'speed', 'contact'],   # the middle shot leaves on the contact on purpose: this shot shows it whole
                  again='"Now watch Five": the same seconds again, on 5 and the low man')
 
     # ---- 5 the lob: 2 cuts behind the zone; ONE pause on X5's decision (open floor lit); the lob on "puts" while 2 accelerates; catch and dunk at real speed on "down"
@@ -213,7 +214,7 @@ class Reel(V1.Reel):
         fl = [self.ring([c['middle']], 'helper', 0.1, k2 + 0.3, 0.25, 0.25),
               self.line(c['lobber'], c['flash'], k0 + 0.05, k1, WHITE, 0.05)]
         self.add('replay', K, cam, 'tacticalV21', 'aerial', 'the replay from higher, same side: follow X5; the decision frame holds with one dashed line to 4 free at the elbow; the lob again; the question stays on',
-                 [{'ids': six, 't0': a0, 't1': end}], floor=fl, look='tactical', allow=['replay', 'line', 'angle', 'flight', 'speed'],
+                 [{'ids': six, 't0': a0, 't1': end}], floor=fl, look='tactical', allow=['replay', 'line', 'angle', 'flight', 'speed', 'contact'],   # the replay starts on the screen contact on purpose (labelled REPLAY)
                  again='the replay, marked REPLAY: the read')
 
     # ---- words over the picture
