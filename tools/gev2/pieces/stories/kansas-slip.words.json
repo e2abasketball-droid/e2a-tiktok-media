@@ -1,0 +1,251 @@
+{
+ "source": "Real Scribe STT (eleven_scribe_v1, 91 cr, generation MUAaIsF1rWQTBe53WM8c, on the uploaded file of commit 0171ee83) of the ONE Nathaniel take HW25HKZiFSeLWhXPNYgU (flow Bn5PgziFfpcsMIzQqBfw, TTS node b9Dwb5zobmSfKwp9t3zV, 352 cr). Words spelled as in the script (punctuation kept for the anchors); times are the STT times, not the TTS alignment. Voice ends after \"open.\" (16.42 s); nothing after it. The film starts 0.05 s into the take (leading silence, -67 dB and below, trimmed as a whole; the take itself is never cut, padded or moved): every time here is the STT time minus 0.05 s = film seconds.",
+ "words": [
+  {
+   "word": "This",
+   "start": 0.11,
+   "end": 0.25
+  },
+  {
+   "word": "screen",
+   "start": 0.31,
+   "end": 0.63
+  },
+  {
+   "word": "works",
+   "start": 0.77,
+   "end": 1.15
+  },
+  {
+   "word": "because",
+   "start": 1.25,
+   "end": 1.59
+  },
+  {
+   "word": "Four",
+   "start": 1.67,
+   "end": 1.93
+  },
+  {
+   "word": "leaves",
+   "start": 2.03,
+   "end": 2.29
+  },
+  {
+   "word": "early.",
+   "start": 2.45,
+   "end": 2.79
+  },
+  {
+   "word": "Three",
+   "start": 3.19,
+   "end": 3.45
+  },
+  {
+   "word": "takes",
+   "start": 3.55,
+   "end": 3.83
+  },
+  {
+   "word": "one",
+   "start": 3.89,
+   "end": 4.03
+  },
+  {
+   "word": "dribble",
+   "start": 4.09,
+   "end": 4.41
+  },
+  {
+   "word": "and",
+   "start": 4.49,
+   "end": 4.61
+  },
+  {
+   "word": "gives",
+   "start": 4.69,
+   "end": 4.87
+  },
+  {
+   "word": "it",
+   "start": 4.91,
+   "end": 5.05
+  },
+  {
+   "word": "back.",
+   "start": 5.11,
+   "end": 5.39
+  },
+  {
+   "word": "Five",
+   "start": 5.77,
+   "end": 6.07
+  },
+  {
+   "word": "screens",
+   "start": 6.19,
+   "end": 6.51
+  },
+  {
+   "word": "the",
+   "start": 6.57,
+   "end": 6.63
+  },
+  {
+   "word": "middle",
+   "start": 6.69,
+   "end": 6.91
+  },
+  {
+   "word": "defender.",
+   "start": 6.95,
+   "end": 7.43
+  },
+  {
+   "word": "Four",
+   "start": 7.81,
+   "end": 8.05
+  },
+  {
+   "word": "slips",
+   "start": 8.17,
+   "end": 8.43
+  },
+  {
+   "word": "straight",
+   "start": 8.59,
+   "end": 8.89
+  },
+  {
+   "word": "down",
+   "start": 8.93,
+   "end": 9.11
+  },
+  {
+   "word": "the",
+   "start": 9.15,
+   "end": 9.21
+  },
+  {
+   "word": "lane.",
+   "start": 9.27,
+   "end": 9.57
+  },
+  {
+   "word": "Now",
+   "start": 10.03,
+   "end": 10.23
+  },
+  {
+   "word": "the",
+   "start": 10.29,
+   "end": 10.37
+  },
+  {
+   "word": "low",
+   "start": 10.41,
+   "end": 10.55
+  },
+  {
+   "word": "defender",
+   "start": 10.59,
+   "end": 10.99
+  },
+  {
+   "word": "has",
+   "start": 11.05,
+   "end": 11.17
+  },
+  {
+   "word": "a",
+   "start": 11.23,
+   "end": 11.31
+  },
+  {
+   "word": "choice.",
+   "start": 11.39,
+   "end": 11.77
+  },
+  {
+   "word": "Stay",
+   "start": 12.21,
+   "end": 12.39
+  },
+  {
+   "word": "with",
+   "start": 12.43,
+   "end": 12.51
+  },
+  {
+   "word": "the",
+   "start": 12.55,
+   "end": 12.61
+  },
+  {
+   "word": "shooter",
+   "start": 12.69,
+   "end": 13.05
+  },
+  {
+   "word": "and",
+   "start": 13.09,
+   "end": 13.19
+  },
+  {
+   "word": "give",
+   "start": 13.29,
+   "end": 13.41
+  },
+  {
+   "word": "up",
+   "start": 13.45,
+   "end": 13.53
+  },
+  {
+   "word": "the",
+   "start": 13.57,
+   "end": 13.65
+  },
+  {
+   "word": "layup,",
+   "start": 13.71,
+   "end": 14.05
+  },
+  {
+   "word": "or",
+   "start": 14.37,
+   "end": 14.55
+  },
+  {
+   "word": "help",
+   "start": 14.73,
+   "end": 15.03
+  },
+  {
+   "word": "and",
+   "start": 15.17,
+   "end": 15.29
+  },
+  {
+   "word": "leave",
+   "start": 15.33,
+   "end": 15.51
+  },
+  {
+   "word": "the",
+   "start": 15.53,
+   "end": 15.63
+  },
+  {
+   "word": "corner",
+   "start": 15.69,
+   "end": 16.009
+  },
+  {
+   "word": "open.",
+   "start": 16.09,
+   "end": 16.37
+  }
+ ],
+ "lead_trim_s": 0.05
+}

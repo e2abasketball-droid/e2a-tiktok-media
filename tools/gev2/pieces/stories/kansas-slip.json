@@ -1,0 +1,170 @@
+{
+ "id": "E2A-ZB-06-Kansas-Slip",
+ "about": "E2A Zone Busters 06, Kansas Slip vs the 2-3 zone (owner brief E2A_ZB_06_Kansas_Slip.txt, 1 Jan 2027; reference Coach's Clipboard Kansas zone play #8). Play gev2-kslip, ONE Nathaniel take (352 cr, never regenerate), real Scribe word times, Graphics Engine V3, format tools/gev2/pieces/kansasslip.py.",
+ "words": "kansas-slip.words.json",
+ "play": "gev2-kslip",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "decision": 5.1,
+ "hook_from": 3.45,
+ "decision_speed": 0.26,
+ "stay_from": 5.3,
+ "replay_end": 6.76,
+ "back_at": 20.1,
+ "length": 21.0,
+ "kick_share": 0.86,
+ "replay_drift": 3,
+ "cams": {
+  "hook": {
+   "yaw": [
+    -14,
+    -8
+   ],
+   "pitch": [
+    67,
+    69
+   ],
+   "fov": 30
+  },
+  "main": [
+   -35,
+   61,
+   28
+  ],
+  "main2": [
+   -30,
+   62,
+   28
+  ],
+  "pin": [
+   -5,
+   64,
+   28
+  ],
+  "key": [
+   -36,
+   62,
+   28
+  ],
+  "key2": [
+   -40,
+   62,
+   28
+  ],
+  "replay": [
+   -40,
+   42,
+   30
+  ]
+ },
+ "titles": {
+  "fake": [
+   "FAKE THE *SCREEN*"
+  ],
+  "slip": [
+   "*SLIP*"
+  ],
+  "read": [
+   "READ THE *CORNER*"
+  ],
+  "question": [
+   "HELP OR",
+   "*STAY HOME?*"
+  ]
+ },
+ "sound": {
+  "track": "music/cinematic/cine-05.mp3",
+  "under": 19.0,
+  "outro_lift_db": 7.0,
+  "loop_fade_db": -6.0,
+  "presence": [
+   0,
+   4,
+   5
+  ]
+ },
+ "end": {
+  "mark_args": {
+   "w": 0.12,
+   "x": 0.1267,
+   "y": 0.266
+  }
+ },
+ "script": "template/tactical/episodes/kansasslip/script.json",
+ "numbers": {
+  "O1": "1",
+  "O2": "2",
+  "O3": "3",
+  "O4": "4",
+  "O5": "5",
+  "X1": "X1",
+  "X2": "X2",
+  "X3": "X3",
+  "X4": "X4",
+  "X5": "X5"
+ },
+ "subs": [
+  [
+   "This",
+   "works",
+   "This screen works"
+  ],
+  [
+   "because",
+   "early.",
+   "because Four leaves early."
+  ],
+  [
+   "Three",
+   "dribble",
+   "Three takes one dribble"
+  ],
+  [
+   "and",
+   "back.",
+   "and gives it back."
+  ],
+  [
+   "Five",
+   "defender.",
+   "Five screens\nthe middle defender."
+  ],
+  [
+   "Four",
+   "lane.",
+   "Four slips straight\ndown the lane."
+  ],
+  [
+   "Now",
+   "defender",
+   "Now the low defender"
+  ],
+  [
+   "has",
+   "choice.",
+   "has a choice."
+  ],
+  [
+   "Stay",
+   "shooter",
+   "Stay with the shooter"
+  ],
+  [
+   "and",
+   "layup,",
+   "and give up the layup,"
+  ],
+  [
+   "or",
+   "leave",
+   "or help and leave"
+  ],
+  [
+   "the",
+   "open.",
+   "the corner open."
+  ]
+ ]
+}

@@ -99,10 +99,11 @@ def fixed_boxes(layer, t):
     elif ty == 'mark':
         lw = a.get('w', 0.2) * W
         cy = a.get('y', 0.8) * H
-        out.append(((W - lw) / 2, cy - lw * 0.5, (W + lw) / 2, cy + lw * 0.5 + (90 if a.get('line') else 0)))
+        cx = a.get('x', 0.5) * W                     # opt-in x: centre of the logo (reel.tsx Mark)
+        out.append((cx - lw / 2, cy - lw * 0.5, cx + lw / 2, cy + lw * 0.5 + (90 if a.get('line') else 0)))
         if a.get('line'):
             ww = real(plain(a['line'])) * a.get('size', 46)
-            out.append(((W - ww) / 2, cy, (W + ww) / 2, cy + lw * 0.5 + 22 + a.get('size', 46)))
+            out.append((cx - ww / 2, cy, cx + ww / 2, cy + lw * 0.5 + 22 + a.get('size', 46)))
     elif ty in ('headline', 'chips') and 'x' in a and 'y' in a:
         out += [(a['x'] + r[0], a['y'] + r[1], a['x'] + r[2], a['y'] + r[3]) for r in rects_of(layer, a['size'], a.get('plate', True))]
     return out
