@@ -267,7 +267,7 @@ class Reel(V1.Reel):
              H(Ti['feed'], s('bounces') - 0.1, s('help') - 0.15, A(size=70, min=48)),
              H(Ti['question'], self.q_at + 0.04, t('last'), A(size=104, min=60, min_dur=1.8, prefer='top', align=['center', 'left', 'right'],
                                                              fallback={'lines': Ti.get('question_short', Ti['question']), 'size': 80, 'min': 56}))]
-        L.append({'type': 'replay', 't0': round(t('replay') + 0.1, 3), 't1': round(self.q_at - 0.1, 3), 'args': {'label': Ti.get('replay', 'REPLAY')}})
+        L.append({'type': 'replay', 't0': round(t('replay') + 0.1, 3), 't1': round(self.q_at - 0.1, 3), 'args': {'label': Ti.get('replay', 'REPLAY'), 'speed': False}})   # no x0.0 on the held frames (ZB-12 opt-in)
         e = S['end']
         L.append({'type': 'mark', 't0': round(self.q_at + e.get('mark_after', 0.35), 3), 't1': round(t('last'), 3), 'args': e.get('mark_args', {})})
         cues, a = [], 0.0
