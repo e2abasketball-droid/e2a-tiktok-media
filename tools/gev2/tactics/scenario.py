@@ -129,6 +129,8 @@ def offence(spec, marks, spots, notes):
                 e['arc'] = a.get('arc', 3.0)
             if a.get('lob'):
                 e['lob'] = True                                      # high arc, caught above the head (motion/behave.py lob_catch)
+            if a.get('keep'):
+                e['keep'] = True                                     # opt-in: the receiver keeps his eyes on the passer while he holds (engine_actions)
             v = abs(rb(t1 + 0.03) - rb(t1 - 0.03)) / 0.06
             if v > 1.5:
                 e['lead'] = True
@@ -324,6 +326,12 @@ def simulate(spec, verbose=False, iters=10):
             cov['flyby'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 0.0)} for x, f in cov['flyby'].items()}
         if cov.get('rim'):                                              # marks of the rotation to the rim (defense.py: rim)
             cov['rim'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} for x, f in cov['rim'].items()}
+        if cov.get('scheme') == 'zone32' and isinstance(cov.get('late'), dict):   # zone32 marks (defense.py: late, commit32, scramble), opt-in
+            cov['late'] = {x: ({**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} if isinstance(f, dict) else f) for x, f in cov['late'].items()}
+        if cov.get('scheme') == 'zone32' and isinstance(cov.get('commit32'), dict):
+            cov['commit32'] = {x: ({**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} if isinstance(f, dict) else f) for x, f in cov['commit32'].items()}
+        if cov.get('scheme') == 'zone32' and cov.get('scramble'):
+            cov['scramble'] = {**cov['scramble'], 'at': ev(cov['scramble']['at'], {**marks, **mk}, 99.0)}
         df = D.Defence(ctx, players, cov, {x: v['at'] for x, v in spec['defence'].items() if 'at' in v})
         rec = df.run()
         bumps = D.solid(rec, ctx)
@@ -383,7 +391,11 @@ def engine_actions(R, dur):
             if e['to'] == o:
                 cuts.append((max(0, e['t1'] - 0.45), e['t1'] + 0.12, 'catchReady', e['from']))
                 nxt = next((x['t0'] for x in passes if x['from'] == o and x['t0'] > e['t1']), fin['t0'] if fin and fin['player'] == o else dur)
-                cuts.append((e['t1'] + 0.12, max(e['t1'] + 0.14, nxt - 0.36), 'face', 'rim'))
+                if e.get('keep'):                                    # opt-in (ZB-10): a post who holds with his back to the middle turns only for his own pass, one pivot, no turn to the rim first
+                    nx = next((x for x in passes if x['from'] == o and x['t0'] > e['t1']), None)
+                    cuts.append((e['t1'] + 0.12, max(e['t1'] + 0.14, nx['t0'] - nx.get('eyes', 0.35) if nx else nxt - 0.36), 'face', e['from']))
+                else:
+                    cuts.append((e['t1'] + 0.12, max(e['t1'] + 0.14, nxt - 0.36), 'face', 'rim'))
         for s in R['screens']:
             if s['who'] == o:
                 tc = df.contact.get(s['id'], s['use'])
