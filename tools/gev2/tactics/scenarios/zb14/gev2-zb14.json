@@ -1,0 +1,390 @@
+{
+ "id": "gev2-zb14",
+ "title": "Zone Busters 14: guard-to-guard ball screen splits the 1-3-1",
+ "concept": "zone-ball-screen-131",
+ "teaches": "Against a 1-3-1 the ball goes left first so the point shifts; on the return pass the other guard sets a fixed screen on the point's right side; the handler turns the corner, the right wing has to respect the corner shooter, the middle protects the rim, and the pocket between the point and the wing is a short pull-up.",
+ "target": "Guard screen vs 1-3-1, shift, pocket pull-up",
+ "duration": 9.3,
+ "ball": "O1",
+ "live": true,
+ "hands": {
+  "O1": "L"
+ },
+ "offence": {
+  "O1": {
+   "at": [
+    2.4,
+    8.5
+   ],
+   "role": "Point guard, top left: ball handler, pull-up"
+  },
+  "O2": {
+   "at": [
+    -2.4,
+    8.5
+   ],
+   "role": "Guard, top right: guard screen, pops to the top"
+  },
+  "O3": {
+   "at": [
+    6.4,
+    4.85
+   ],
+   "role": "Wing, left wing: entry and return pass"
+  },
+  "O4": {
+   "at": [
+    -6.95,
+    1.2
+   ],
+   "role": "Forward, right corner: shooter the right wing must respect"
+  },
+  "O5": {
+   "at": [
+    -2.7,
+    2.2
+   ],
+   "role": "Center, right block: occupies the baseline runner"
+  }
+ },
+ "defence": {
+  "X1": {
+   "guards": "O1",
+   "role": "Point of the 1-3-1: on the ball at the top, shifts, caught on the guard screen"
+  },
+  "X2": {
+   "guards": "O3",
+   "role": "Left wing: closes out on the wing catch"
+  },
+  "X3": {
+   "guards": "O4",
+   "role": "Right wing: shows at the ball, stays toward the corner shooter"
+  },
+  "X5": {
+   "guards": "O2",
+   "role": "Middle: drops to the paint, late recovery on the pull-up"
+  },
+  "X4": {
+   "guards": "O5",
+   "role": "Baseline runner: controls the right block"
+  }
+ },
+ "coverage": {
+  "scheme": "zone131",
+  "pin": {
+   "X1": 0.55
+  },
+  "free": {
+   "drop": {
+    "X5": 2.5
+   },
+   "wait": {
+    "X3": "O4"
+   },
+   "stay": {
+    "X4": "O5"
+   }
+  }
+ },
+ "actions": [
+  {
+   "id": "drib",
+   "who": "O1",
+   "do": "dribble",
+   "start": 0.8,
+   "path": [
+    [
+     2.95,
+     8.55
+    ],
+    [
+     3.55,
+     8.5
+    ]
+   ],
+   "pace": 2.3
+  },
+  {
+   "id": "meet3",
+   "who": "O3",
+   "do": "move",
+   "start": 1.0,
+   "path": [
+    [
+     6.15,
+     5.75
+    ]
+   ],
+   "pace": 2.0
+  },
+  {
+   "id": "entry",
+   "do": "pass",
+   "from": "O1",
+   "to": "O3",
+   "style": "chest",
+   "start": "drib.end+0.1"
+  },
+  {
+   "id": "open1",
+   "who": "O1",
+   "do": "relocate",
+   "start": "entry.release+0.2",
+   "path": [
+    [
+     3.55,
+     8.75
+    ],
+    [
+     3.3,
+     9.45
+    ]
+   ],
+   "pace": 2.6
+  },
+  {
+   "id": "gs",
+   "who": "O2",
+   "do": "screen",
+   "kind": "ball",
+   "on": "X1",
+   "for": "O1",
+   "near": [
+    1.7,
+    8.2
+   ],
+   "via": [
+    [
+     -0.4,
+     8.75
+    ]
+   ],
+   "start": "entry.catch-0.2",
+   "exit": "pop",
+   "toward": [
+    -1.6,
+    6.05
+   ],
+   "leave": "use.shoulder+0.2"
+  },
+  {
+   "id": "ret",
+   "do": "pass",
+   "from": "O3",
+   "to": "O1",
+   "style": "chest",
+   "start": "max(gs.set+0.15, open1.end+0.1)"
+  },
+  {
+   "id": "drift3",
+   "who": "O3",
+   "do": "relocate",
+   "start": "ret.release+0.45",
+   "path": [
+    [
+     6.4,
+     4.95
+    ]
+   ],
+   "pace": 1.8
+  },
+  {
+   "id": "set1",
+   "who": "O1",
+   "do": "dribble",
+   "start": "ret.catch+0.2",
+   "path": [
+    [
+     3.6,
+     9.35
+    ]
+   ],
+   "pace": 1.1
+  },
+  {
+   "id": "use",
+   "who": "O1",
+   "do": "use",
+   "screen": "gs",
+   "start": "max(gs.set+0.3, set1.end+0.05)",
+   "cross": "use.start+0.05",
+   "path": [
+    [
+     0.4,
+     8.1,
+     3.7
+    ],
+    [
+     -0.75,
+     7.05
+    ],
+    [
+     -1.35,
+     6.35,
+     2.6
+    ],
+    [
+     -1.6,
+     6.05,
+     1.2
+    ]
+   ],
+   "pace": 4.0
+  },
+  {
+   "id": "pop",
+   "who": "O2",
+   "do": "pop",
+   "start": "use.shoulder+0.25",
+   "path": [
+    [
+     1.45,
+     9.2
+    ],
+    [
+     0.8,
+     9.75
+    ]
+   ],
+   "pace": 2.8
+  },
+  {
+   "id": "seal",
+   "who": "O5",
+   "do": "move",
+   "start": "use.start+0.25",
+   "path": [
+    [
+     -2.35,
+     2.0
+    ]
+   ],
+   "pace": 1.4
+  },
+  {
+   "id": "lift",
+   "who": "O4",
+   "do": "relocate",
+   "start": "use.start+0.1",
+   "path": [
+    [
+     -6.9,
+     1.6
+    ]
+   ],
+   "pace": 1.4
+  },
+  {
+   "id": "pu",
+   "who": "O1",
+   "do": "pullup",
+   "start": "use.end+0.05"
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "drib.start",
+    "entry.release",
+    "entry.catch",
+    "gs.set",
+    "ret.release",
+    "ret.catch",
+    "use.start",
+    "free",
+    "pu.release"
+   ],
+   "says": "dribble left, entry, screen set before the return pass, return, screen used, ball free, pull-up"
+  },
+  {
+   "screen": "O2",
+   "says": "the guard screen is legal and it hits X1"
+  },
+  {
+   "who": "X2",
+   "does": "closes out to O3",
+   "says": "the left wing closes out on the entry"
+  },
+  {
+   "who": "X1",
+   "does": "shifts",
+   "says": "the point shifts with the ball"
+  },
+  {
+   "who": "X5",
+   "does": "drops",
+   "says": "the middle drops to the paint"
+  },
+  {
+   "who": "X3",
+   "does": "stays toward O4",
+   "says": "the right wing shows and stays toward the corner"
+  },
+  {
+   "who": "X4",
+   "does": "fronts O5",
+   "says": "the baseline runner controls the block"
+  },
+  {
+   "open": "O1",
+   "at": "pu.release",
+   "min": 1.5,
+   "says": "the pocket: nobody within 1.5 m at the release"
+  },
+  {
+   "near": [
+    "X5",
+    "O1"
+   ],
+   "at": "pu.release",
+   "min": 1.6,
+   "max": 3.2,
+   "says": "the pull-up comes before X5"
+  },
+  {
+   "near": [
+    "X3",
+    "O1"
+   ],
+   "at": "pu.release",
+   "min": 2.5,
+   "says": "X3 does not close inside: the pocket stays open"
+  },
+  {
+   "near": [
+    "X4",
+    "O5"
+   ],
+   "at": "pu.release",
+   "max": 1.4,
+   "says": "X4 keeps the post"
+  },
+  {
+   "near": [
+    "X3",
+    "O4"
+   ],
+   "at": "pu.make",
+   "max": 3.6,
+   "says": "X3 ends toward the corner shooter"
+  }
+ ],
+ "key_moments": {
+  "SHIFT": "entry.release",
+  "SCREEN_SET": "gs.set",
+  "RETURN": "ret.release",
+  "TURN": "use.start",
+  "FREE": "free",
+  "PULLUP": "pu.release",
+  "MAKE": "pu.make"
+ },
+ "camera": {
+  "shot": "high behind half court, basket up, ten players in frame",
+  "focus": "O1"
+ },
+ "mistakes": [
+  "Screen set after the return pass (moving screen)",
+  "Handler splits the screen instead of brushing it",
+  "Drives past the pocket into the middle man"
+ ]
+}
