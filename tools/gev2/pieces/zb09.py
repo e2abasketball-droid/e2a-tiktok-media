@@ -248,6 +248,8 @@ class Reel(V1.Reel):
         O = self.pos(c['ball'], dec)
         u = unit([T.HOOP[0] - O[0], T.HOOP[1] - O[1]])
         L = self.S.get('shot_line_m', 2.2)
+        if L == 'rim':                                                            # opt-in: from the ball to the floor under the rim. A 2.2 m stub ended on X5, who closes out
+            L = round(math.dist(O[:2], T.HOOP[:2]) - self.S.get('shot_line_stop', 0.3), 2)   # ON that line, and read as a pass to him (same finding as ZB-07)
         tip = [round(O[0] + u[0] * L, 2), round(O[1] + u[1] * L, 2)]
         fl = [self.ring([c['low']], 'helper', 0.0, d, 0.25, 0.0),
               self.pline(c['ball'], tip, x1 - 0.02, x2 + 0.06, dash=[0.22, 0.16], draw=0.22, w=self.S.get('shot_line_w', 0.08), color=GOLD)]

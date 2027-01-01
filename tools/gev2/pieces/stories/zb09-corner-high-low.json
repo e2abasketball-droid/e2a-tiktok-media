@@ -24,7 +24,8 @@
  "replay_speed": 0.5,
  "replay_hold": 0.8,
  "question_s": 2.45,
- "shot_line_m": 2.2,
+ "shot_line_m": "rim",
+ "shot_line_stop": 0.3,
  "zone_alpha": 0.9,
  "cut": {
   "hook": 0,
@@ -96,6 +97,7 @@
  "sound": {
   "track": "music/cinematic/cine-06.mp3",
   "under": 18.0,
+  "sentence_min": 18.5,
   "presence": [
    0,
    4
