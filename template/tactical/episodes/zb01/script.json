@@ -1,0 +1,12 @@
+{"episode": "E2A_ZB_01_KANSAS_ZONE_LOB", "flow": "continuous",
+ "source": "exact VO of the owner's Zone Busters brief 01 (English, numbers as words)",
+ "lines": [
+  ["tag:energetic, urgent, fast-paced, with authority", "Watch the guy who throws this pass."],
+  ["hook", "He's about to dunk on a two-three zone."],
+  ["explanation", "Two pulls the low defender out, then skips it across."],
+  ["tag!emphatic, building to an explosive finish", "Four draws the middle up."],
+  ["explanation", "Now watch Five screen the recovery."],
+  ["payoff", "Two cuts behind the zone."],
+  ["payoff", "Three puts it up."],
+  ["payoff", "Two throws it down."]
+ ]}

@@ -1,0 +1,252 @@
+{
+ "source": "ElevenLabs Scribe STT (real transcription, session p7qPbdwFfoa47KcgQ3hg) of the ONE Nathaniel take Ypy6YiDYD3oVdk4mLBxm (flow U9YNwNztEL12Coc832KW, 347 cr, 14.84 s), mapped to the tempo 0.89 version used in the reel (t/0.89 - 0.005 s, fitted by envelope correlation r=0.975); word ends clipped to silencedetect -38 dB. Stretched take: ffmpeg -i template/public/zb01/take-nathaniel.mp3 -af \"aresample=48000,rubberband=tempo=0.89:transients=mixed:formant=preserved:pitchq=quality\" -c:a pcm_s24le take_t089.wav (16.63 s, about 178 wpm; the raw take is about 199 wpm, over the brief 165-180).",
+ "audio": "template/public/zb01/take-nathaniel.mp3",
+ "tempo": 0.89,
+ "words": [
+  {
+   "word": "Watch",
+   "start": 0.085,
+   "end": 0.31
+  },
+  {
+   "word": "the",
+   "start": 0.332,
+   "end": 0.422
+  },
+  {
+   "word": "guy",
+   "start": 0.489,
+   "end": 0.669
+  },
+  {
+   "word": "who",
+   "start": 0.714,
+   "end": 0.826
+  },
+  {
+   "word": "throws",
+   "start": 0.871,
+   "end": 1.186
+  },
+  {
+   "word": "this",
+   "start": 1.231,
+   "end": 1.363
+  },
+  {
+   "word": "pass.",
+   "start": 1.456,
+   "end": 1.815
+  },
+  {
+   "word": "He's",
+   "start": 2.107,
+   "end": 2.242
+  },
+  {
+   "word": "about",
+   "start": 2.287,
+   "end": 2.534
+  },
+  {
+   "word": "to",
+   "start": 2.602,
+   "end": 2.692
+  },
+  {
+   "word": "dunk",
+   "start": 2.826,
+   "end": 3.119
+  },
+  {
+   "word": "on",
+   "start": 3.164,
+   "end": 3.253
+  },
+  {
+   "word": "a",
+   "start": 3.298,
+   "end": 3.388
+  },
+  {
+   "word": "two-three",
+   "start": 3.456,
+   "end": 3.95
+  },
+  {
+   "word": "zone.",
+   "start": 4.085,
+   "end": 4.422
+  },
+  {
+   "word": "Two",
+   "start": 4.849,
+   "end": 5.029
+  },
+  {
+   "word": "pulls",
+   "start": 5.141,
+   "end": 5.366
+  },
+  {
+   "word": "the",
+   "start": 5.411,
+   "end": 5.501
+  },
+  {
+   "word": "low",
+   "start": 5.546,
+   "end": 5.68
+  },
+  {
+   "word": "defender",
+   "start": 5.725,
+   "end": 6.152
+  },
+  {
+   "word": "out,",
+   "start": 6.242,
+   "end": 6.355
+  },
+  {
+   "word": "then",
+   "start": 6.557,
+   "end": 6.692
+  },
+  {
+   "word": "skips",
+   "start": 6.826,
+   "end": 7.141
+  },
+  {
+   "word": "it",
+   "start": 7.186,
+   "end": 7.253
+  },
+  {
+   "word": "across.",
+   "start": 7.298,
+   "end": 7.77
+  },
+  {
+   "word": "Four",
+   "start": 8.22,
+   "end": 8.512
+  },
+  {
+   "word": "draws",
+   "start": 8.647,
+   "end": 8.939
+  },
+  {
+   "word": "the",
+   "start": 8.984,
+   "end": 9.074
+  },
+  {
+   "word": "middle",
+   "start": 9.141,
+   "end": 9.366
+  },
+  {
+   "word": "up.",
+   "start": 9.456,
+   "end": 9.591
+  },
+  {
+   "word": "Now",
+   "start": 9.883,
+   "end": 10.017
+  },
+  {
+   "word": "watch",
+   "start": 10.085,
+   "end": 10.377
+  },
+  {
+   "word": "five",
+   "start": 10.467,
+   "end": 10.759
+  },
+  {
+   "word": "screen",
+   "start": 10.871,
+   "end": 11.164
+  },
+  {
+   "word": "the",
+   "start": 11.208,
+   "end": 11.253
+  },
+  {
+   "word": "recovery.",
+   "start": 11.298,
+   "end": 11.86
+  },
+  {
+   "word": "Two",
+   "start": 12.242,
+   "end": 12.399
+  },
+  {
+   "word": "cuts",
+   "start": 12.489,
+   "end": 12.714
+  },
+  {
+   "word": "behind",
+   "start": 12.759,
+   "end": 13.051
+  },
+  {
+   "word": "the",
+   "start": 13.074,
+   "end": 13.164
+  },
+  {
+   "word": "zone,",
+   "start": 13.231,
+   "end": 13.501
+  },
+  {
+   "word": "three",
+   "start": 13.815,
+   "end": 14.062
+  },
+  {
+   "word": "puts",
+   "start": 14.152,
+   "end": 14.355
+  },
+  {
+   "word": "it",
+   "start": 14.399,
+   "end": 14.512
+  },
+  {
+   "word": "up,",
+   "start": 14.602,
+   "end": 14.714
+  },
+  {
+   "word": "two",
+   "start": 15.051,
+   "end": 15.298
+  },
+  {
+   "word": "throws",
+   "start": 15.456,
+   "end": 15.815
+  },
+  {
+   "word": "it",
+   "start": 15.86,
+   "end": 16.017
+  },
+  {
+   "word": "down",
+   "start": 16.085,
+   "end": 16.475
+  }
+ ]
+}

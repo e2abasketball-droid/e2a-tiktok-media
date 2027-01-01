@@ -390,7 +390,7 @@ def dunk(A, play, e):
     # ---- the ball after the hands
     ir = int(np.ceil(tm * FPS - 1e-6)) + 1            # first frame out of the hands: the one after the ring plane
     vr = (X[ir - 1] - X[ir - 2]) * FPS
-    ball_after(A, pid, X, ir, vr, F, S, K, tm, palm)
+    ball_after(A, pid, X, ir, vr, F, S, K, tm, palm, keep=bool(e.get('keep_catch')))
     return {'player': pid, 'ducks': react, 'make': round(tm, 3), 'takeoff': round(K['takeoff'], 3), 'grab': round(K['grab'], 3), 'letgo': round(K['letgo'], 3), 'land': round(tl, 3), 'v_up': round(float(out['v0'][2]), 2),
             'v_forward': round(float(-(out['v0'] @ e_)), 2), 'pelvis_make': round(float(hh[int(round(tm * FPS)), 2]), 3), 'pelvis_top': round(float(hh[:, 2].max()), 3), 'pelvis_stand': round(float(np.median(hh[-20:, 2])), 3),
             'landing_speed': round(float(-out['vh'][2]), 2), 'flight_s': round(tl - K['takeoff'], 2), 'path': [[round(i / FPS, 3), *np.round(hh[i, :2], 3).tolist()] for i in range(a0, n, 3)]}
@@ -561,8 +561,11 @@ def rim_events(K):
     return [{'k': 'rim', 't': round(K['grab'], 4), 'v': 5.0}, {'k': 'hang', 't': round(K['grab'], 4), 't1': round(K['letgo'], 4), 'v': 0.03}]
 
 
-def ball_after(A, pid, X, ir, vr, F, S, K, tm, palm):
-    """the ball falls through the net and bounces away; states, owner, touch and events of the file"""
+def ball_after(A, pid, X, ir, vr, F, S, K, tm, palm, keep=False):
+    """the ball falls through the net and bounces away; states, owner, touch and events of the file.
+    keep (opt-in, play flag `keep_catch` on the dunk, ZB-01 1 Jan 2027): a catch that falls inside the first frames of the dunk (an
+    alley-oop caught about 0.85 s before the make) keeps its labels: the ball still in the air stays `pass`, its first 0.15 s in the hands
+    stay `reception` and the catch event stays, so the state machine has no pass -> controlled and handpose.catch_give sees the catch"""
     from gev2.ball import shot
     from gev2.ball import states as ST
     from gev2.ball.common import capsules
@@ -574,11 +577,19 @@ def ball_after(A, pid, X, ir, vr, F, S, K, tm, palm):
     X[m] = np.stack([np.interp(t[m], ta, xa[:, c]) for c in range(3)], 1)
     a0 = int(round(K['start'] * FPS))
     st, ow, fl = (np.array(ST.expand(r, n), object) for r in (b.state_rle, b.holder_rle, b.flight_rle))
+    st0, ow0, fl0 = st.copy(), ow.copy(), fl.copy()
     st[a0:ir], ow[a0:ir], fl[a0:ir] = 'controlled', pid, None
     st[ir:], ow[ir:], fl[ir:] = 'dead', None, None
     ex = (A.extra or {}).get('ball') or {}
     tc = np.array(ST.expand(ex.get('touch') or [[0, '']], n), object)
+    tc0 = tc.copy()
     tc[a0:ir], tc[ir:] = 'LR', ''
+    if keep:
+        m = np.zeros(n, bool)
+        m[a0:ir] = np.isin(st0[a0:ir], ('pass', 'reception'))
+        st[m], ow[m], fl[m] = st0[m], ow0[m], fl0[m]
+        air = m & (st0 == 'pass')
+        tc[air] = tc0[air]
     # spin: the ball turns with the hands, keeps a slow forward roll after them
     q = b.spin.copy()
     om = np.zeros((n, 3))
@@ -589,7 +600,7 @@ def ball_after(A, pid, X, ir, vr, F, S, K, tm, palm):
         q[i] /= np.linalg.norm(q[i])
     b.pos, b.spin = X, q
     b.state_rle, b.holder_rle, b.flight_rle = rle(list(st)), rle(list(ow)), rle(list(fl))
-    evs = [x for x in ex.get('events', []) if x['t'] < K['start']]
+    evs = [x for x in ex.get('events', []) if x['t'] < K['start'] or (keep and x['k'] == 'catch' and x['t'] < ir / FPS)]
     vm = (X[int(tm * FPS) + 1] - X[int(tm * FPS)]) * FPS
     evs += [{'k': 'make', 't': round(tm, 4), 'who': pid, 'v': np.round(vm, 2).tolist()}, {'k': 'release', 't': round(ir / FPS, 4), 'who': pid, 'what': 'dunk'}, *rim_events(K)]
     evs += [{'k': k if not k.startswith('body') else 'body', 't': round(float(x), 4), 'v': round(float(v), 2)} for x, k, v in ev]

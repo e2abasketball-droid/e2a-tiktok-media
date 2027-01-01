@@ -96,6 +96,10 @@ def fixed_boxes(layer, t):
         x0 = (W - ww) / 2 if a.get('align') == 'center' else SAFE['x0']
         y = a.get('y', 0.118) * H
         out.append((x0, y, x0 + ww, y + 92 * z))
+    elif ty == 'mark' and 'x' in a:                       # opt-in (ZB-01): the small logo at a given place (identity.tsx Mark with x): its own box, logo 873 x 759
+        lw = a.get('w', 0.13) * W
+        x0, y0 = a['x'] * W, a.get('y', SAFE['y0'] / H) * H
+        out.append((x0, y0, x0 + lw, y0 + lw * 759 / 873))
     elif ty == 'mark':
         lw = a.get('w', 0.2) * W
         cy = a.get('y', 0.8) * H

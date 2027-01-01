@@ -271,7 +271,8 @@
       "id": "finish",
       "who": "O2",
       "do": "dunk",
-      "make": "lob.catch+0.85"
+      "make": "lob.catch+0.85",
+      "keep_catch": true
     }
   ],
   "expect": [

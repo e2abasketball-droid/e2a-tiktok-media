@@ -465,3 +465,14 @@ registerPainter('decisionTree', (g, c, a) => {
 registerPainter('floorWord', (g, c, a) => { const p = pt(c, a.at); floorWord(g, c, a.text, p[0] + (a.dx ?? 0), p[1] + (a.dy ?? 0), a.size ?? 0.42, a.color ?? c.pal[(a.role ?? 'ink') as Role], a.yaw ?? c.yaw, c.ink); });
 /** soft light pool or shade around points: {at: [..], r?, role?} */
 registerPainter('glow', (g, c, a) => { for (const q of (a.at ?? [a.id]) as any[]) { const p = pt(c, q); pool(g, p[0], p[1], a.r ?? 1.4, col(c, a, 'space'), a.a ?? 0.35); } });
+/** opt-in (ZB-01 Kansas Zone Lob, 1 Jan 2027) {rows: [['X1', 'X2'], ['X3', 'X5', 'X4']], a?, fill?}: the shell of a zone, faint: a soft defence-coloured wash over the hull
+ *  of the defenders' drawn feet, one thin line along each row (the "2" and the "3" of a 2-3), open defence rings. It moves with the bodies, so it never
+ *  detaches from the zone when the ball moves. Unused by every other piece. */
+registerPainter('zoneShell', (g, c, a) => {
+  const rows = (a.rows ?? [a.ids]) as string[][], ids = rows.flat(), P = ids.map((i) => c.foot(i)), H = hull(P), on = easeOut(c.since / 0.5), color = col(c, a, 'defence'), A = g.globalAlpha;
+  g.globalAlpha = A * (a.a ?? 0.7);
+  if (H.length >= 3) wash(g, edges(H), color, centre(H), H[0], 0.03, (a.fill ?? 0.1) * on, c.ink);
+  for (const r of rows) for (let i = 0; i + 1 < r.length; i++) { const p = c.foot(r[i]), q = c.foot(r[i + 1]), L = dist(p, q); if (L > 1.3) beam(g, edges([lerp2(p, q, 0.62 / L), lerp2(p, q, mix(0.62 / L, 1 - 0.62 / L, on))], false), {color, w: 0.03, a: 0.9, glow: 0.4}, c.ink); }
+  ids.forEach((id) => mark(g, c, id, 'defender', on));
+  g.globalAlpha = A;
+});

@@ -1,0 +1,194 @@
+{
+ "id": "E2A-ZB-01-Kansas-Zone-Lob",
+ "about": "E2A Zone Busters 01, Kansas Zone Lob vs a 2-3 zone (owner brief 1 Jan 2027, reference coachesclipboard.net Kansas zone plays, Play #2 diagrams A-C, redrawn). Play gev2-zb01, one Nathaniel take (exact VO of the brief), Graphics Engine V3, format zonelob.py. Single cycle that loops: the replay ends on the play second where the hook begins.",
+ "words": "zb01-kansas-zone-lob.words.json",
+ "play": "gev2-zb01",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "hook_play": [
+  6.2,
+  7.1
+ ],
+ "corner_lead": -0.1,
+ "main_from": 0.0,
+ "main_tail": 0.8,
+ "middle_from": 3.8,
+ "middle_speed": 0.5,
+ "pin_from": 3.75,
+ "pin_to": 4.7,
+ "decision": 5.1,
+ "lob_speed": 0.35,
+ "room_max": 2.2,
+ "replay": {
+  "from": 4.55,
+  "speed": 0.5,
+  "pause": 1.2,
+  "ramp": 0.5,
+  "label": 1.05
+ },
+ "cut": {
+  "hook": 0,
+  "main": 54,
+  "middle": 246,
+  "pin": 292,
+  "lob": 362,
+  "replay": 514,
+  "last": 655
+ },
+ "cams": {
+  "hook": {
+   "yaw": [
+    28,
+    20
+   ],
+   "pitch": [
+    70,
+    72
+   ],
+   "fov": 30
+  },
+  "main": [
+   0,
+   44,
+   32
+  ],
+  "main2": [
+   0,
+   50,
+   30
+  ],
+  "middle": [
+   -6,
+   50,
+   28
+  ],
+  "pin": [
+   8,
+   48,
+   26
+  ],
+  "lob": {
+   "yaw": [
+    2,
+    6
+   ],
+   "pitch": [
+    50,
+    53
+   ],
+   "fov": 30
+  },
+  "replay": [
+   0,
+   30,
+   32
+  ]
+ },
+ "titles": {
+  "skip": [
+   "*SKIP* IT"
+  ],
+  "pin": [
+   "*PIN* THE LOW MAN"
+  ],
+  "lob": [
+   "*LOB*"
+  ],
+  "question": [
+   "WHO SHOULD HAVE",
+   "*STOPPED* THE LOB?"
+  ],
+  "question_short": [
+   "WHO STOPS",
+   "*THE LOB?*"
+  ]
+ },
+ "end": {
+  "mark_after": 1.1,
+  "mark_args": {
+   "w": 0.085,
+   "x": 0.0667,
+   "y": 0.125
+  }
+ },
+ "sound": {
+  "track": "music/cinematic/cine-09.mp3",
+  "under": 20.0
+ },
+ "script": "template/tactical/episodes/zb01/script.json",
+ "numbers": {
+  "O1": "1",
+  "O2": "2",
+  "O3": "3",
+  "O4": "4",
+  "O5": "5",
+  "X1": "X1",
+  "X2": "X2",
+  "X3": "X3",
+  "X4": "X4",
+  "X5": "X5"
+ },
+ "subs": [
+  [
+   "Watch",
+   "pass.",
+   "Watch the guy\nwho throws this pass."
+  ],
+  [
+   "He's",
+   "zone.",
+   "He's about to dunk\non a two-three zone."
+  ],
+  [
+   "Two",
+   "out,",
+   "Two pulls the\nlow defender out,"
+  ],
+  [
+   "then",
+   "across.",
+   "then skips it across."
+  ],
+  [
+   "Four",
+   "up.",
+   "Four draws the middle up."
+  ],
+  [
+   "Now",
+   "recovery.",
+   "Now watch Five\nscreen the recovery."
+  ],
+  [
+   "Two",
+   "zone,",
+   "Two cuts behind the zone."
+  ],
+  [
+   "three",
+   "up,",
+   "Three puts it up."
+  ],
+  [
+   "two",
+   "down",
+   "Two throws it down."
+  ]
+ ],
+ "pre_release": 0.1,
+ "ramp": 0.5,
+ "pin_paint": [
+  [
+   -1.6,
+   0.4,
+   0.0
+  ],
+  [
+   -1.6,
+   3.2,
+   0.0
+  ]
+ ]
+}

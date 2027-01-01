@@ -255,6 +255,8 @@ def dunk_finish(m, make, a, nm, mk, notes, dur):
     f = {'type': 'layup', 'player': m.id, 't0': round(make - 0.055, 3), 't1': make, 'make': True, 'dunk': True, 'hands': 2, 'plan': {'splice': a.get('splice', -0.74)}}
     if a.get('contested'):
         f['contested'] = True
+    if a.get('keep_catch'):                                          # opt-in (ZB-01): the catch keeps its labels inside the dunk (motion/dunk.py ball_after)
+        f['keep_catch'] = True
     return f
 
 
