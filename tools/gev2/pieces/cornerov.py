@@ -176,7 +176,8 @@ class Reel(V1.Reel):
               {'painter': 'screen', 'args': {'id': c['screener'], 'on': c['screened']}, 'clip': [round(xs - t0 - 0.12, 3), round(d, 3)], 'in': 0.15, 'out': 0.0}]
         self.add('main', K, cam, 'tacticalV21', 'tactical',
                  'one forward clock: 1 cuts to the same corner, the ball comes back, the picture stops as the bottom man leaves the block (the empty block lit), he steps out, 5 arrives on the middle man and the picture stops on the screen',
-                 [{'ids': ids, 't0': m0, 't1': st}], floor=fl, calm=[self.calm([c['drawn'], c['screener'], c['screened']], xf - t0 - 0.1, xs - t0 + 0.9, 0.5)],
+                 [{'ids': [c['passer'], c['wing'], c['drawn'], c['screener'], c['screened']], 't0': m0, 't1': f3},
+                  {'ids': [c['passer'], c['drawn'], c['screener'], c['screened'], c['cutter']], 't0': f3 + 0.3, 't1': st}], floor=fl, calm=[self.calm([c['drawn'], c['screener'], c['screened']], xf - t0 - 0.1, xs - t0 + 0.9, 0.5)],
                  look='tactical', allow=['line', 'angle', 'flight', 'replay', 'speed'], again='the same play, the clock goes on: the overload and the bait')
 
     # ---- 4 the cut: behind the screen across the paint (slow), then real speed: feed, lay-up, the net on the last word
@@ -194,16 +195,18 @@ class Reel(V1.Reel):
         self.cut_slow = round(v, 3)
         cc = lambda t: clip_at(K, t)
         cut, catch = self.a['cut'], self.mk('feed', 'catch')
-        # the camera goes with the cutter: from the far block behind the screen to the corner, the ball side block and the rim (a pan, not a zoom)
-        CA = self.cam_fit('cut', [c['cutter'], c['screener'], c['screened'], c['late']], [c0, c0 + 0.5], rest=0.35)
+        # no jump cut: the camera goes on from the frozen screen of the main shot (same rig on both sides of the cut), then rides in with the cutter:
+        # first the screen, the cutter and the ball in the corner, then the catch, the lay-up and the rim (a camera move, not a zoom)
+        last = self.shots[self.at['main']]['camera'][-1]['rig']
+        CA = self.cam_fit('cut', [c['cutter'], c['screener'], c['screened'], c['late'], c['passer'], c['drawn']], [c0, c0 + 0.8], rest=0.35)
         CB = self.cam_fit('cut', [c['cutter'], c['passer'], c['drawn'], c['screened'], c['screener']], [rel, catch, b.shot['t0']], extra=b.arc(b.shot['t0'], b.make), rest=0.35)
-        cam = T.moves(CA, [(0.35, xf - t0 - 0.15, CB)], d, push=0.002)
+        cam = T.moves(last, [(0.25, 1.7, CA), (1.9, xf - t0 - 0.15, CB)], d, push=0.0)
         four = self.say(self.S['anchors']['cut'][0]) - t0
         fl = [{'painter': 'screen', 'args': {'id': c['screener'], 'on': c['screened']}, 'clip': [0.0, round(four - 0.08, 3)], 'in': 0.0, 'out': 0.18},
               {'painter': 'route', 'args': {'id': c['cutter'], 'from': f'{cut}.start', 'to': f'{cut}.catch', 'color': GOLD}, 'clip': [round(four - 0.02, 3), round(cc(catch) + 0.25, 3)], 'in': 0.3, 'out': 0.25},
               self.line(c['passer'], self.pos(c['cutter'], catch), cc(rel) - 0.05, cc(catch) + 0.28, WHITE, 0.05, dash=[0.26, 0.2], draw=0.28)]
         self.add('cut', K, cam, 'tacticalV21', 'tactical', 'the cut behind the screen across the paint into the space the bottom man left, slow; then real speed: the bounce feed from the corner, the lay-up, the net',
-                 [{'ids': [c['cutter'], c['screener'], c['screened'], c['passer']], 't0': c0, 't1': b.make}], floor=fl,
+                 [{'ids': [c['cutter'], c['screener'], c['screened'], c['passer']], 't0': c0, 't1': rel}, {'ids': [c['cutter'], c['passer'], c['drawn']], 't0': rel, 't1': b.make}], floor=fl,
                  calm=[self.calm([c['cutter'], c['screener'], c['screened']], 0.0, xf - t0, 0.45)], look='tactical', allow=['line', 'angle', 'flight', 'replay', 'speed'],
                  again='closer, the clock goes on: the cut and the basket')
 
