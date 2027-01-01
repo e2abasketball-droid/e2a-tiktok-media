@@ -324,7 +324,7 @@ def simulate(spec, verbose=False, iters=10):
             cov['flyby'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 0.0)} for x, f in cov['flyby'].items()}
         if cov.get('rim'):                                              # marks of the rotation to the rim (defense.py: rim)
             cov['rim'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} for x, f in cov['rim'].items()}
-        if cov.get('z131'):                                             # marks of the 1-3-1 reads (defense.py: zone131, opt-in)
+        if cov.get('z131'):                                             # marks of the 1-3-1 reads (defense.py: zone131 z131, opt-in)
             z = dict(cov['z131'])
             for r in ('collapse', 'cross'):
                 if z.get(r):
@@ -518,9 +518,7 @@ def build(spec, verbose=False):
     if spec.get('coverage', {}).get('scheme') == 'zone212':
         play['zone'] = {'type': '2-1-2', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top right', 'X3': 'low right', 'X4': 'low left', 'X5': 'middle'}}
     if spec.get('coverage', {}).get('scheme') == 'zone131':
-        r = {**D.ROLES131, **spec['coverage'].get('z131', {}).get('roles', {})}
-        names = {'point': 'point', 'left': 'left wing', 'middle': 'middle', 'right': 'right wing', 'baseline': 'baseline'}
-        play['zone'] = {'type': '1-3-1', 'side': 'defence', 'areas': {x: names[a] for a, x in r.items()}}
+        play['zone'] = {'type': '1-3-1', 'side': 'defence', 'areas': {'X1': 'point', 'X2': 'left wing', 'X3': 'right wing', 'X4': 'baseline', 'X5': 'middle'}}
     return play, R
 
 

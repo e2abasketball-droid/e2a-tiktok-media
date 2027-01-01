@@ -75,6 +75,9 @@
  "coverage": {
   "scheme": "zone131",
   "z131": {
+   "post": {
+    "X4": "O5"
+   },
    "collapse": {
     "X5": {
      "on": "O5",
@@ -87,13 +90,13 @@
      "then": "O5",
      "at": "base.under+0.1"
     }
+   },
+   "closeout": {
+    "X4": {
+     "gap": 1.45,
+     "braking": 3.2
+    }
    }
-  },
-  "braking": {
-   "closeout": 3.6
-  },
-  "closeout": {
-   "X4": 1.45
   }
  },
  "actions": [
