@@ -511,6 +511,8 @@ def build(spec, verbose=False):
         play['zone'] = {'type': '2-3', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top right', 'X3': 'low left', 'X4': 'low right', 'X5': 'middle'}}
     if spec.get('coverage', {}).get('scheme') == 'zone212':
         play['zone'] = {'type': '2-1-2', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top right', 'X3': 'low right', 'X4': 'low left', 'X5': 'middle'}}
+    if spec.get('coverage', {}).get('scheme') == 'zone32co':                # opt-in (ZB-12): sides seen from the offence facing the basket (engine +x = left)
+        play['zone'] = {'type': '3-2', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top middle', 'X3': 'top right', 'X4': 'low left', 'X5': 'low right'}}
     return play, R
 
 
