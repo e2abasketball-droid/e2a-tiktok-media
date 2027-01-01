@@ -86,6 +86,21 @@ def main():
     k = min(len(V), len(B))
     s = RA.speech(words, k)
     trim = (RA.loud(V[:k][s]) - under) - RA.loud(B[:k][s])
+    # the brief: music at least 18 dB under the voice. Checked PER SENTENCE as well (in other reels an average of 19 dB hid sentences at 15.7-17.8 dB):
+    # the bed goes down by what the worst sentence lacks from `sentence_min_db`
+    target, sent, cur = S.get('sound', {}).get('sentence_min_db', 18.5), [], []
+    for w in words:
+        cur.append(w)
+        if w['word'].rstrip().endswith(('.', '?', '!')) or w is words[-1]:
+            sent.append((cur[0]['start'], cur[-1]['end'], ' '.join(x['word'] for x in cur)))
+            cur = []
+    gaps = lambda tr: [(txt, round(RA.loud(V[int(a0 * RA.SR):int(a1 * RA.SR)]) - RA.loud(B[int(a0 * RA.SR):int(a1 * RA.SR)] * 10 ** (tr / 20)), 2)) for a0, a1, txt in sent]
+    per = gaps(trim)
+    low_db = min(g for _, g in per)
+    if low_db < target:
+        trim -= target - low_db
+        per = gaps(trim)
+    print('music under the voice per sentence (dB):', per)
     E = [dict(id='freeze', type='DECISION_FREEZE', sound='shutter_soft_b', t=m['freeze'], rel_db=-16, visual='the picture stops at X4\'s decision, the bar of the screen'),
          dict(id='space', type='SPACE_REVEAL', t=m['space'], rel_db=-18, visual='the free floor at the right block lights up'),
          dict(id='contact', type='SCREEN_IMPACT', t=m['contact'], rel_db=-17, visual='X4 runs into 4 as the picture runs again'),
@@ -97,7 +112,7 @@ def main():
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
     print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', f'{trim:.2f}').stdout[-800:])
-    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_tail': {**T0, 'from_s': round(t0, 3)},
+    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_under_voice_per_sentence_db': per, 'sentence_min_db': target, 'music_tail': {**T0, 'from_s': round(t0, 3)},
                'voice': 'one continuous Nathaniel take (flow PNLf2IWqHGbl4KznCLxo, generation AHQpSCYHM1PnxNcGF55d)' + (f", slowed to tempo {snd['tempo']} (ffmpeg {snd.get('tempo_filter', 'atempo')}), first {snd.get('lead_trim', 0.0)} s of silence cut" if snd.get('tempo') else '') + ', processed with voice-dynamics --preserve', 'track': json.load(open(f'{a.out}/music.report.json'))},
               open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))

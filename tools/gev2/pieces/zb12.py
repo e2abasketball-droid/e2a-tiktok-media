@@ -58,6 +58,22 @@ def lerp(G, x):
     return float(np.interp(x, [g[0] for g in G], [g[1] for g in G]))
 
 
+def ramp_keys(p_a, segs, step=1 / 60):
+    """dense time keys (one every `step` clip s) for a run of speeds joined by smoothstep ramps. The renderer's monotone cubic overshoots through sparse keys
+    next to a change of speed (it ran 1.17 x just before the feed and 1.11 x after the corner catch); through these keys it follows the run.
+    segs = [(clip seconds, v0, v1)]: the speed goes from v0 to v1 along the segment (v0 == v1: constant)"""
+    S = lambda u: u ** 3 - u ** 4 / 2                                          # integral of the smoothstep 3u^2 - 2u^3
+    keys, t, p = [[0.0, round(p_a, 6)]], 0.0, p_a
+    for dur, v0, v1 in segs:
+        n = max(1, int(round(dur / step)))
+        for j in range(1, n + 1):
+            u0, u1 = (j - 1) / n, j / n
+            p += dur * (v0 * (u1 - u0) + (v1 - v0) * (S(u1) - S(u0)))
+            t += dur / n
+            keys.append([round(t, 5), round(p, 6)])
+    return keys
+
+
 class Reel(V1.Reel):
     def __init__(self, S, anim, words, clean=False):
         self.S, self.words, self.clean = S, words, clean
@@ -114,6 +130,39 @@ class Reel(V1.Reel):
         a, z = self.t(k), self.t(k) + self.d(k)
         P = [(a, lerp(self.G, a))] + [g for g in self.G if a + 1e-4 < g[0] < z - 1e-4] + [(z, lerp(self.G, z))]
         return [[round(x - a, 4), round(y, 4)] for x, y in P]
+
+    def smooth(self, k):
+        """time keys of shot k ('low', 'finish') that meet the anchors of the play clock exactly, with smooth ramps in and out of real time (story `ramps`):
+        low     slow -> ramp -> real time from `low_gap` s before the corner pass leaves until its catch -> ramp of `low_out` s -> the slow motion of the screen shot
+        finish  slow (the restart) -> ramp of `finish_in` s that reaches real time as the feed leaves -> real time through the catch, the lay-up and the net
+                -> `make_hold` s later a ramp of `make_out` s into the breath after the net"""
+        R = {'low_in': 0.3, 'low_gap': 0.1, 'low_out': 0.1, 'finish_in': 0.18, 'finish_gap': 0.0, 'make_hold': 0.1, 'make_out': 0.2, **self.S.get('ramps', {})}
+        a, d, A, M = self.t(k), self.d(k), self.A, self.M
+        pa, pe = lerp(self.G, a), lerp(self.G, a + d)
+        if k == 'low':
+            tr, pr = A['corner.release'] - a, M['corner.release']
+            tc, pc = A['corner.catch'] - a, M['corner.catch']
+            g, r1, r2 = R['low_gap'], R['low_in'], R['low_out']
+            s1 = tr - g - r1
+            v1 = (pr - pa - r1 / 2 - g) / (s1 + r1 / 2)
+            v2 = (pe - pc - r2 / 2) / (d - tc - r2 / 2)
+            segs = [(s1, v1, v1), (r1, v1, 1.0), (g + tc - tr, 1.0, 1.0), (r2, 1.0, v2), (d - tc - r2, v2, v2)]
+        elif k == 'finish':
+            tr, pr = A['feed.release'] - a, M['feed.release']
+            tm, pm = A['make'] - a, self.b.make
+            g, r1, h, r3 = R['finish_gap'], R['finish_in'], R['make_hold'], R['make_out']
+            s1 = tr - g - r1
+            v1 = (pr - pa - r1 / 2 - g) / (s1 + r1 / 2)
+            v3 = (pe - (pm + h) - r3 / 2) / (d - tm - h - r3 / 2)
+            segs = [(s1, v1, v1), (r1, v1, 1.0), (g + tm + h - tr, 1.0, 1.0), (r3, 1.0, v3), (d - tm - h - r3, v3, v3)]
+        else:
+            return self.slice(k)
+        assert all(x[0] > 0 for x in segs) and min(v for x in segs for v in x[1:]) >= 0.2, (k, segs)
+        K = ramp_keys(pa, segs)
+        assert abs(K[-1][0] - d) < 2e-3 and abs(K[-1][1] - pe) < 2e-3, (k, K[-1], d, pe)
+        K[-1] = [round(d, 4), round(pe, 4)]
+        self.ramps = {**getattr(self, 'ramps', {}), k: [[round(x[0], 3), round(x[1], 3), round(x[2], 3)] for x in segs]}
+        return K
 
     def p0(self, k):
         return lerp(self.G, self.t(k)) if k in CLOCKED else None
@@ -174,7 +223,7 @@ class Reel(V1.Reel):
     def low(self):
         c, M, d = self.c, self.M, self.d('low')
         w = self.within('low')
-        K = self.slice('low')
+        K = self.smooth('low')
         cc = lambda t: clip_at(K, t)
         fl = [self.ring([c['weak_low'], c['ball_low']], 'defender', max(0.0, w(self.say('two')) - 0.04), d, 0.3, 0.0),
               self.line(c['wing'], self.pos(c['corner'], M['corner.catch']), cc(M['corner.release']) - 0.05, min(d, cc(M['corner.catch']) + 0.2), WHITE, 0.045, dash=[0.26, 0.2], draw=0.3)]
@@ -204,7 +253,7 @@ class Reel(V1.Reel):
     def finish(self):
         c, M, A, d, S = self.c, self.M, self.A, self.d('finish'), self.S
         w = self.within('finish')
-        K = self.slice('finish')
+        K = self.smooth('finish')
         cc = lambda t: clip_at(K, t)
         fr, fc = cc(M['feed.release']), cc(M['feed.catch'])
         hit = cc(M['contact.pin'] + S.get('finish_bar_held', 0.25))
@@ -301,11 +350,17 @@ class Reel(V1.Reel):
             lo, hi = self.speed(k, p0, p1)
             if lo < 0.94 or hi > 1.06:
                 out.append(f'{k}: {what} runs at {lo:.2f}-{hi:.2f} x, not real time')
+        for k in ('hook', 'formation', 'low', 'screen', 'finish', 'replay', 'last'):       # per frame on the renderer's curve: never faster than real (no overshoot)
+            K = self.shots[self.at[k]]['time']
+            c = np.arange(0, self.d(k) + 1e-9, 1 / FPS)
+            v = np.diff([play_at(K, x) for x in c]) * FPS
+            if v.max() > 1.03:
+                out.append(f'{k}: the picture runs {v.max():.2f} x at {self.t(k) + c[int(v.argmax())]:.2f} s (faster than real)')
         for k in ('low', 'screen', 'finish', 'replay', 'last'):                            # slow motion never under 0.25 x, never faster than real
             K = self.shots[self.at[k]]['time']
             for (x0, y0), (x1, y1) in zip(K, K[1:]):
                 v = (y1 - y0) / max(1e-6, x1 - x0)
-                if 0.02 < v < 0.25 - 1e-3:
+                if 0.02 < v < 0.245:                                                      # (dense keys of a ramp carry a little rounding)
                     out.append(f'{k}: slow motion {v:.3f} x under 0.25 x ({x0:.2f}-{x1:.2f} s)')
                 if v > 1.01:
                     out.append(f'{k}: time runs {v:.2f} x faster than real ({x0:.2f}-{x1:.2f} s)')
