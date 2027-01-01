@@ -1,0 +1,242 @@
+{
+ "source": "Word times of the SAME take (YOISVZCPT7NJl8KR0eZS, never regenerated) after a uniform tempo change: ffmpeg atempo=0.87 (WSOLA, pitch kept) of the whole take, so every time = time of zb09-corner-high-low.words.json / 0.87. The raw take read at ~201 wpm (47 words in 14.00 s); the brief asks 165-180 wpm: now ~175 wpm (47 words in 16.10 s). Checked afterwards with a real Scribe STT of the master (ENTREGA.md).",
+ "tempo": 0.87,
+ "from": "zb09-corner-high-low.words.json",
+ "words": [
+  {
+   "word": "This",
+   "start": 0.03,
+   "end": 0.194
+  },
+  {
+   "word": "shot",
+   "start": 0.276,
+   "end": 0.44
+  },
+  {
+   "word": "fake",
+   "start": 0.523,
+   "end": 0.769
+  },
+  {
+   "word": "gets",
+   "start": 0.892,
+   "end": 1.015
+  },
+  {
+   "word": "your",
+   "start": 1.098,
+   "end": 1.179
+  },
+  {
+   "word": "center",
+   "start": 1.262,
+   "end": 1.59
+  },
+  {
+   "word": "a",
+   "start": 1.672,
+   "end": 1.754
+  },
+  {
+   "word": "layup.",
+   "start": 1.877,
+   "end": 2.37
+  },
+  {
+   "word": "Send",
+   "start": 2.841,
+   "end": 3.005
+  },
+  {
+   "word": "the",
+   "start": 3.046,
+   "end": 3.086
+  },
+  {
+   "word": "ball",
+   "start": 3.169,
+   "end": 3.332
+  },
+  {
+   "word": "to",
+   "start": 3.372,
+   "end": 3.414
+  },
+  {
+   "word": "the",
+   "start": 3.495,
+   "end": 3.577
+  },
+  {
+   "word": "corner",
+   "start": 3.66,
+   "end": 3.905
+  },
+  {
+   "word": "against",
+   "start": 4.068,
+   "end": 4.314
+  },
+  {
+   "word": "a",
+   "start": 4.395,
+   "end": 4.477
+  },
+  {
+   "word": "three-two.",
+   "start": 4.64,
+   "end": 5.54
+  },
+  {
+   "word": "Watch",
+   "start": 5.905,
+   "end": 5.99
+  },
+  {
+   "word": "the",
+   "start": 6.076,
+   "end": 6.161
+  },
+  {
+   "word": "low",
+   "start": 6.247,
+   "end": 6.332
+  },
+  {
+   "word": "defender",
+   "start": 6.461,
+   "end": 6.845
+  },
+  {
+   "word": "run",
+   "start": 6.931,
+   "end": 7.016
+  },
+  {
+   "word": "out",
+   "start": 7.101,
+   "end": 7.272
+  },
+  {
+   "word": "to",
+   "start": 7.315,
+   "end": 7.359
+  },
+  {
+   "word": "contest.",
+   "start": 7.829,
+   "end": 8.341
+  },
+  {
+   "word": "Five",
+   "start": 8.666,
+   "end": 8.908
+  },
+  {
+   "word": "drops",
+   "start": 9.03,
+   "end": 9.152
+  },
+  {
+   "word": "behind",
+   "start": 9.232,
+   "end": 9.556
+  },
+  {
+   "word": "him",
+   "start": 9.637,
+   "end": 9.718
+  },
+  {
+   "word": "and",
+   "start": 9.799,
+   "end": 9.88
+  },
+  {
+   "word": "shows",
+   "start": 9.961,
+   "end": 10.123
+  },
+  {
+   "word": "a",
+   "start": 10.285,
+   "end": 10.501
+  },
+  {
+   "word": "hand.",
+   "start": 10.717,
+   "end": 10.974
+  },
+  {
+   "word": "Three",
+   "start": 11.314,
+   "end": 11.572
+  },
+  {
+   "word": "sells",
+   "start": 11.66,
+   "end": 11.918
+  },
+  {
+   "word": "the",
+   "start": 12.005,
+   "end": 12.091
+  },
+  {
+   "word": "shot,",
+   "start": 12.177,
+   "end": 12.523
+  },
+  {
+   "word": "then",
+   "start": 12.634,
+   "end": 12.72
+  },
+  {
+   "word": "bounces",
+   "start": 12.762,
+   "end": 13.06
+  },
+  {
+   "word": "it",
+   "start": 13.145,
+   "end": 13.23
+  },
+  {
+   "word": "inside.",
+   "start": 13.611,
+   "end": 14.037
+  },
+  {
+   "word": "The",
+   "start": 14.332,
+   "end": 14.407
+  },
+  {
+   "word": "help",
+   "start": 14.518,
+   "end": 14.631
+  },
+  {
+   "word": "arrives",
+   "start": 14.706,
+   "end": 15.079
+  },
+  {
+   "word": "one",
+   "start": 15.154,
+   "end": 15.229
+  },
+  {
+   "word": "step",
+   "start": 15.378,
+   "end": 15.602
+  },
+  {
+   "word": "late.",
+   "start": 15.752,
+   "end": 16.125
+  }
+ ]
+}

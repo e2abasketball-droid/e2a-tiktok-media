@@ -9,7 +9,7 @@ real voice marks (story `words`) and the play marks: nothing is placed by hand i
 
 SHOTS   hook       cinematic, basket up, in motion: 3 sells the second fake and bounces it in, 5 catches behind the low defender who ran out; cut before the lay-up,
                    no header; first word within 0.12 s
-        formation  elevated, ten men, the 3-2 drawn faint on the floor (it goes at the first pass); the pass to the corner leaves on "the corner"
+        formation  elevated, ten men, the 3-2 drawn faint on the floor (it goes at the first pass); the pass to the corner is in the air on "to the corner"
         read       strong side, slow: a brief pause at X5's decision (ice ring, his way out hollow, the floor he leaves lit), he runs out on "run out",
                    SHOT FAKE on "contest", DROP BEHIND on "drops", the second fake on "sells", the bounce pass on "bounces" (FEED THE POST) at real speed
         finish     real speed: 5 catches on the move, lays it off the glass, the middle man arrives one step late (his way drawn in ice)
@@ -150,8 +150,8 @@ class Reel(V1.Reel):
     def formation(self):
         b, c, d, t0, M = self.b, self.c, self.d('formation'), self.t('formation'), self.M
         w = lambda s, *q, **k: self.say(s, *q, **k) - t0
-        rel = w('corner') - 0.07                                                  # the ball leaves for the corner as "corner" is said
-        p0 = round(max(0.0, M['corner.release'] - rel), 4)
+        rel = w('corner') - 0.07                                                  # the ball leaves for the corner as "corner" is said; with a slower voice (story voice_tempo)
+        p0 = round(max(0.0, M['corner.release'] - rel), 4)                          # the shot starts at play 0 and the ball is in the air on "to the corner"
         K = self.seg([[0, p0], [d, p0 + d]])                                      # real time
         self.form_end = K[-1][1]
         cc = lambda t: clip_at(K, t)
@@ -177,9 +177,13 @@ class Reel(V1.Reel):
         go = w('Watch') + self.S.get('read_go', 0.2)                              # it runs again on "Watch the low defender"
         top = M['fake1.start'] + self.S.get('fake_top', 0.21)                    # the ball at the top of the first fake on "contest"
         lead = self.S.get('real_lead', 0.1)                                      # real speed from a beat before the bounce pass leaves the hands
-        A = [(0, p0), (stop, fz), (go, fz + 0.003), (w('contest.'), top), (w('sells'), M['fake2.start']), (w('bounces') - lead, M['feed.release'] - lead),
-             (d, M['feed.release'] + d - w('bounces'))]
-        K, self.read_speeds = speedmap(A, {1: (stop, 1.0), 2: (0.5, 0.0), 3: (0.4, 0.5), 4: (0.3, 0.5), 5: (0.3, 1.0)})
+        A, R = [(0, p0), (stop, fz), (go, fz + 0.003), (w('contest.'), top)], {1: (stop, 1.0), 2: (0.5, 0.0), 3: (0.4, 0.5)}
+        if self.S.get('anchor_sells', True):                                     # the second fake starts on "sells"; story anchor_sells false = one plateau from "contest" to the
+            A.append((w('sells'), M['fake2.start']))                             # pass (a slower voice already lands the fake on "sells": check() keeps it within 0.2 s)
+            R[len(A) - 1] = (0.3, 0.5)
+        A += [(w('bounces') - lead, M['feed.release'] - lead), (d, M['feed.release'] + d - w('bounces'))]
+        R[len(A) - 2] = (0.3, 1.0)
+        K, self.read_speeds = speedmap(A, R)
         self.read_end = K[-1][1]
         cc = lambda t: clip_at(K, t)
         a = self.S['cams']['read']
@@ -302,8 +306,8 @@ class Reel(V1.Reel):
             out.append(f"hook: the first word starts at {self.words[0]['start']:.2f} s (brief: within 0.12 s)")
         if self.shots[self.at['hook']]['time'][-1][1] >= M['finish.release'] - 0.2:
             out.append('hook: it shows the lay-up (the brief cuts before the outcome)')
-        if abs(film('formation', M['corner.release']) - s('corner')) > 0.35:
-            out.append('formation: the pass to the corner does not leave on "corner"')
+        if not film('formation', M['corner.release']) - 0.35 <= s('corner') <= film('formation', M['corner.catch']) + 0.1:
+            out.append('formation: the ball is not on its way to the corner while "corner" is said')
         k = self.shots[self.at['read']]['time']
         run = [clip_at_inv(k, x - self.t('read')) for x in (s('run'), s('out'))]
         if not all(M['out.X5'] <= y <= M['fake1.start'] + 0.05 for y in run):

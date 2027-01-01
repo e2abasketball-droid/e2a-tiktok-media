@@ -1,7 +1,8 @@
 {
  "id": "E2A-ZB-09-Corner-High-Low",
  "about": "E2A Zone Busters 09, Corner High-Low vs 3-2 (owner brief 1 Jan 2027, prompt E2A_ZB_09_Corner_High-Low). Play gev2-zb09 (opt-in zone32 coverage: X5 runs out to the corner and bites on two shot fakes, X2 rotates late), one Nathaniel take (283 cr, never regenerated), Graphics Engine V3, format tools/gev2/pieces/zb09.py.",
- "words": "zb09-corner-high-low.words.json",
+ "words": "zb09-corner-high-low.words-t087.json",
+ "voice_tempo": 0.87,
  "play": "gev2-zb09",
  "kits": {
   "O": "white",
@@ -11,9 +12,10 @@
   "right": 0.15,
   "rightLow": 0.15
  },
- "read_stop": 0.3,
- "read_go": 0.2,
+ "read_stop": 0.6,
+ "read_go": 0.15,
  "fake_top": 0.21,
+ "anchor_sells": false,
  "free_floor": [
   -2.75,
   2.45
@@ -28,9 +30,9 @@
   "hook": 0,
   "formation": 48,
   "read": 120,
-  "finish": 355,
-  "replay": 417,
-  "last": 676
+  "finish": 405,
+  "replay": 480,
+  "last": 739
  },
  "cams": {
   "hook": {
@@ -89,7 +91,7 @@
    "*SHOOT IT* OR",
    "*BOUNCE IT INSIDE?*"
   ],
-  "replay": "REPLAY · CORNER ENTRY"
+  "replay": "REPLAY \u00b7 CORNER ENTRY"
  },
  "sound": {
   "track": "music/cinematic/cine-06.mp3",

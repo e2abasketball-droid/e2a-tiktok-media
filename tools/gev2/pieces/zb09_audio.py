@@ -5,6 +5,7 @@ few sounds of the E2A Sound Design Library on frames the film knows. No ball bou
 and crowd: the E2A library has neither (only net_swish), so they are left out and the delivery says so.
 
     python3 tools/gev2/pieces/zb09_audio.py tools/gev2/pieces/stories/zb09-corner-high-low.json --voice take.wav --anim DIR --out DIR     # -> DIR/mix.wav, DIR/sound.report.json
+    (story `voice_tempo`: the raw take is slowed with ffmpeg atempo first; the story `words` must carry the same `tempo`)
     then: python3 tools/audio/e2a_audio_gate.py --events DIR/sfx/events.resolved.json --music DIR/bed.wav --mix DIR/mix.wav
 """
 import argparse
@@ -64,7 +65,13 @@ def main():
     end = S['cut']['last'] / Z.FPS
     m = moments(r)
     under = a.under if a.under is not None else S.get('sound', {}).get('under', 18.0)
-    v = RA.load(a.voice)
+    src, tempo = a.voice, S.get('voice_tempo')
+    told_tempo = json.load(open(os.path.join(os.path.dirname(os.path.abspath(a.story)), S['words']))).get('tempo')
+    assert told_tempo == tempo, f'the story words are on the clock of tempo {told_tempo}, the story asks voice_tempo {tempo}'
+    if tempo:                                                                           # the SAME take, slower (brief: 165-180 wpm): ffmpeg atempo (WSOLA) over the whole take
+        src = f'{a.out}/take_tempo.wav'                                                 # keeps pitch and level (rubberband: -3 dB, +4 Hz median pitch, smeared consonants)
+        RA.run('ffmpeg', '-v', 'error', '-y', '-i', a.voice, '-af', f'atempo={tempo}', '-ar', RA.SR, '-ac', 1, '-c:a', 'pcm_s24le', src)
+    v = RA.load(src)
     tail = 20 * np.log10(float(np.sqrt(np.mean(v[-int(0.1 * RA.SR):] ** 2))) + 1e-9)
     assert len(v) / RA.SR < end - 1.0, 'the take is longer than the film'
     RA.save(v, f'{a.out}/take.wav')
@@ -97,8 +104,8 @@ def main():
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
     print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', f'{trim:.2f}').stdout[-800:])
-    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_after_voice_db': lift, 'take_tail_db': round(tail, 1),
-               'voice': 'one continuous Nathaniel take, whole, processed with voice-dynamics --preserve', 'not_in_library': ['rim', 'crowd'], 'excluded_by_owner_rule': ['ball bounce', 'sneakers'],
+    json.dump({'moments': m, 'voice_tempo': tempo, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_after_voice_db': lift, 'take_tail_db': round(tail, 1),
+               'voice': 'one continuous Nathaniel take, whole' + (f', slowed with ffmpeg atempo={tempo}' if tempo else '') + ', processed with voice-dynamics --preserve', 'not_in_library': ['rim', 'crowd'], 'excluded_by_owner_rule': ['ball bounce', 'sneakers'],
                'track': json.load(open(f'{a.out}/music.report.json'))},
               open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))
