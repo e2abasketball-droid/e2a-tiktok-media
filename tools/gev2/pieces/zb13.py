@@ -206,8 +206,14 @@ class Reel(V1.Reel):
     def ask(self):
         M, d = self.M, self.d('ask')
         p1 = round(M['slide.start'] - self.hook_speed / FPS, 4)   # one frame before the hook's first picture: the loop has no double frame
-        p0 = round(p1 - d * self.hook_speed, 4)
-        K = self.seg([[0, p0], [d, p1]])
+        if 'ask_after_catch' in self.S:                          # start with the ball already in the corner (the pass is not drawn again in slow motion: brief,
+            ta = self.S.get('ask_slow', 1.2)                     # passes at real speed), slower for the first ta s, then the hook's own speed into the loop
+            p0, ya = round(M['corner.catch'] + self.S['ask_after_catch'], 4), round(p1 - self.hook_speed * (d - ta), 4)
+            assert p0 < ya < p1, 'ask: no room after the corner catch'
+            K = self.seg([[0, p0], [ta, ya], [d, p1]])
+        else:
+            p0 = round(p1 - d * self.hook_speed, 4)
+            K = self.seg([[0, p0], [d, p1]])
         self.add('ask', K, T.moves(self.ASK0, [(0.25, d, self.HOOK)], d, push=0.0), 'socialV21', 'hero',
                  'the question on screen (not voiced) over the corner catch and the runner\'s first step; the last picture is the first picture of the hook (loop)',
                  [{'ids': ['O3', 'X4', 'O4'], 't0': p0, 't1': p1}], allow=MOVE + ['contact'],

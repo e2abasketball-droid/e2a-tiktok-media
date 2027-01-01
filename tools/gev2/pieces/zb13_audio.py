@@ -126,11 +126,14 @@ def main():
     peak = float(np.abs(B).max())
     assert peak < 0.99, f'bed peak {peak:.3f}: it would clip on disk'
     RA.save(B, f'{a.out}/bed.wav')                                     # at mix level: the mixer gets --music-db 0 and the audio gate sees the bed as it is heard (ZB-10)
+    rel = S.get('sound', {}).get('rel', {})                             # story sound.rel {event id: rel_db}: an effect measured as masked in its clearest band gets raised
     E = [dict(id='freeze', type='DECISION_FREEZE', sound='shutter_soft_b', t=m['freeze'], rel_db=-16, visual='the picture stops on the runner\'s decision: WAIT'),
          dict(id='pass', type='SPACE_REVEAL', t=m['pass'], rel_db=-18, visual='the quick pass leaves the corner over the runner'),
          dict(id='net', type='NET', t=m['net'], rel_db=-10, visual='the bank layup falls through the ring'),
          dict(id='replay', type='SECOND_READ', t=m['replay'], rel_db=-19, visual='cut to the REPLAY from above'),
          dict(id='ask', type='FINAL_REVEAL', t=m['ask'], rel_db=-13, visual='the question appears over the runner\'s first step')]
+    for ev in E:
+        ev['rel_db'] = rel.get(ev['id'], ev['rel_db'])
     json.dump({'version': S['id'], 'fps': SR.FPS, 'voice': f'{a.out}/voice.wav', 'words': told, 'duration': end, 'density': {'max_events': 10, 'max_impacts': 2, 'merge_window_s': 0.8}, 'events': E},
               open(f'{a.out}/events.json', 'w'), indent=1)
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
