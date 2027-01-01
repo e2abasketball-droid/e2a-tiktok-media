@@ -1,0 +1,242 @@
+{
+ "about": "ZB-10 Nathaniel take (flow 9unAvgKavHavqFUsIGpt, gen 7DpmJivw4ZLd47RFL9Jd, 282 cr) read at 206 wpm; brief 165-180 wpm: the SAME take time-stretched once, ffmpeg rubberband tempo=0.865 formant preserved (template/public/zb10/take-178.flac, 16.0 s, 178 wpm; never regenerated). Words = the waveform-remapped times of zb10-weakside-dump-off.words.json x 1/0.865 (silencedetect on the stretched take: every pause within 0.04 s). Seconds of the take = seconds of the film.",
+ "tempo": 0.865,
+ "source": "zb10-weakside-dump-off.words.json",
+ "words": [
+  {
+   "word": "The",
+   "start": 0.058,
+   "end": 0.069
+  },
+  {
+   "word": "first",
+   "start": 0.209,
+   "end": 0.348
+  },
+  {
+   "word": "pass",
+   "start": 0.442,
+   "end": 0.72
+  },
+  {
+   "word": "beats",
+   "start": 0.906,
+   "end": 1.185
+  },
+  {
+   "word": "one",
+   "start": 1.279,
+   "end": 1.464
+  },
+  {
+   "word": "defender.",
+   "start": 1.557,
+   "end": 2.254
+  },
+  {
+   "word": "The",
+   "start": 2.451,
+   "end": 2.531
+  },
+  {
+   "word": "next",
+   "start": 2.61,
+   "end": 2.851
+  },
+  {
+   "word": "one",
+   "start": 2.931,
+   "end": 3.091
+  },
+  {
+   "word": "beats",
+   "start": 3.171,
+   "end": 3.332
+  },
+  {
+   "word": "the",
+   "start": 3.412,
+   "end": 3.491
+  },
+  {
+   "word": "help.",
+   "start": 3.571,
+   "end": 4.012
+  },
+  {
+   "word": "Get",
+   "start": 4.462,
+   "end": 4.551
+  },
+  {
+   "word": "it",
+   "start": 4.64,
+   "end": 4.731
+  },
+  {
+   "word": "to",
+   "start": 4.775,
+   "end": 4.82
+  },
+  {
+   "word": "the",
+   "start": 4.909,
+   "end": 4.998
+  },
+  {
+   "word": "corner,",
+   "start": 5.176,
+   "end": 5.489
+  },
+  {
+   "word": "then",
+   "start": 5.622,
+   "end": 5.801
+  },
+  {
+   "word": "feed",
+   "start": 5.89,
+   "end": 6.158
+  },
+  {
+   "word": "Five",
+   "start": 6.247,
+   "end": 6.514
+  },
+  {
+   "word": "on",
+   "start": 6.56,
+   "end": 6.603
+  },
+  {
+   "word": "the",
+   "start": 6.694,
+   "end": 6.783
+  },
+  {
+   "word": "block.",
+   "start": 6.961,
+   "end": 7.318
+  },
+  {
+   "word": "Freeze",
+   "start": 7.607,
+   "end": 7.768
+  },
+  {
+   "word": "it.",
+   "start": 7.821,
+   "end": 8.116
+  },
+  {
+   "word": "See",
+   "start": 8.532,
+   "end": 8.615
+  },
+  {
+   "word": "the",
+   "start": 8.699,
+   "end": 8.783
+  },
+  {
+   "word": "other",
+   "start": 8.867,
+   "end": 8.95
+  },
+  {
+   "word": "low",
+   "start": 9.034,
+   "end": 9.118
+  },
+  {
+   "word": "defender",
+   "start": 9.201,
+   "end": 9.62
+  },
+  {
+   "word": "crossing",
+   "start": 9.746,
+   "end": 9.955
+  },
+  {
+   "word": "the",
+   "start": 9.997,
+   "end": 10.038
+  },
+  {
+   "word": "lane?",
+   "start": 10.164,
+   "end": 10.624
+  },
+  {
+   "word": "Four",
+   "start": 10.948,
+   "end": 11.187
+  },
+  {
+   "word": "waits",
+   "start": 11.267,
+   "end": 11.506
+  },
+  {
+   "word": "until",
+   "start": 11.627,
+   "end": 11.746
+  },
+  {
+   "word": "he",
+   "start": 11.786,
+   "end": 11.827
+  },
+  {
+   "word": "commits.",
+   "start": 11.906,
+   "end": 12.624
+  },
+  {
+   "word": "One",
+   "start": 12.775,
+   "end": 12.867
+  },
+  {
+   "word": "quick",
+   "start": 12.961,
+   "end": 13.053
+  },
+  {
+   "word": "pass",
+   "start": 13.192,
+   "end": 13.332
+  },
+  {
+   "word": "across",
+   "start": 13.424,
+   "end": 13.703
+  },
+  {
+   "word": "the",
+   "start": 13.795,
+   "end": 13.889
+  },
+  {
+   "word": "rim",
+   "start": 14.074,
+   "end": 14.26
+  },
+  {
+   "word": "and",
+   "start": 14.399,
+   "end": 14.539
+  },
+  {
+   "word": "Four",
+   "start": 14.724,
+   "end": 14.91
+  },
+  {
+   "word": "finishes.",
+   "start": 15.002,
+   "end": 15.838
+  }
+ ]
+}

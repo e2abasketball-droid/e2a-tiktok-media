@@ -31,6 +31,9 @@ const Root: React.FC = () => (
       calculateMetadata={({props}) => { const c = props as unknown as C, f = c.fps ?? 30; return {fps: f, width: c.width ?? 1080, height: c.height ?? 1920, durationInFrames: Math.max(1, c.shots.reduce((n, s) => n + Math.round((s.duration ?? 5) * f), 0))}; }} />
     <Composition id="Gev2Edit" component={Gev2Edit as React.FC<any>} width={1080} height={1920} fps={30} durationInFrames={150} defaultProps={{shots: [D]}}
       calculateMetadata={({props}) => { const c = props as unknown as EditSpec; return {fps: c.fps ?? 30, ...sizeOf(c), durationInFrames: Math.max(1, timelineOf(c).total)}; }} />
+    {/* E2A Zone Busters 10 "Weakside Dump-Off vs 3-2" (owner brief 1 Jan 2027): its own id, the same Gev2Edit component; props = the placed edit of tools/gev2/pieces/dumpoff.py */}
+    <Composition id="E2A-ZB-10-Weakside-Dump-Off" component={Gev2Edit as React.FC<any>} width={1080} height={1920} fps={30} durationInFrames={150} defaultProps={{shots: [D]}}
+      calculateMetadata={({props}) => { const c = props as unknown as EditSpec; return {fps: c.fps ?? 30, ...sizeOf(c), durationInFrames: Math.max(1, timelineOf(c).total)}; }} />
   </>
 );
 registerRoot(Root);

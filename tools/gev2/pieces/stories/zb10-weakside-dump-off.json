@@ -1,0 +1,300 @@
+{
+ "id": "E2A-ZB-10-Weakside-Dump-Off",
+ "about": "Zone Busters 10, Weakside Dump-Off vs 3-2 (owner brief 1 Jan 2027, E2A_ZB_10_Weakside_Dump-Off.txt). Play gev2-zb10 (coverage zone32dump: X4 crosses, helps, commits to Five; Four waits on the weak side and finishes with two hands before X1). One Nathaniel take (282 cr, 13.87 s, never regenerate). Graphics Engine V3, format dumpoff.py.",
+ "words": "zb10-weakside-dump-off.words178.json",
+ "play": "gev2-zb10",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "numbers": {
+  "O1": "1",
+  "O2": "2",
+  "O3": "3",
+  "O4": "4",
+  "O5": "5",
+  "X1": "X1",
+  "X2": "X2",
+  "X3": "X3",
+  "X4": "X4",
+  "X5": "X5"
+ },
+ "cut": {
+  "hook": 0,
+  "form": 48,
+  "feed": 155,
+  "read": 228,
+  "finish": 390,
+  "replay": 478,
+  "card": 652,
+  "last": 721
+ },
+ "time": {
+  "hook": [
+   [
+    0,
+    3.95
+   ],
+   [
+    1.6,
+    5.55
+   ]
+  ],
+  "form": [
+   [
+    0,
+    0.0
+   ],
+   [
+    0.55,
+    0.02
+   ],
+   [
+    0.95,
+    0.12
+   ],
+   [
+    1.2,
+    0.27
+   ],
+   [
+    1.4,
+    0.45
+   ],
+   [
+    1.878,
+    0.928
+   ],
+   [
+    2.6,
+    1.478
+   ],
+   [
+    3.396,
+    2.274
+   ],
+   [
+    3.5667,
+    2.4447
+   ]
+  ],
+  "feed": [
+   [
+    0,
+    2.4447
+   ],
+   [
+    0.7233,
+    2.974
+   ],
+   [
+    1.3133,
+    3.564
+   ],
+   [
+    1.4133,
+    3.655
+   ],
+   [
+    2.0,
+    3.7
+   ],
+   [
+    2.4333,
+    3.705
+   ]
+  ],
+  "read": [
+   [
+    0,
+    3.705
+   ],
+   [
+    1.35,
+    3.706
+   ],
+   [
+    2.65,
+    4.1
+   ],
+   [
+    5.15,
+    4.864
+   ],
+   [
+    5.4,
+    4.94
+   ]
+  ],
+  "finish": [
+   [
+    0,
+    4.94
+   ],
+   [
+    2.9333,
+    7.8733
+   ]
+  ],
+  "replay": [
+   [
+    0,
+    4.05
+   ],
+   [
+    1.0,
+    4.42
+   ],
+   [
+    1.9,
+    4.864
+   ],
+   [
+    2.3,
+    5.06
+   ],
+   [
+    3.2,
+    5.061
+   ],
+   [
+    5.8,
+    6.5
+   ]
+  ],
+  "card": [
+   [
+    0,
+    3.28
+   ],
+   [
+    1.9,
+    3.58
+   ],
+   [
+    2.3,
+    3.95
+   ]
+  ]
+ },
+ "cams": {
+  "hook": {
+   "yaw": [
+    12,
+    17
+   ],
+   "pitch": [
+    64,
+    67
+   ],
+   "fov": 34
+  },
+  "main": [
+   0,
+   40,
+   30
+  ],
+  "feed": [
+   10,
+   50,
+   30
+  ],
+  "read": [
+   -12,
+   50,
+   30
+  ],
+  "finish": [
+   -6,
+   52,
+   30
+  ],
+  "replay": [
+   0,
+   26,
+   32
+  ]
+ },
+ "titles": {
+  "feed": [
+   "FEED *FIVE*"
+  ],
+  "help": [
+   "HELP *COMES*"
+  ],
+  "pass": [
+   "EXTRA *PASS*"
+  ],
+  "card": [
+   "WHO HAS THE",
+   "*NEXT ROTATION?*"
+  ]
+ },
+ "sound": {
+  "track": "music/cinematic/cine-09.mp3",
+  "under": 18.5,
+  "presence": [
+   0,
+   2,
+   4
+  ]
+ },
+ "end": {
+  "mark_from": 15.9333,
+  "mark_args": {
+   "y": 0.75,
+   "w": 0.17
+  }
+ },
+ "script": "template/tactical/episodes/zb10/script.json",
+ "subs": [
+  [
+   "The",
+   "defender.",
+   "The first pass\nbeats one defender."
+  ],
+  [
+   "The",
+   "help.",
+   "The next one\nbeats the help."
+  ],
+  [
+   "Get",
+   "corner,",
+   "Get it to the corner,"
+  ],
+  [
+   "then",
+   "block.",
+   "then feed Five\non the block."
+  ],
+  [
+   "Freeze",
+   "it.",
+   "Freeze it."
+  ],
+  [
+   "See",
+   "lane?",
+   "See the other low defender\ncrossing the lane?"
+  ],
+  [
+   "Four",
+   "commits.",
+   "Four waits\nuntil he commits."
+  ],
+  [
+   "One",
+   "rim",
+   "One quick pass\nacross the rim"
+  ],
+  [
+   "and",
+   "finishes.",
+   "and Four finishes."
+  ]
+ ],
+ "soft": 0.15,
+ "shot_clock": 17,
+ "voice_tempo": 0.865
+}
