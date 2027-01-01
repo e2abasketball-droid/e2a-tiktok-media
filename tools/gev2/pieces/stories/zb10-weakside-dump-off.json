@@ -237,6 +237,8 @@
  "sound": {
   "track": "music/cinematic/cine-09.mp3",
   "under": 18.5,
+  "after_voice_db": 10.0,
+  "after_voice_ramp": 0.7,
   "presence": [
    0,
    2,
