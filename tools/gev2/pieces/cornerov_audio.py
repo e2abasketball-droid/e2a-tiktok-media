@@ -42,6 +42,21 @@ def curve(S):
     return out
 
 
+FLOOR = 18.5                                                                   # dB of music under the voice in the worst sentence (brief: at least 18, + a margin)
+
+
+def sentence_gaps(V, B, words, trim):
+    """[(start, end, text, dB of music under the voice)] for every sentence of the take (integrated loudness of the voice stem minus the trimmed bed inside it)"""
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if w['word'].rstrip().endswith(('.', '?', '!')) or w is words[-1]:
+            i, j = int(cur[0]['start'] * RA.SR), int(cur[-1]['end'] * RA.SR)
+            out.append((cur[0]['start'], cur[-1]['end'], ' '.join(x['word'] for x in cur), RA.loud(V[i:j]) - RA.loud(B[i:j] * 10 ** (trim / 20))))
+            cur = []
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('story')
@@ -71,6 +86,13 @@ def main():
     k = min(len(V), len(B))
     s = RA.speech(words, k)
     trim = (RA.loud(V[:k][s]) - under) - RA.loud(B[:k][s])
+    gaps = sentence_gaps(V[:k], B[:k], words, trim)                             # the brief's 18 dB holds for EVERY sentence, not only on average (ZB-04/ZB-03)
+    low = min(g for *_, g in gaps)
+    if low < FLOOR:
+        trim -= FLOOR - low
+        gaps = sentence_gaps(V[:k], B[:k], words, trim)
+    for a0, a1, text, g in gaps:
+        print(f'  {a0:6.2f}-{a1:6.2f}  music {g:4.1f} dB under the voice  {text}')
     E = [dict(id='hook_cut', type='HOOK_IMPACT', sound='impact_hook_sub_b', t=m['hook_cut'], rel_db=snd.get('hook_db', -14), visual='the hook stops before the outcome: cut to the formation from above'),
          dict(id='draw', type='DECISION_FREEZE', sound='shutter_soft_b', t=m['draw'], rel_db=-17, visual='the picture stops as the bottom defender leaves the block (DRAW HIM OUT, the empty block lit)'),
          dict(id='screen', type='SCREEN_IMPACT', t=m['screen'], rel_db=-16, visual='"Five screens the middle": the screen bar appears on the middle man'),
@@ -83,7 +105,7 @@ def main():
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
     print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2',
                  '--music-db', f'{trim:.2f}').stdout[-800:])
-    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'voice': 'one continuous Nathaniel take (time-stretched 0.86, never regenerated), voice-dynamics --preserve',
+    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_under_per_sentence_db': [[round(a0, 2), round(a1, 2), t, round(g, 1)] for a0, a1, t, g in gaps], 'voice': 'one continuous Nathaniel take (time-stretched 0.86, never regenerated), voice-dynamics --preserve',
                'track': json.load(open(f'{a.out}/music.report.json'))}, open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))
 
