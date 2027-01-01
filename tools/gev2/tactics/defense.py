@@ -39,6 +39,12 @@ Coverage dictionary (scenario spec, key "coverage"):
   rim           {'X5': {'at': 'feed.release', 'watch': 'O3', 'gap': 1.2, 'speed': 4.4}}   opt-in (short roll V002): from `at` (resolved by scenario.py) the
                               man leaves his roller to the tagger and rotates to the rim on the cutter's line: a spot `gap` m from the hoop toward `watch` (never closer than `stop`, 1.1 m, to him),
                               running at most `speed` m/s, braking on two feet; then he contests the finish (after_shot). `hold` s first he sits in his drop (no closeout on the roller)
+  shadow        {'X5': {'who': 'O1', 'from': 'cut.start+0.25', 'until': 'cut.under', 'gap': 0.85}}   opt-in (zone23, ZB-05 Michigan State Special 2): from `from`
+                              until `until` (marks resolved by scenario.py) the middle man body-checks this cutter through the lane: he stays `gap` m off him on the ball
+                              side, inside the paint, and lets him go when he has passed under the rim (then back to his zone spot)
+  follow        {'X3': {'who': 'O1', 'from': 'corner.start', 'to': [6.85, 1.2], 'gap': 1.0}}   opt-in (zone23, ZB-05): from `from` this man leaves his spot to chase this
+                              attacker out of his area (the low man takes the corner): he runs to a spot `gap` m ball side and goal side of `to` (where the attacker is going; without it,
+                              his position `lead` s ahead); a screen in the way hits him as in man-to-man; on the pass to him he closes out
   flyby         {'X2': {'at': 'fake.start', 'dur': 0.55, 'past': 1.7, 'land': 0.6}}   opt-in: the closing defender BITES on the shot fake: from `at`
                               (seconds or a mark, resolved by scenario.py) for `dur` s he sprints through the shooter's spot and ends `past` m beyond
                               it and `side` m (0.8) to his baseline side (around the body, never through it), then needs `land` s to stop and turn before he can chase again
@@ -758,6 +764,27 @@ class Defence:
             if o and o[0] == 'O' and c.flight[k] is None and abs(c.P[o][k].real) < 2.7 and abs(c.P[o][k] - HOOP) < 4.6:
                 self.lane_k = k
         kd = max(0, k - self.rk[d])
+        now = k * DT
+        sh = cov.get('shadow', {}).get(d)                             # opt-in (ZB-05): the middle man body-checks a cutter through the lane until he is under the rim
+        if sh and isinstance(sh.get('from'), (int, float)) and sh['from'] + self.react[d] <= now < sh.get('until', 99.0) + self.react[d] and fl is None:
+            Q, VQ = self.see(sh['who'], k, d)
+            if abs(Q.real) < 2.6 and Q.imag < 6.0:
+                T = Q + unit(B - Q) * sh.get('gap', 0.85)            # on the ball side of him: no pass to the cutter
+                T = complex(clamp(T.real, -2.3, 2.3), clamp(T.imag, 0.9, 3.4))   # he stays low in the lane and meets the cutter
+                return T, VQ * 0.8, V_RUN + 0.6, 5.0, 'zone', 0.06
+        fw = cov.get('follow', {}).get(d)                             # opt-in (ZB-05): the low man leaves his spot and chases this attacker to the corner
+        if fw and isinstance(fw.get('from'), (int, float)) and now >= fw['from'] + self.react[d]:
+            who = fw['who']
+            gap = cov.get('closeout', {}).get(d, 1.1)
+            brk = cov.get('braking', {}).get('closeout', 3.1)
+            if fl is not None and fl['to'] == who:                    # the pass to his man is in the air: he runs to the spot of the catch
+                C = c.P[who][c.k(fl['t1'])]
+                return closeout_spot(C, gap), 0j, V_SPRINT, brk, 'closeout', 0.05
+            Q, VQ = self.see(who, k, d)
+            if c.owner[kd] == who:                                    # he has the ball: close out, hand up, never into his landing spot
+                return closeout_spot(Q, gap), VQ * 0.5, V_SPRINT, brk, 'closeout', 0.08
+            aim = complex(*fw['to']) if fw.get('to') else Q + VQ * fw.get('lead', 0.5)      # where the attacker is going (the corner): he wants to beat him there
+            return aim + unit(unit(B - aim) + unit(HOOP - aim) * 0.6) * fw.get('gap', 1.0), VQ * 0.3, V_SPRINT, 4.6, 'help', 0.08   # ball side and goal side of it: take the skip away
         T = zone_spot(d, B)
         # the ball defender of the zone: the nearest one whose area holds the ball. He closes out, the others slide.
         spots = {x: zone_spot(x, B) for x in self.ids}
