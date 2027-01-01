@@ -39,6 +39,12 @@ Coverage dictionary (scenario spec, key "coverage"):
   rim           {'X5': {'at': 'feed.release', 'watch': 'O3', 'gap': 1.2, 'speed': 4.4}}   opt-in (short roll V002): from `at` (resolved by scenario.py) the
                               man leaves his roller to the tagger and rotates to the rim on the cutter's line: a spot `gap` m from the hoop toward `watch` (never closer than `stop`, 1.1 m, to him),
                               running at most `speed` m/s, braking on two feet; then he contests the finish (after_shot). `hold` s first he sits in his drop (no closeout on the roller)
+  lift          {'X3': {'on': 'O3', 'at': 'skip.release', 'until': 'lob.catch', 'gap': 1.2, 'high': {'X1': 1.9}}}   opt-in (zone23, Kansas zone lob): from `at` (+ his
+                              reaction) until `until` the low man comes up to the wing (bump: he closes out to `gap` m on `on`, default the ball) while each `high` man
+                              recovers to the high side of him, that many metres toward the top of the key; then both go back to the zone
+  draw          {'X5': {'on': 'O4', 'at': 'flash.end-0.3', 'until': 'lob.release', 'gap': 1.0, 'rim': 0.6}}   opt-in (zone23): from `at` until `until` (+ reaction) this man
+                              leaves the zone shape for an attacker flashing into the gap (the middle man steps up to the elbow): a spot `gap` m from him toward the ball,
+                              pulled `rim` toward the basket; then he is back in the zone, or with `back` (m) he sprints straight back to that distance from the rim
   flyby         {'X2': {'at': 'fake.start', 'dur': 0.55, 'past': 1.7, 'land': 0.6}}   opt-in: the closing defender BITES on the shot fake: from `at`
                               (seconds or a mark, resolved by scenario.py) for `dur` s he sprints through the shooter's spot and ends `past` m beyond
                               it and `side` m (0.8) to his baseline side (around the body, never through it), then needs `land` s to stop and turn before he can chase again
@@ -758,6 +764,27 @@ class Defence:
             if o and o[0] == 'O' and c.flight[k] is None and abs(c.P[o][k].real) < 2.7 and abs(c.P[o][k] - HOOP) < 4.6:
                 self.lane_k = k
         kd = max(0, k - self.rk[d])
+        t = k * DT
+        on = lambda f: isinstance(f.get('at'), (int, float)) and f['at'] + self.react[d] <= t < f.get('until', 99.0) + self.react[d]
+        L = cov.get('lift', {}).get(d)                               # opt-in (Kansas zone lob): the low man lifts to the wing catch, the top man takes the high side
+        if L and on(L):
+            Q, VQ = self.see(L['on'], k, d) if L.get('on') else (B, VB)      # `on`: the wing man himself, also once he has passed the ball
+            T2 = Q + unit(HOOP - Q) * L.get('gap', 1.2)
+            far = abs(self.pos[d] - T2) > 0.6
+            return T2, (0j if fl is not None and not L.get('on') else VQ * 0.9), V_SPRINT if far else V_SLIDE, cov.get('braking', {}).get('closeout', 3.6), 'closeout', 0.05 if fl is not None else 0.15
+        for x, L2 in cov.get('lift', {}).items():
+            if x != d and d in L2.get('high', {}) and on(L2):
+                Q, VQ = self.see(L2['on'], k, d) if L2.get('on') else (B, VB)
+                T2 = Q + unit(complex(0.0, 8.8) - Q) * L2['high'][d]
+                return T2, VQ * 0.5, V_SPRINT if abs(self.pos[d] - T2) > 1.0 else V_RUN, 4.4, 'recover', 0.15
+        W = cov.get('draw', {}).get(d)                               # opt-in: the middle man steps up to the man flashing into his gap (the elbow)
+        if W and on(W):
+            Q, VQ = self.see(W['on'], k, d)
+            T2 = Q + unit(unit(B - Q) + unit(HOOP - Q) * W.get('rim', 0.6)) * W.get('gap', 1.0)
+            return T2, VQ * 0.6, V_SPRINT if abs(self.pos[d] - T2) > 1.5 else V_RUN, 4.6, 'zone', 0.15
+        if W and W.get('back') and isinstance(W.get('at'), (int, float)) and t >= W.get('until', 99.0) + self.react[d]:
+            T2 = HOOP + unit(self.pos[d] - HOOP) * W['back']         # the lob is up: he runs straight back to the rim, too late
+            return T2, 0j, V_SPRINT if abs(self.pos[d] - T2) > 0.5 else V_RUN, 4.6, 'recover', 0.10
         T = zone_spot(d, B)
         # the ball defender of the zone: the nearest one whose area holds the ball. He closes out, the others slide.
         spots = {x: zone_spot(x, B) for x in self.ids}
@@ -793,7 +820,7 @@ class Defence:
             if abs(Q - T) < 1.7 and min(self.ids, key=lambda x: abs(spots[x] - Q)) == d:
                 flash = Q
         if d == ball_x:
-            gap = 1.05 if abs(B - HOOP) < 7.1 else 1.5
+            gap = cov.get('closeout', {}).get(d, 1.05 if abs(B - HOOP) < 7.1 else 1.5)      # opt-in (zone23): `closeout` {'X4': 1.5} = his own gap
             T2 = B + unit(HOOP - B) * gap
             if high:
                 T2 += hp.get('shade', 0.0)                            # he comes from his side: the pass by his other hip stays open

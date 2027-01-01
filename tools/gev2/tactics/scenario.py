@@ -164,7 +164,8 @@ def offence(spec, marks, spots, notes):
             t0, te, names = m.go(t0, pts, pace, t1)
             mk[nm + '.start'], mk[nm + '.set'] = t0, te
             screens.append({'id': nm, 'kind': a.get('kind', 'ball'), 'who': who, 'on': a['on'], 'for': a['for'], 'start': t0, 'set': te,
-                            'use': None, 'end': None, 'spot': C, 'angle': a.get('angle'), 'exit': a.get('exit'), 'exit_to': c(a['toward']) if 'toward' in a else None, 'a': a})
+                            'use': None, 'end': None, 'spot': C, 'angle': a.get('angle'), 'exit': a.get('exit'), 'exit_to': c(a['toward']) if 'toward' in a else None, 'a': a,
+                            'round': c(a['round']) if 'round' in a else None})   # opt-in (off the ball, no `use`): the side of the screener the hit defender goes round
             m.t = te
             continue
         pts = [list(p) for p in a.get('path', [])] or [list(a['to'])]
@@ -317,13 +318,16 @@ def simulate(spec, verbose=False, iters=10):
             if s.get('shoulder') is not None:
                 s['user_side'] = S.user_side(s['spot'], s['shoulder'])
             elif s['kind'] != 'ball':
-                s['user_side'] = None
+                s['user_side'] = S.user_side(s['spot'], s['round']) if s.get('round') is not None else None
         ctx = D.Ctx(dur, tracks, ball, scr)
         cov = dict(spec.get('coverage', {}))
         if cov.get('flyby'):                                            # marks of the bite on a fake (defense.py: flyby)
             cov['flyby'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 0.0)} for x, f in cov['flyby'].items()}
         if cov.get('rim'):                                              # marks of the rotation to the rim (defense.py: rim)
             cov['rim'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} for x, f in cov['rim'].items()}
+        for key in ('lift', 'draw'):                                    # opt-in zone23 (Kansas zone lob): marks of the low man's lift and of the middle man's step to the elbow (defense.py)
+            if cov.get(key):
+                cov[key] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 99.0), 'until': ev(f.get('until', 99.0), {**marks, **mk}, 99.0)} for x, f in cov[key].items()}
         df = D.Defence(ctx, players, cov, {x: v['at'] for x, v in spec['defence'].items() if 'at' in v})
         rec = df.run()
         bumps = D.solid(rec, ctx)
