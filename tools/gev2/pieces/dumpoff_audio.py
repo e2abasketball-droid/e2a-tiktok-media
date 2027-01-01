@@ -37,6 +37,44 @@ def moments(r):
             'decision': hold('replay'), 'card': r.t('card'), 'voice_end': round(r.words[-1]['end'], 3)}
 
 
+def sentences(words):
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if w['word'].rstrip().endswith(('.', '?', '!')):
+            out.append(cur)
+            cur = []
+    return out + ([cur] if cur else [])
+
+
+def ride(V, B, trim, words, target, stop, smooth=0.3):
+    """per sentence the music comes down by what it lacks to sit `target` dB under the voice (an average 18.5 dB can hide a sentence at 16 dB: ZB-13).
+    Returns the gain curve in dB (0 outside the sentences that need it; box-smoothed over `smooth` s, full depth over the whole sentence) and a report."""
+    SR, k = RA.SR, min(len(V), len(B))
+    S = []
+    for sn in sentences(words):
+        m = np.zeros(k, bool)
+        for w in sn:
+            m[int(w['start'] * SR):int(w['end'] * SR)] = True
+        S.append((sn, m))
+    under = lambda g, m: RA.loud(V[:k][m]) - (RA.loud((B[:k] * (10 ** (g[:k] / 20))[:, None])[m]) + trim)
+    depth = np.zeros(len(S))
+    N = int(smooth * SR)
+    for _ in range(4):
+        g = np.zeros(len(B))
+        for (sn, m), d in zip(S, depth):
+            if d > 0:
+                i0, i1 = int(max(0, sn[0]['start'] - smooth) * SR), int(min(stop, sn[-1]['end'] + smooth) * SR)
+                g[i0:i1] = np.minimum(g[i0:i1], -d)
+        g = np.convolve(g, np.ones(N) / N, 'same')
+        lack = np.array([target - under(g, m) for _, m in S])
+        if (lack <= 0.05).all():
+            break
+        depth = np.maximum(0, depth + np.maximum(0, lack + 0.05))
+    rep = [{'sentence': ' '.join(w['word'] for w in sn), 'from_s': sn[0]['start'], 'to_s': sn[-1]['end'], 'music_down_db': round(float(d), 2), 'under_db': round(float(under(g, m)), 2)} for (sn, m), d in zip(S, depth)]
+    return g, rep
+
+
 def curve(S):
     """voice-dynamics lines: the lines named in story sound.presence at full presence, the rest a little under"""
     A = [line for _, line in json.load(open(os.path.join(ROOT, S['script'])))['lines']]
@@ -89,7 +127,14 @@ def main():
         B = B * (10 ** (lift / 20 * (u * u * (3 - 2 * u) - 1)))[:, None].astype(np.float32)  # smoothstep; the whole bed is scaled so the lifted end keeps the file's level (24-bit PCM: no sample over full scale)
         RA.save(B, f'{a.out}/bed.wav')
     trim = (RA.loud(V[:k][s]) - under) - RA.loud(B[:k][s])                              # measured while he speaks: the music stays `under` dB below the voice
+    target = S.get('sound', {}).get('ride_target_db', under)                             # ... and no sentence less than `target` dB under it (brief: at least 18)
+    g, rode = ride(V, B, trim, words, target, t0)
+    if (g < -0.01).any():
+        B = B * (10 ** (g / 20))[:, None].astype(np.float32)
+        RA.save(B, f'{a.out}/bed.wav')
     RA.save(B * np.float32(10 ** (trim / 20)), f'{a.out}/music_in_mix.wav')              # the music exactly as loud as it sits in the mix (gate: pile-up and masking on the real levels)
+    for r_ in rode:
+        print(f"ride {r_['from_s']:5.2f}-{r_['to_s']:5.2f}  music -{r_['music_down_db']:.1f} dB -> {r_['under_db']:.1f} dB under  | {r_['sentence']}")
     E = [dict(id='freeze', type='DECISION_FREEZE', sound='shutter_soft_b', t=m['freeze'], rel_db=-16, visual='"Freeze it.": the picture stops on X4, his way across the lane and the man he leaves'),
          dict(id='pass', type='SPACE_REVEAL', t=m['pass'], rel_db=-17, visual='the quick pass across the rim leaves the hands of Five'),
          dict(id='net', type='NET', t=m['net'], rel_db=-10, visual='the two-hand finish through the ring'),
@@ -101,7 +146,7 @@ def main():
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
     print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', f'{trim:.2f}').stdout[-800:])
-    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_after_voice_db': lift, 'music_lift_from_s': t0, 'voice_tail_level_db': round(tail, 1),
+    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_after_voice_db': lift, 'music_lift_from_s': t0, 'ride_target_db': target, 'sentences': rode, 'voice_tail_level_db': round(tail, 1),
                'voice': f"one continuous Nathaniel take used whole{', time-stretched once (ffmpeg atempo=%s, WSOLA: pitch and level kept)' % S['voice_tempo'] if S.get('voice_tempo') else ''}, processed with voice-dynamics --preserve",
                'not_in_library_or_banned': ['ball bounce', 'sneakers', 'crowd'], 'track': json.load(open(f'{a.out}/music.report.json'))},
               open(f'{a.out}/sound.report.json', 'w'), indent=1)
