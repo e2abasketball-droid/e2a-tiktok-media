@@ -4,88 +4,317 @@
  "concept": "zone131-skip",
  "teaches": "Against the 1-3-1 the ball goes to the corner and the trap comes. When Four cuts behind the zone, the far wing defender drops all the way to the rim: before the trap closes, the skip over the help finds One open on the other side.",
  "target": "1-3-1: corner, cut behind the zone, the far wing drops, skip, open three",
- "duration": 7.4,
+ "duration": 7.8,
  "ball": "O1",
  "live": false,
- "hands": {"O1": "R"},
+ "hands": {
+  "O1": "R"
+ },
  "offence": {
-  "O1": {"at": [2.1, 8.7], "role": "Point guard, top left"},
-  "O2": {"at": [-5.3, 6.4], "role": "Right wing"},
-  "O3": {"at": [-6.75, 1.3], "role": "Right corner"},
-  "O4": {"at": [4.3, 1.0], "role": "Left short corner"},
-  "O5": {"at": [0.2, 6.0], "role": "High post"}
+  "O1": {
+   "at": [
+    2.1,
+    8.7
+   ],
+   "role": "Point guard, top left"
+  },
+  "O2": {
+   "at": [
+    -5.3,
+    6.4
+   ],
+   "role": "Right wing"
+  },
+  "O3": {
+   "at": [
+    -6.75,
+    1.3
+   ],
+   "role": "Right corner"
+  },
+  "O4": {
+   "at": [
+    4.3,
+    1.0
+   ],
+   "role": "Left short corner"
+  },
+  "O5": {
+   "at": [
+    0.2,
+    6.0
+   ],
+   "role": "High post"
+  }
  },
  "defence": {
-  "X1": {"guards": "O1", "role": "Point of the 1-3-1"},
-  "X2": {"guards": "O4", "role": "Left wing of the 1-3-1"},
-  "X3": {"guards": "O2", "role": "Right wing of the 1-3-1"},
-  "X4": {"guards": "O3", "role": "Baseline runner of the 1-3-1"},
-  "X5": {"guards": "O5", "role": "Middle of the 1-3-1"}
+  "X1": {
+   "guards": "O1",
+   "role": "Point of the 1-3-1"
+  },
+  "X2": {
+   "guards": "O4",
+   "role": "Left wing of the 1-3-1"
+  },
+  "X3": {
+   "guards": "O2",
+   "role": "Right wing of the 1-3-1"
+  },
+  "X4": {
+   "guards": "O3",
+   "role": "Baseline runner of the 1-3-1"
+  },
+  "X5": {
+   "guards": "O5",
+   "role": "Middle of the 1-3-1"
+  }
  },
  "coverage": {
   "scheme": "zone131",
   "spots131": {
-   "X2": {"WING": [3.4, 5.6], "CORNER": [3.3, 5.35], "SHORT": [3.2, 5.2]},
-   "X1": {"CORNER": [-0.9, 6.4]},
-   "X3": {"CORNER": [-4.9, 4.7]}
+   "X2": {
+    "WING": [
+     3.8,
+     5.7
+    ],
+    "CORNER": [
+     3.6,
+     5.45
+    ],
+    "SHORT": [
+     3.5,
+     5.3
+    ]
+   },
+   "X1": {
+    "CORNER": [
+     -0.9,
+     6.4
+    ]
+   },
+   "X3": {
+    "CORNER": [
+     -4.9,
+     4.7
+    ]
+   }
   },
-  "stick131": {"X5": "O5"},
+  "stick131": {
+   "X5": "O5"
+  },
   "trap131": {
-   "X4": {"at": "p23.release", "on": "O3", "side": [0.6, -0.8], "gap": 1.0},
-   "X3": {"at": "p23.release", "on": "O3", "side": [0.15, 1.0], "gap": 1.0, "delay": 0.4}
+   "X4": {
+    "at": "p23.release",
+    "on": "O3",
+    "side": [
+     0.6,
+     -0.8
+    ],
+    "gap": 1.0
+   },
+   "X3": {
+    "at": "p23.release",
+    "on": "O3",
+    "side": [
+     0.15,
+     1.0
+    ],
+    "gap": 1.0,
+    "delay": 1.0
+   }
   },
   "drop131": {
-   "X2": {"at": "cut4.start", "watch": "O4", "gap": 1.2, "delay": 0.35}
+   "X2": {
+    "at": "cut4.start",
+    "watch": "O4",
+    "gap": 1.2,
+    "delay": 0.2
+   }
   },
   "recover131": {
-   "X1": {"at": "skip.release", "to": "O1", "gap": 2.0, "delay": 0.15},
-   "X2": {"at": "skip.release", "to": "O1", "delay": 0.9, "steps": 2.4}
+   "X1": {
+    "at": "skip.release",
+    "to": "O1",
+    "gap": 2.0,
+    "delay": 0.15
+   },
+   "X2": {
+    "at": "skip.release",
+    "to": "O1",
+    "delay": 0.9,
+    "steps": 2.4
+   }
   },
-  "braking": {"closeout": 4.4, "help": 4.6},
-  "shade131": {"X1": 0.2}
+  "braking": {
+   "closeout": 4.4,
+   "help": 4.6
+  },
+  "shade131": {
+   "X1": 0.2
+  }
  },
  "actions": [
-   {"id": "p12", "do": "pass", "from": "O1", "to": "O2", "style": "overhead", "start": 0.45, "arc": 2.6},
-   {
-    "id": "spread",
-    "who": "O1",
-    "do": "lift",
-    "start": "p12.release+0.15",
-    "path": [[3.6, 8.2], [5.5, 6.8], [5.9, 6.2]],
-    "pace": 3.6
-   },
-   {
-    "id": "elbow",
-    "who": "O5",
-    "do": "lift",
-    "start": "p12.release+0.1",
-    "path": [[-1.2, 6.05], [-2.3, 6.05]],
-    "pace": 2.6
-   },
-   {"id": "p23", "do": "pass", "from": "O2", "to": "O3", "style": "chest", "start": "p12.catch+0.42"},
-   {
-    "id": "cut4",
-    "who": "O4",
-    "do": "cut",
-    "start": "p23.release+0.05",
-    "path": [[3.0, 0.8], [1.5, 0.95], [0.1, 1.5], [-1.0, 2.4]],
-    "pace": 5.0
-   },
-   {"id": "skip", "do": "pass", "from": "O3", "to": "O1", "style": "overhead", "speed": 11.5, "arc": 3.6, "start": "X2.paint", "eyes": 0.5},
-   {"id": "three", "who": "O1", "do": "shoot", "start": "skip.catch+0.5", "make": true}
-  ],
- "guess": {"X2.paint": 3.5, "X2.drop": 2.8},
+  {
+   "id": "p12",
+   "do": "pass",
+   "from": "O1",
+   "to": "O2",
+   "style": "overhead",
+   "start": 0.45,
+   "arc": 2.6
+  },
+  {
+   "id": "spread",
+   "who": "O1",
+   "do": "lift",
+   "start": "p12.release+0.15",
+   "path": [
+    [
+     3.6,
+     8.2
+    ],
+    [
+     5.5,
+     6.8
+    ],
+    [
+     5.9,
+     6.2
+    ]
+   ],
+   "pace": 3.6
+  },
+  {
+   "id": "elbow",
+   "who": "O5",
+   "do": "lift",
+   "start": "p12.release+0.1",
+   "path": [
+    [
+     -1.2,
+     6.05
+    ],
+    [
+     -2.3,
+     6.05
+    ]
+   ],
+   "pace": 2.6
+  },
+  {
+   "id": "p23",
+   "do": "pass",
+   "from": "O2",
+   "to": "O3",
+   "style": "chest",
+   "start": "p12.catch+0.42",
+   "face_after": "O2"
+  },
+  {
+   "id": "cut4",
+   "who": "O4",
+   "do": "cut",
+   "start": "p23.catch+0.1",
+   "path": [
+    [
+     3.0,
+     0.8
+    ],
+    [
+     1.5,
+     0.95
+    ],
+    [
+     0.1,
+     1.5
+    ],
+    [
+     -1.0,
+     2.4
+    ]
+   ],
+   "pace": 5.0
+  },
+  {
+   "id": "skip",
+   "do": "pass",
+   "from": "O3",
+   "to": "O1",
+   "style": "overhead",
+   "speed": 11.5,
+   "arc": 3.6,
+   "start": "X2.paint",
+   "eyes": 0.45
+  },
+  {
+   "id": "three",
+   "who": "O1",
+   "do": "shoot",
+   "start": "skip.catch+0.5",
+   "make": true
+  }
+ ],
+ "guess": {
+  "X2.paint": 3.5,
+  "X2.drop": 2.7
+ },
  "expect": [
-   {
-    "order": ["p12.release", "p12.catch", "p23.release", "cut4.start", "p23.catch", "X2.drop", "X2.paint", "skip.release", "skip.catch", "three.release"],
-    "says": "1 to 2, 2 to 3, 4 cuts, X2 drops, the skip leaves as X2 steps into the paint, catch and three"
-   },
-   {"near": ["X3", "O3"], "at": "skip.release", "min": 1.8, "says": "the trap is not closed when the skip leaves (X3 still arriving)"},
-   {"near": ["X2", "O4"], "at": "skip.catch", "max": 1.8, "says": "X2 has dropped all the way onto the cutter"},
-   {"open": "O1", "at": "skip.catch", "min": 3.0, "says": "One catches open on the other side"},
-   {"open": "O1", "at": "three.release", "min": 1.4, "says": "the recovery is late: an open three"},
-   {"moves": ["X1", "X2"], "from": "skip.release", "to": "three.release", "min": 1.5, "says": "X1 and X2 visibly try to recover"}
-  ],
+  {
+   "order": [
+    "p12.release",
+    "p12.catch",
+    "p23.release",
+    "p23.catch",
+    "cut4.start",
+    "X2.drop",
+    "X2.paint",
+    "skip.release",
+    "skip.catch",
+    "three.release"
+   ],
+   "says": "1 to 2, 2 to 3, 4 cuts as the ball reaches the corner, X2 drops, the skip leaves as X2 steps into the paint, catch and three"
+  },
+  {
+   "near": [
+    "X3",
+    "O3"
+   ],
+   "at": "skip.release",
+   "min": 1.8,
+   "says": "the trap is not closed when the skip leaves (X3 still arriving)"
+  },
+  {
+   "near": [
+    "X2",
+    "O4"
+   ],
+   "at": "skip.catch",
+   "max": 1.8,
+   "says": "X2 has dropped all the way onto the cutter"
+  },
+  {
+   "open": "O1",
+   "at": "skip.catch",
+   "min": 3.0,
+   "says": "One catches open on the other side"
+  },
+  {
+   "open": "O1",
+   "at": "three.release",
+   "min": 1.4,
+   "says": "the recovery is late: an open three"
+  },
+  {
+   "moves": [
+    "X1",
+    "X2"
+   ],
+   "from": "skip.release",
+   "to": "three.release",
+   "min": 1.5,
+   "says": "X1 and X2 visibly try to recover"
+  }
+ ],
  "key_moments": {
   "FIRST_PASS": "p12.release",
   "CORNER": "p23.release",
@@ -97,6 +326,37 @@
   "SHOT": "three.release",
   "MAKE": "three.make"
  },
- "camera": {"shot": "high behind half court, basket up, ten players in frame", "focus": "X2"},
- "mistakes": ["Skip thrown after the trap has closed", "Skip thrown while X2 is still up (the pass to 4 was open)", "One drifts inside the arc"]
+ "camera": {
+  "shot": "high behind half court, basket up, ten players in frame",
+  "focus": "X2"
+ },
+ "mistakes": [
+  "Skip thrown after the trap has closed",
+  "Skip thrown while X2 is still up (the pass to 4 was open)",
+  "One drifts inside the arc"
+ ],
+ "looks": {
+  "O3": [
+   {
+    "at": "O4",
+    "from": "p23.catch+0.45",
+    "b": 0.3
+   },
+   {
+    "at": "X2",
+    "from": "X2.drop+0.35",
+    "b": 0.3
+   }
+  ]
+ },
+ "flags": {
+  "m2still": {
+   "O3": [
+    [
+     2.2,
+     3.3
+    ]
+   ]
+  }
+ }
 }
