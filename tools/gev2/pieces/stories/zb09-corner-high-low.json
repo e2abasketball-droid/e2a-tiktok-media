@@ -24,8 +24,8 @@
  "replay_speed": 0.5,
  "replay_hold": 0.8,
  "question_s": 2.45,
- "shot_line_m": "rim",
- "shot_line_stop": 0.3,
+ "shot_line": "arc",
+ "shot_line_m": 2.2,
  "zone_alpha": 0.9,
  "cut": {
   "hook": 0,

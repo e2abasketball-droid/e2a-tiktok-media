@@ -251,11 +251,17 @@ class Reel(V1.Reel):
         if L == 'rim':                                                            # opt-in: from the ball to the floor under the rim. A 2.2 m stub ended on X5, who closes out
             L = round(math.dist(O[:2], T.HOOP[:2]) - self.S.get('shot_line_stop', 0.3), 2)   # ON that line, and read as a pass to him (same finding as ZB-07)
         tip = [round(O[0] + u[0] * L, 2), round(O[1] + u[1] * L, 2)]
-        fl = [self.ring([c['low']], 'helper', 0.0, d, 0.25, 0.0),
-              self.pline(c['ball'], tip, x1 - 0.02, x2 + 0.06, dash=[0.22, 0.16], draw=0.22, w=self.S.get('shot_line_w', 0.08), color=GOLD)]
+        fl = [self.ring([c['low']], 'helper', 0.0, d, 0.25, 0.0)]
+        fx = []
+        if self.S.get('shot_line') == 'arc':                                      # opt-in: the shot as a dashed arc in the air from the ball to the rim (engine passArc, to 'rim').
+            # On the floor the line ends under the rim, which this camera shows a metre lower than the ring: it read as a pass into the lane. Not taken = white, the
+            # engine's colour of an option (gold would sink into the gold BASKETBALL letters); lock far away = it never dims to the 22 % of a passed-over option.
+            fx = [{'fx': 'passArc', 'args': {'from': c['ball'], 'to': 'rim', 'lock': 99}, 'clip': [round(x1 - 0.02, 3), round(x2 + 0.06, 3)], 'in': 0.12, 'out': 0.22, 'beat': 'replay'}]
+        else:
+            fl.append(self.pline(c['ball'], tip, x1 - 0.02, x2 + 0.06, dash=[0.22, 0.16], draw=0.22, w=self.S.get('shot_line_w', 0.08), color=GOLD))
         self.add('replay', K, cam, 'tacticalV21', 'aerial', 'the replay from above, half speed, X5 ringed: the decision frame (the short dashed line = the shot if he stays), he runs out, 5 drops, '
                  'frozen with 3 holding the ball and 5 showing the hand under the question; loops to the hook',
-                 [{'ids': [c['ball'], c['low'], c['post']], 't0': p0, 't1': p1}], floor=fl, look='tactical', judge=False,
+                 [{'ids': [c['ball'], c['low'], c['post']], 't0': p0, 't1': p1}], floor=fl, **({'fx': fx} if fx else {}), look='tactical', judge=False,
                  allow=['replay', 'line', 'angle', 'flight', 'speed'], again='the replay, marked REPLAY')
 
     # ---- words over the picture
