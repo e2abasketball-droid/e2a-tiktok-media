@@ -274,6 +274,14 @@ registerPainter('doubleTeam', (g, c, a) => {
     mark(g, c, a.open, 'open', clamp((c.since - 0.5) / 0.4));
   }
 });
+/** {ids: [outer men in order round the shape], mid?: id, color?, a?} (opt-in, Zone Busters 17): the shape of a zone drawn through the feet of its men, live: a faint outline round the
+ *  outer men and a thin rule from the middle man to each of them, so the formation (1-3-1, 2-3...) reads before the first pass and moves with the bodies */
+registerPainter('zoneShape', (g, c, a) => {
+  const P = (a.ids as string[]).map((id) => c.foot(id)), on = easeOut(c.since / 0.45), color = col(c, a, 'defence'), k = a.a ?? 0.5;
+  if (P.length < 3) return;
+  beam(g, edges(P), {color, w: 0.03, a: k * on, glow: 0.4}, c.ink);
+  if (a.mid) { const m = c.foot(a.mid); for (const p of P) beam(g, edges([m, lerp2(m, p, on)], false), {color, w: 0.02, a: 0.7 * k * on, glow: 0.3}, c.ink); }
+});
 /** {small, big, word?}: two rings of different size joined by a double line */
 registerPainter('mismatch', (g, c, a) => {
   const s = c.foot(a.small), b = c.foot(a.big), on = easeOut(c.since / D), O = (id: string) => c.pal[team(id) === 'X' ? 'defence' : 'attack'], L = dist(s, b), th = ang(s, b);

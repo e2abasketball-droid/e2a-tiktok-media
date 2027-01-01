@@ -1,0 +1,260 @@
+{
+ "source": "REAL Scribe STT (eleven_scribe_v1, 90 cr) of take 2epPuJ4Pw8f0yXijXFp1 (flow VLPUCvjKJAkzTX2ad6Pj, TTS node g7IlMpjxRjLaCJ0rndej, 353 cr, eleven_v4, Nathaniel), uploaded as asset F97Ll3Sav5WIsTsqzjE9, STT gen czK1g4in71lSe5LuXnYD. Times = Scribe (they match the waveform pauses at 2.24/4.45/5.98/7.51/9.77/11.06/13.39 s; the TTS alignment was up to 0.3 s late). Spelling = the exact owner script. Scribe heard 'against THE zone' for word 8; acoustic check (no /dh/ frication between the /t/ burst and the vowel, 1.60-1.63 s) points to 'a'; owner to confirm by ear.",
+ "words": [
+  {
+   "word": "How",
+   "start": 0.14,
+   "end": 0.26
+  },
+  {
+   "word": "do",
+   "start": 0.3,
+   "end": 0.34
+  },
+  {
+   "word": "you",
+   "start": 0.4,
+   "end": 0.46
+  },
+  {
+   "word": "get",
+   "start": 0.5,
+   "end": 0.6
+  },
+  {
+   "word": "a",
+   "start": 0.66,
+   "end": 0.7
+  },
+  {
+   "word": "mismatch",
+   "start": 0.82,
+   "end": 1.28
+  },
+  {
+   "word": "against",
+   "start": 1.34,
+   "end": 1.58
+  },
+  {
+   "word": "a",
+   "start": 1.64,
+   "end": 1.72
+  },
+  {
+   "word": "zone?",
+   "start": 1.8,
+   "end": 2.18
+  },
+  {
+   "word": "Put",
+   "start": 2.56,
+   "end": 2.7
+  },
+  {
+   "word": "your",
+   "start": 2.74,
+   "end": 2.88
+  },
+  {
+   "word": "shooter",
+   "start": 2.96,
+   "end": 3.34
+  },
+  {
+   "word": "at",
+   "start": 3.42,
+   "end": 3.5
+  },
+  {
+   "word": "the",
+   "start": 3.56,
+   "end": 3.64
+  },
+  {
+   "word": "high",
+   "start": 3.72,
+   "end": 3.92
+  },
+  {
+   "word": "post.",
+   "start": 4.04,
+   "end": 4.42
+  },
+  {
+   "word": "Four",
+   "start": 4.82,
+   "end": 4.98
+  },
+  {
+   "word": "catches",
+   "start": 5.08,
+   "end": 5.44
+  },
+  {
+   "word": "on",
+   "start": 5.48,
+   "end": 5.56
+  },
+  {
+   "word": "the",
+   "start": 5.6,
+   "end": 5.66
+  },
+  {
+   "word": "wing.",
+   "start": 5.72,
+   "end": 5.96
+  },
+  {
+   "word": "Two",
+   "start": 6.28,
+   "end": 6.42
+  },
+  {
+   "word": "clears",
+   "start": 6.52,
+   "end": 6.82
+  },
+  {
+   "word": "to",
+   "start": 6.86,
+   "end": 6.94
+  },
+  {
+   "word": "the",
+   "start": 6.98,
+   "end": 7.04
+  },
+  {
+   "word": "corner.",
+   "start": 7.12,
+   "end": 7.48
+  },
+  {
+   "word": "The",
+   "start": 7.82,
+   "end": 7.92
+  },
+  {
+   "word": "middle",
+   "start": 7.98,
+   "end": 8.18
+  },
+  {
+   "word": "defender",
+   "start": 8.24,
+   "end": 8.66
+  },
+  {
+   "word": "stays",
+   "start": 8.84,
+   "end": 9.14
+  },
+  {
+   "word": "with",
+   "start": 9.18,
+   "end": 9.34
+  },
+  {
+   "word": "Three.",
+   "start": 9.38,
+   "end": 9.72
+  },
+  {
+   "word": "Now",
+   "start": 10.1,
+   "end": 10.24
+  },
+  {
+   "word": "look",
+   "start": 10.28,
+   "end": 10.42
+  },
+  {
+   "word": "under",
+   "start": 10.48,
+   "end": 10.64
+  },
+  {
+   "word": "the",
+   "start": 10.68,
+   "end": 10.74
+  },
+  {
+   "word": "rim.",
+   "start": 10.8,
+   "end": 11.04
+  },
+  {
+   "word": "Five",
+   "start": 11.46,
+   "end": 11.72
+  },
+  {
+   "word": "has",
+   "start": 11.78,
+   "end": 11.9
+  },
+  {
+   "word": "the",
+   "start": 11.96,
+   "end": 12.06
+  },
+  {
+   "word": "smaller",
+   "start": 12.14,
+   "end": 12.44
+  },
+  {
+   "word": "defender",
+   "start": 12.48,
+   "end": 12.9
+  },
+  {
+   "word": "sealed.",
+   "start": 13.0,
+   "end": 13.36
+  },
+  {
+   "word": "Feed",
+   "start": 13.68,
+   "end": 13.86
+  },
+  {
+   "word": "the",
+   "start": 13.9,
+   "end": 14.0
+  },
+  {
+   "word": "post",
+   "start": 14.04,
+   "end": 14.36
+  },
+  {
+   "word": "and",
+   "start": 14.4,
+   "end": 14.5
+  },
+  {
+   "word": "finish",
+   "start": 14.7,
+   "end": 15.02
+  },
+  {
+   "word": "before",
+   "start": 15.06,
+   "end": 15.42
+  },
+  {
+   "word": "help",
+   "start": 15.48,
+   "end": 15.66
+  },
+  {
+   "word": "arrives.",
+   "start": 15.72,
+   "end": 16.14
+  }
+ ]
+}

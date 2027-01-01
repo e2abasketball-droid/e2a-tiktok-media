@@ -50,6 +50,13 @@ Coverage dictionary (scenario spec, key "coverage"):
   flyby         {'X2': {'at': 'fake.start', 'dur': 0.55, 'past': 1.7, 'land': 0.6}}   opt-in: the closing defender BITES on the shot fake: from `at`
                               (seconds or a mark, resolved by scenario.py) for `dur` s he sprints through the shooter's spot and ends `past` m beyond
                               it and `side` m (0.8) to his baseline side (around the body, never through it), then needs `land` s to stop and turn before he can chase again
+  postup        {'at': 'seal.start', 'stay': {'X5': 'O3'}, 'seal': {'X4': 'O5'}, 'help': {'X2': {'at': 'feed.release', 'on': 'O5', 'late': 0.1}}}
+                              (zone131, opt-in, Zone Busters 17 "Sean Miller mismatch") the post read: from `at` (seconds or a mark, resolved by scenario.py)
+                              these men leave the zone rules. `stay` man stays with the high-post shooter: between him and the rim, `gap` m (1.0), he never drops
+                              to the post; while a pass flies to the post he shows `stunt` m (0.45) at it and comes back (he reacts, he does not go).
+                              `seal` man is sealed by that attacker: he sits on the post's baseline side, `seal_gap` m (0.72) from him (`seal_out` 0.55 = how
+                              far toward the sideline), follows his turn and contests from behind. `help` man holds his weak-side spot until `at` (the feed) +
+                              his reaction + `late` s, then sprints between that attacker and the rim: late by the physics, never by a script
 """
 import cmath
 import itertools
@@ -206,6 +213,11 @@ def zone_spot(d, B, keys=ZONE_KEYS):
     w = [(1 / (0.04 + abs(B - b) ** 3), s[d]) for b, s in keys]
     tot = sum(a for a, _ in w)
     return sum(a * p for a, p in w) / tot
+
+
+def cov_brk(cov, kind, default):
+    """braking of a kind of stop from the coverage (`braking`: {'help': 5.6, ...}), else the default"""
+    return cov.get('braking', {}).get(kind, default)
 
 
 # ---------------------------------------------------------------- body dynamics
@@ -900,11 +912,55 @@ class Defence:
         best = min(sc, key=sc.get)
         return keep if keep in sc and sc[keep] < sc[best] + 0.35 else best
 
+    def post131(self, d, k, own, B, VB, fl):
+        """zone131 opt-in `postup` (Zone Busters 17, Sean Miller mismatch): the high-post shooter holds the middle man, the post seals the baseline runner,
+        the weak-side wing comes only on the feed. None = the zone rules go on for this man"""
+        pu, c, P = self.cov['postup'], self.c, self.pos[d]
+        if c.t[k] < pu.get('at', 0.0) - 1e-9:
+            return None
+        stay, seal, hl = pu.get('stay', {}), pu.get('seal', {}), pu.get('help', {})
+        if d in stay:                                                  # the middle man stays with the shooter: between him and the rim, chest to him
+            if ('stay.' + d) not in self.marks:
+                self.marks['stay.' + d] = c.t[k]
+                self.log.append({'who': d, 'what': 'stays with ' + stay[d], 'stimulus': 'the shooter at the elbow', 'stim': round(c.t[k], 2), 'delay': 0.0})
+            Q, VQ = self.see(stay[d], k, d)
+            T = Q + unit(HOOP - Q) * pu.get('gap', 1.0)
+            if fl is not None and fl['to'] != stay[d]:
+                L = c.P[fl['to']][c.k(fl['t1'])]
+                if abs(L - HOOP) < 4.0:                                # a pass flies to the post: one step at it, then back to his shooter
+                    T += unit(L - T) * pu.get('stunt', 0.45)
+            return T, VQ * 0.8, V_RUN, 5.0, 'stay', 0.08
+        if d in seal:                                                  # sealed: behind the post's hip on his baseline side, he follows the turn
+            o = seal[d]
+            if ('seal.' + d) not in self.marks:
+                self.marks['seal.' + d] = c.t[k]
+                self.log.append({'who': d, 'what': 'is sealed by ' + o, 'stimulus': o + ' posts up', 'stim': round(c.t[k], 2), 'delay': 0.0})
+            Q, VQ = self.see(o, k, d)
+            w = unit(complex(math.copysign(pu.get('seal_out', 0.55), Q.real), -1.0))
+            return Q + w * pu.get('seal_gap', 0.72), VQ, V_RUN, 6.0, 'sealed', 0.04
+        if d in hl:                                                    # weak-side help: he holds his spot until the feed (+ reaction + late), then sprints
+            h = hl[d]
+            go = h['at'] + self.react[d] + h.get('late', 0.0)
+            if c.t[k] < go - 1e-9:
+                self.from131.setdefault('help.' + d, P)
+                return self.from131['help.' + d], 0j, V_SLIDE, 5.0, 'zone', 0.2
+            if ('help.' + d) not in self.marks:
+                self.marks['help.' + d] = c.t[k]
+                self.log.append({'who': d, 'what': 'helps on ' + h['on'] + ' late', 'stimulus': 'the feed to the post', 'stim': round(h['at'], 2), 'delay': round(c.t[k] - h['at'], 2)})
+            Q, VQ = self.see(h['on'], k, d)
+            T = Q + unit(unit(HOOP - Q) * 0.5 + unit(P - Q)) * h.get('gap', 0.9)
+            return T, VQ * 0.5, V_SPRINT, cov_brk(self.cov, 'help', 4.6), 'help', 0.06
+        return None
+
     def zone131(self, d, k, own, B, VB, fl):
         """1-3-1 (opt-in): the five slide as one unit with the ball (settled spots KEYS_131), one man takes the ball (ball_man131), a man whose
         area holds a cutter takes one step at him. On a pass the new ball man closes out during the flight, the others slide. From the moment the
         ball comes off a ball screen free (mark `free`) the coverage's `free` reactions replace these rules for their men (each after his reaction)"""
         c, cov, P = self.c, self.cov, self.pos[d]
+        if cov.get('postup'):                                          # opt-in post read (ZB-17): its men leave the zone rules from `at` on
+            r = self.post131(d, k, own, B, VB, fl)
+            if r is not None:
+                return r
         fr = cov.get('free', {})
         T = zone_spot(d, B, KEYS_131)
         if abs(B - HOOP) < 2.6 and fl is None:                         # ball at the rim: everybody shrinks to it, nobody runs away from it
@@ -975,6 +1031,11 @@ class Defence:
         P = self.pos[d]
         if self.cov.get('scheme') == 'zone131':
             S = c.P[c.shooter][min(c.n - 1, k)]
+            pu = self.cov.get('postup', {})
+            if d in pu.get('seal', {}) and abs(P - S) < 2.0:
+                return S + unit(P - S) * pu.get('contest_gap', 0.85), 0j, V_RUN, 6.0, 'contest', 0.1     # sealed: he contests from behind, a hand up, no push
+            if d in pu.get('help', {}) and abs(P - S) < 4.5:
+                return S + unit(P - S) * pu['help'][d].get('contest', 1.0), 0j, V_SPRINT, 5.0, 'contest', 0.1     # the late help goes on to the shooter and stops `contest` m (1.0) from him
             if d in self.cov.get('free', {}).get('drop', {}) and abs(P - S) < 4.5:
                 return S + unit(P - S) * 1.0, 0j, V_RUN, 5.5, 'contest', 0.2      # the late contest goes on: hand up, he stops a metre from the shooter
             if self.bx131.get(d) == d and abs(P - S) < 4.0:

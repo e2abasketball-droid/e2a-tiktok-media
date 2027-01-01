@@ -4,7 +4,7 @@
 //   node --experimental-strip-types --no-warnings --import ../tools/lab/ball/json_hook.mjs scripts/gev2-bake-v33.mts \
 //        tactical/plays/<id>.json <out.anim.json> [fps=60] [--set v33=compile] [--set kitSet=iqfull] ...
 import fs from 'node:fs';
-import '../src/t3d/rig.ts';
+import {setBodies} from '../src/t3d/rig.ts';
 import '../src/t3d/players/index.ts';
 import {sample} from '../src/tactical/play.ts';
 import type {PlayWithActions} from '../src/t3d/rig.ts';
@@ -40,6 +40,9 @@ if (argv.includes('--outside-hand')) {
 const N = Math.round(play.duration * FPS) + 1;
 const b64 = (a: ArrayBufferView) => Buffer.from(a.buffer, a.byteOffset, a.byteLength).toString('base64');
 resetV33Caches();
+// opt-in (Zone Busters 17, 1 Jan 2027): `play.bodies = {X4: [1.88, 0.92]}` = [height m, build] per player id (rig.ts setBodies, as Scene.tsx does);
+// without it the PLAYER_HEIGHTS / PLAYER_BUILD tables apply unchanged
+setBodies((play as {bodies?: Record<string, [number, number]>}).bodies);
 const players: Record<string, unknown> = {};
 let names: string[] = [];
 for (const p of play.players) {

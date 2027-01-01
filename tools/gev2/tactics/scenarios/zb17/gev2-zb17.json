@@ -1,0 +1,391 @@
+{
+ "id": "gev2-zb17",
+ "title": "Sean Miller mismatch vs the 1-3-1: shooter at the high post, the post seals the small baseline runner",
+ "concept": "zone-131-high-post-mismatch",
+ "teaches": "Against a 1-3-1 put your best shooter at the high post: the middle defender has to stay with him. The ball goes to the wing, the left wing clears to the corner for width, the big crosses to the ball-side block and seals the smaller baseline runner, the wing feeds the post and he scores before the weak-side help arrives. If the middle man drops to double, the pass goes to the shooter at the elbow.",
+ "target": "High post shooter holds the middle, post mismatch vs the baseline runner",
+ "duration": 10.9,
+ "shotClock": 21,
+ "ball": "O1",
+ "live": false,
+ "hands": {
+  "O1": "R"
+ },
+ "flags": {
+  "room": 0.78,
+  "bodies": {
+   "X4": [
+    1.88,
+    0.92
+   ],
+   "O5": [
+    2.13,
+    1.16
+   ]
+  }
+ },
+ "offence": {
+  "O1": {
+   "at": [
+    -0.2,
+    8.9
+   ],
+   "role": "Point guard, top: dribbles to the right slot, first pass to the wing"
+  },
+  "O2": {
+   "at": [
+    5.1,
+    6.3
+   ],
+   "role": "Left wing: clears along the baseline to the right corner (width)"
+  },
+  "O3": {
+   "at": [
+    0.0,
+    6.3
+   ],
+   "role": "Best shooter, high post: steps to the right elbow"
+  },
+  "O4": {
+   "at": [
+    -5.55,
+    5.7
+   ],
+   "role": "Right wing: V-cut, catches, feeds the post"
+  },
+  "O5": {
+   "at": [
+    2.5,
+    1.7
+   ],
+   "role": "Mobile big, baseline (left block): crosses to the right block and seals the baseline runner"
+  }
+ },
+ "defence": {
+  "X1": {
+   "guards": "O1",
+   "role": "1-3-1 point: pressures the ball, then denies the return pass"
+  },
+  "X2": {
+   "guards": "O2",
+   "role": "1-3-1 left wing: sinks on the weak side, late help on the post"
+  },
+  "X3": {
+   "guards": "O4",
+   "role": "1-3-1 right wing: pressures the ball on the wing"
+  },
+  "X5": {
+   "guards": "O3",
+   "role": "1-3-1 middle: stays with the shooter at the high post"
+  },
+  "X4": {
+   "guards": "O5",
+   "role": "1-3-1 baseline runner (the smallest man on the floor): sealed on the post"
+  }
+ },
+ "coverage": {
+  "scheme": "zone131",
+  "shade131": {
+   "X1": 0.4,
+   "X3": 0.9
+  },
+  "postup": {
+   "at": "cross.end-0.3",
+   "stay": {
+    "X5": "O3"
+   },
+   "seal": {
+    "X4": "O5"
+   },
+   "help": {
+    "X2": {
+     "at": "feed.release",
+     "on": "O5",
+     "late": 0.25,
+     "contest": 1.5
+    }
+   },
+   "gap": 1.0,
+   "stunt": 0.45
+  },
+  "braking": {
+   "closeout": 4.2,
+   "help": 5.6
+  }
+ },
+ "actions": [
+  {
+   "id": "set",
+   "who": "O1",
+   "do": "dribble",
+   "start": 0.0,
+   "end": 0.42,
+   "path": [
+    [
+     -0.26,
+     8.88
+    ]
+   ],
+   "pace": 0.6
+  },
+  {
+   "id": "slot",
+   "who": "O1",
+   "do": "dribble",
+   "start": "set.end",
+   "path": [
+    [
+     -1.1,
+     8.78
+    ],
+    [
+     -1.7,
+     8.6
+    ]
+   ],
+   "pace": 2.4
+  },
+  {
+   "id": "vin",
+   "who": "O4",
+   "do": "cut",
+   "start": 1.85,
+   "path": [
+    [
+     -5.3,
+     3.95
+    ]
+   ],
+   "pace": 3.4
+  },
+  {
+   "id": "vout",
+   "who": "O4",
+   "do": "cut",
+   "start": "vin.end+0.06",
+   "path": [
+    [
+     -5.35,
+     5.55,
+     4.6
+    ],
+    [
+     -5.15,
+     6.75,
+     2.6,
+     "catch"
+    ]
+   ],
+   "pace": 4.8
+  },
+  {
+   "id": "clear",
+   "who": "O2",
+   "do": "cut",
+   "start": 2.7,
+   "path": [
+    [
+     4.55,
+     3.4,
+     5.2
+    ],
+    [
+     3.85,
+     0.75
+    ],
+    [
+     1.6,
+     0.38
+    ],
+    [
+     -1.2,
+     0.4
+    ],
+    [
+     -3.6,
+     0.55
+    ],
+    [
+     -5.5,
+     0.88
+    ],
+    [
+     -6.55,
+     1.22
+    ]
+   ],
+   "pace": 6.0
+  },
+  {
+   "id": "entry",
+   "do": "pass",
+   "from": "O1",
+   "to": "O4",
+   "style": "chest",
+   "catch": "vout.catch",
+   "speed": 10.5
+  },
+  {
+   "id": "elbow",
+   "who": "O3",
+   "do": "move",
+   "start": "entry.catch+0.1",
+   "path": [
+    [
+     -2.3,
+     6.05
+    ]
+   ],
+   "pace": 2.6
+  },
+  {
+   "id": "cross",
+   "who": "O5",
+   "do": "move",
+   "start": 4.9,
+   "path": [
+    [
+     1.0,
+     2.05
+    ],
+    [
+     -1.2,
+     2.05
+    ],
+    [
+     -2.55,
+     1.9,
+     2.0
+    ]
+   ],
+   "pace": 4.2
+  },
+  {
+   "id": "feed",
+   "do": "pass",
+   "from": "O4",
+   "to": "O5",
+   "style": "chest",
+   "speed": 9.5,
+   "start": 8.0
+  },
+  {
+   "id": "turn",
+   "who": "O5",
+   "do": "move",
+   "start": "feed.catch-0.3",
+   "path": [
+    [
+     -2.45,
+     1.95,
+     1.2
+    ],
+    [
+     -2.2,
+     2.05,
+     1.3
+    ]
+   ],
+   "pace": 1.4,
+   "rise": {
+    "speed": 1.3,
+    "at": 1.7,
+    "out": 0.3,
+    "bend": 14,
+    "curve": 0
+   }
+  },
+  {
+   "id": "finish",
+   "who": "O5",
+   "do": "layup",
+   "start": "turn.rise",
+   "flight": 0.61
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "set.start",
+    "slot.start",
+    "entry.release",
+    "entry.catch",
+    "cross.start",
+    "cross.end",
+    "feed.release",
+    "turn.start",
+    "feed.catch",
+    "finish.release"
+   ],
+   "says": "slot dribble, entry to the wing, the big crosses and seals, feed, finish"
+  },
+  {
+   "near": [
+    "X5",
+    "O3"
+   ],
+   "at": "feed.release",
+   "max": 1.6,
+   "says": "the middle defender stays with the shooter at the elbow"
+  },
+  {
+   "near": [
+    "X5",
+    "O5"
+   ],
+   "at": "feed.catch",
+   "min": 2.6,
+   "says": "he does not drop to double the post"
+  },
+  {
+   "near": [
+    "X4",
+    "O5"
+   ],
+   "at": "feed.release",
+   "max": 1.1,
+   "says": "the baseline runner is sealed on the post"
+  },
+  {
+   "near": [
+    "X2",
+    "O5"
+   ],
+   "at": "finish.release",
+   "min": 1.3,
+   "says": "the weak-side help is not there when the ball goes up"
+  },
+  {
+   "who": "X5",
+   "does": "stays with",
+   "says": "X5 stays with 3"
+  },
+  {
+   "who": "X4",
+   "does": "is sealed",
+   "says": "X4 sealed by 5"
+  },
+  {
+   "who": "X2",
+   "does": "helps on",
+   "says": "X2 comes late"
+  }
+ ],
+ "key_moments": {
+  "ENTRY": "entry.catch",
+  "CLEAR": "clear.start",
+  "SEAL": "cross.end",
+  "FEED": "feed.release",
+  "CATCH": "feed.catch",
+  "FINISH": "finish.release"
+ },
+ "camera": {
+  "shot": "high from half court, basket up, ten players in frame",
+  "focus": "O5"
+ },
+ "mistakes": [
+  "Shooter stays in the middle of the lane instead of the elbow: the middle man can help",
+  "Post arrives before the width: the runner fronts him",
+  "Wing feeds over the top of the ball defender"
+ ]
+}
