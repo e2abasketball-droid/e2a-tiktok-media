@@ -203,8 +203,8 @@
  },
  "sound": {
   "track": "music/cinematic/cine-06.mp3",
-  "under": 19.0,
-  "outro_lift_db": 7.0,
+  "under": 21.0,
+  "outro_lift_db": 9.0,
   "loop_fade_db": 5.0
  },
  "subs": [
