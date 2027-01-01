@@ -25,7 +25,7 @@ sys.path[:0] = [os.path.join(ROOT, 'tools', 'gev2'), os.path.join(ROOT, 'tools')
 from gev2.pieces import reads as RD  # noqa: E402
 from gev2.pieces import shortroll as V1  # noqa: E402
 from gev2.pieces import tactical as T  # noqa: E402
-from gev2.pieces.tactical21 import clip_at  # noqa: E402
+from gev2.pieces.tactical21 import clip_at, play_at  # noqa: E402
 
 FPS = V1.FPS
 ALL = RD.ALL
@@ -34,6 +34,24 @@ CLOCKED = ('formation', 'swing', 'read', 'finish')
 WHITE, GOLD, ICE = V1.WHITE, V1.GOLD, '#8FD3FF'
 SAFE = (0.04, 0.16, 0.2, 0.28)          # left, right (the app icons: brief 15 %), top (titles; brief 12 %), bottom (subtitles + the app caption; brief 20 %)
 MOVE = ['line', 'angle', 'flight', 'replay', 'speed']
+EASE = 0.1                              # film seconds on each side of a key in which the speed changes (the rest of a segment runs at its own speed)
+
+
+def lin(K, eps=EASE):
+    """the renderer draws the play clock as a monotone cubic through the keys (vfx/time.ts playAt): alone, a pass between a slow and a fast key
+    swings from 0.4 x to 1.3 x. Guard keys on the straight lines keep every segment at its own speed; the change happens within eps of the key"""
+    if len(K) < 3:
+        return [list(k) for k in K]
+    out = [list(K[0])]
+    for (x0, y0), (x1, y1), (x2, y2) in zip(K, K[1:], K[2:]):
+        e0, e1 = min(eps, 0.3 * (x1 - x0)), min(eps, 0.3 * (x2 - x1))
+        if e0 > 1e-3:
+            out.append([x1 - e0, y1 - (y1 - y0) / (x1 - x0) * e0])
+        out.append([x1, y1])
+        if e1 > 1e-3:
+            out.append([x1 + e1, y1 + (y2 - y1) / (x2 - x1) * e1])
+    out.append(list(K[-1]))
+    return out
 
 
 class Reel(V1.Reel):
@@ -47,23 +65,30 @@ class Reel(V1.Reel):
         self.look = {'kits': S.get('kits', {'O': 'white', 'X': 'navy'})}
         self.shots, self.at, self.cues = [], {}, []
         b, M, C = self.b, self.M, S['cams']
-        fit = lambda ids, times, c, rest=0.15, extra=(): T.fit(b.crowd(ids, times, rim=True, extra=extra), c[0], c[1], c[2], SAFE, rest=rest)
-        self.HOOK = fit(['O3', 'O4', 'X4', 'X5', 'X2', 'O5'], [M['corner.catch'] - 0.1, M['X4.go'], M['slide.start'], M['feed.release'] - 0.1], C['hook'], rest=0.2)
-        self.FORM = fit(ALL, [0.6, 1.5, 2.4, 3.0], C['formation'], rest=0.1)
-        self.SWING = fit(['O2', 'O3', 'O5', 'O4', 'X1', 'X3', 'X4', 'X5', 'X2'], [3.0, M['corner.release'], M['corner.catch'], M['X4.go']], C['swing'], rest=0.12)
-        self.READ = fit(['O3', 'O4', 'O5', 'X4', 'X5', 'X2', 'X3'], [M['X4.go'], M['slide.start'] + 0.3, M['feed.release']], C['read'], rest=0.12)
-        self.WIN = fit(['O3', 'O4', 'X4', 'X2', 'X5'], [M['feed.release'] - 0.15, M['feed.catch'], M['finish.release'], b.make], C['finish'], rest=0.12,
-                       extra=[list(p) for p in b.arc(M['finish.release'], b.make)])
-        self.REPLAY = fit(['O1', 'O3', 'O4', 'O5', 'X4', 'X2', 'X5'], [M['X4.go'] - 0.2, M['X4.go'], M['feed.release'], M['feed.catch'] + 0.35], C['replay'], rest=0.15)
+        # cameras: basket up, pitch counted from the vertical (0 = straight down). In 9:16 the width of the group sets the size of the players,
+        # so every shot frames only the players its idea needs (the formation and the replay need all of them)
+        fit = lambda ids, times, c, rest=0.5, rim=False, extra=(): T.fit(b.crowd(ids, times, rim=rim, extra=extra), c[0], c[1], c[2], SAFE, rest=rest)
+        hs, hr = M['slide.start'], M['feed.release'] - 0.1
+        self.HOOK = fit(['O3', 'O4', 'X4', 'X5'], [hs, (hs + hr) / 2, hr], C['hook'], rim=True)      # the ball in the corner, the runner, Four behind him
+        self.ASK0 = fit(['O3', 'O4', 'X4', 'X5'], [M['corner.catch'] - 0.15, M['corner.catch'], M['X4.go']], C['hook'])
+        self.FORM = fit(ALL, [0.6, 1.2, 1.8, 2.4, 3.0], C['formation'])
+        self.SWING = fit(['O2', 'O3', 'O5', 'X1', 'X3', 'X4', 'X5'], [3.0, M['corner.release'], M['corner.catch'], M['X4.go']], C['swing'])
+        self.READ = fit(['O3', 'O4', 'O5', 'X4', 'X5', 'X2'], [M['X4.go'], M['slide.start']], C['read'])
+        self.REPLAY = fit(['O1', 'O3', 'O4', 'O5', 'X4', 'X2', 'X5'], [M['X4.go'] - 0.2, M['X4.go'], M['feed.release'], M['feed.catch'] + 0.2], C['replay'])
+        self.fit = fit
 
     # ---- helpers
     def seg(self, K):
-        return [[round(x, 4), round(y, 4)] for x, y in K]
+        return [[round(x, 4), round(y, 4)] for x, y in lin(K)]
 
     def add(self, k, K, cam, style, role, why, ess=(), **more):
         s = super().add(k, K, cam, style, role, why, ess, **more)
         s.pop('shotClock', None)                                   # no clock, no header: the picture is the play
         return s
+
+    def last(self, k):
+        """the last camera of a shot: the next one starts there, so two framings of one possession never meet in a jump cut"""
+        return self.shots[self.at[k]]['camera'][-1]['rig']
 
     def spot(self, i, t):
         return [round(float(x), 3) for x in self.b.at(i, t)[:2]]
@@ -101,12 +126,13 @@ class Reel(V1.Reel):
     def swing(self):
         M, d, t0 = self.M, self.d('swing'), self.t('swing')
         w = lambda s, *q, **k: self.say(s, *q, **k) - t0
-        p0, rel, cat, go = self.form_end, M['corner.release'], M['corner.catch'], M['X4.go']
-        a = w('Swing') + 0.05
-        K = self.seg([[0, p0], [a, rel], [a + (cat - rel), cat], [d, go]])
+        p0, cat, go = self.form_end, M['corner.catch'], M['X4.go']
+        c = cat + 0.1 - p0                                            # real time from the cut (the clock of the formation goes on) through the catch
+        K = self.seg([[0, p0], [c, cat + 0.1], [d, go]])
         self.swing_end = go
         fl = [self.ring(['O5'], 'handler', w('keep') - 0.05, d, 0.3, 0.0)]
-        self.add('swing', K, T.moves(self.SWING, [], d, push=0.004), 'tacticalV21', 'tactical',
+        cam = T.moves(self.last('formation'), [(0.0, 1.6, self.SWING)], d, push=0.0)      # no cut: the camera goes with the swing to the ball side
+        self.add('swing', K, cam, 'tacticalV21', 'tactical',
                  'the swing to the corner in real time (the ball leaves on "Swing"), Five stays high at the elbow and holds the middle man; slow to the runner\'s decision',
                  [{'ids': ['O2', 'O3', 'O5', 'X5', 'X4'], 't0': p0, 't1': go}], floor=fl, look='tactical', allow=MOVE)
 
@@ -115,8 +141,8 @@ class Reel(V1.Reel):
         M, d, t0 = self.M, self.d('read'), self.t('read')
         w = lambda s, *q, **k: self.say(s, *q, **k) - t0
         go = self.swing_end
-        run = w('sprint') - 0.05                                     # the runner bursts as "sprint" is said
-        sp = self.S.get('read_speed', 0.255)
+        run = w('sprint') + self.S.get('burst', 0.05)                 # the runner bursts while "sprint" is said
+        sp = self.read_speed = self.S.get('read_speed', 0.25)
         p1 = round(go + 0.003 + (d - run) * sp, 4)
         K = self.seg([[0, go], [run, go + 0.003], [d, p1]])
         self.read_end = p1
@@ -126,9 +152,11 @@ class Reel(V1.Reel):
         fl = [{'painter': 'room', 'args': {'at': room, 'max': 2.1}, 'clip': [0.05, round(w('slide') - 0.2, 3)], 'in': 0.3, 'out': 0.2},
               {'painter': 'route', 'args': {'id': 'O4', 'from': M['slide.start'], 'to': M['slide.catch'], 'color': GOLD, 'lead': 0.2},
                'clip': [round(cc(M['slide.start']) - 0.1, 3), round(d, 3)], 'in': 0.3, 'out': 0.15}]
-        self.add('read', K, T.moves(self.READ, [], d, push=0.003), 'tacticalV21', 'tactical',
+        near = self.fit(['O3', 'O4', 'X4', 'X5', 'X2'], [p1 - 0.25, p1], self.S['cams']['read'])
+        cam = T.moves(self.last('swing'), [(0.0, 1.6, self.READ), (run + 0.2, d, near)], d, push=0.0)   # back inside the freeze to find Four and the free floor, then in on the slide
+        self.add('read', K, cam, 'tacticalV21', 'tactical',
                  'frozen on the runner\'s decision: Four WAITS, the floor behind the zone is free; the runner sprints out on "sprint", Four slides behind X5 on "slide"',
-                 [{'ids': ['O4', 'X4', 'O3', 'X5', 'X2'], 't0': go, 't1': p1}], floor=fl,
+                 [{'ids': ['X4', 'O3', 'X5'], 't0': go, 't1': p1}, {'ids': ['O4'], 't0': go + 0.01, 't1': p1}], floor=fl,
                  calm=[self.calm(['O3', 'O4', 'X4', 'X5', 'X2', 'O5'], 0.0, d + 0.3, 0.5)], look='tactical', allow=MOVE,
                  again='the hook flashed this moment forward (cold open, brief 0-1.6 s); here it plays in order, from the runner\'s decision')
 
@@ -137,17 +165,22 @@ class Reel(V1.Reel):
         b, M, d, t0 = self.b, self.M, self.d('finish'), self.t('finish')
         w = lambda s, *q, **k: self.say(s, *q, **k) - t0
         p0, rel, cat, lay = self.read_end, M['feed.release'], M['feed.catch'], M['finish.release']
-        a = w('quick') + 0.05
+        r = 0.1                                                       # real speed from 0.1 s before the pass: the arm, the flight, the catch, the layup
+        a = (rel - r - p0) / self.read_speed                          # the slow motion of the read goes on through the cut
         m = min(b.make + 0.3, b.play['duration'] - 0.1)
-        end = min(b.play['duration'] - 0.05, m + (d - a - (m - rel)) * self.S.get('tail_speed', 0.42))
-        K = self.seg([[0, p0], [a, rel], [a + (m - rel), m], [d, end]])
+        z = a + r + (m - rel)
+        end = min(b.play['duration'] - 0.05, m + (d - z) * self.S.get('tail_speed', 0.42))
+        K = self.seg([[0, p0], [a, rel - r], [z, m], [d, end]])
         cc = lambda t: clip_at(K, t)
         fl = [self.line('O3', self.spot('O4', cat), a - 0.05, cc(cat) + 0.3, WHITE, 0.05, dash=[0.26, 0.2], draw=0.3),
               {'painter': 'bodyRoute', 'args': {'id': 'X2', 'from': M['X2.help'] - 0.2, 'to': lay, 'color': ICE, 'k': 0.55, 'tail': 2.5},
                'clip': [round(w('beats') - 0.05, 3), round(cc(b.make) + 0.2, 3)], 'in': 0.2, 'out': 0.3}]
-        self.add('finish', K, T.moves(self.WIN, [], d, push=0.004), 'tacticalV21', 'tactical',
+        near = self.fit(['O4', 'X2', 'X5', 'X4'], [cat, lay, b.make], self.S['cams']['finish'], rim=True,
+                        extra=[list(p) for p in b.arc(lay, b.make)] + [[x * 1.25, y, z + 0.25] for x, y, z in T.BOARD])   # the whole board and a hand's width of air
+        cam = T.moves(self.last('read'), [(cc(cat) - 0.3, cc(b.make) + 0.3, near)], d, push=0.0)   # the read's picture for the pass, then with the ball to the rim
+        self.add('finish', K, cam, 'tacticalV21', 'tactical',
                  'one picture, real speed: the pass over the runner, the catch next to the rim, the bank layup; the weak-side wing rotates too late',
-                 [{'ids': ['O3', 'O4', 'X4', 'X2'], 't0': p0, 't1': b.make}], floor=fl, look='tactical', allow=MOVE + ['contact'])
+                 [{'ids': ['O3', 'O4', 'X4'], 't0': p0, 't1': cat}, {'ids': ['O4', 'X2', 'X4'], 't0': cat, 't1': b.make}], floor=fl, look='tactical', allow=MOVE + ['contact'])
 
     # ---- 6 the replay from above, same side: the decision frame held with ONE dashed 3 -> 1 line (the other read), then the finish again
     def replay(self):
@@ -156,8 +189,9 @@ class Reel(V1.Reel):
         hold = self.S.get('replay_hold', 0.9)
         p0 = round(g - 0.2, 4)
         a = 0.2
-        p1 = round(min(g + 0.003 + (d - a - hold), self.b.play['duration'] - 0.05), 4)
-        K = self.seg([[0, p0], [a, g], [a + hold, g + 0.003], [d, p1]])
+        e = 0.3                                                       # out of the held frame at 0.6 x, then the slide, the pass and the catch in real time
+        p1 = round(min(g + 0.003 + 0.6 * e + (d - a - hold - e), self.b.play['duration'] - 0.05), 4)
+        K = self.seg([[0, p0], [a, g], [a + hold, g + 0.003], [a + hold + e, g + 0.003 + 0.6 * e], [d, p1]])
         self.replay_hold = (self.t('replay') + a, self.t('replay') + a + hold)
         fl = [self.line('O3', 'O1', a + 0.02, a + hold + 0.08, WHITE, 0.045, dash=[0.3, 0.22], draw=0.25)]
         self.add('replay', K, T.moves(self.REPLAY, [], d, push=0.002), 'tacticalV21', 'aerial',
@@ -170,7 +204,7 @@ class Reel(V1.Reel):
         p1 = round(M['slide.start'] - self.hook_speed / FPS, 4)   # one frame before the hook's first picture: the loop has no double frame
         p0 = round(p1 - d * self.hook_speed, 4)
         K = self.seg([[0, p0], [d, p1]])
-        self.add('ask', K, T.moves(self.HOOK, [], d, push=0.0), 'socialV21', 'hero',
+        self.add('ask', K, T.moves(self.ASK0, [(0.25, d, self.HOOK)], d, push=0.0), 'socialV21', 'hero',
                  'the question on screen (not voiced) over the corner catch and the runner\'s first step; the last picture is the first picture of the hook (loop)',
                  [{'ids': ['O3', 'X4', 'O4'], 't0': p0, 't1': p1}], allow=MOVE + ['contact'],
                  again='the loop (brief): the corner catch and the runner\'s first step once more, ending one frame before the first picture of the hook')
@@ -185,7 +219,7 @@ class Reel(V1.Reel):
              H(Ti['wait'], t('read') + 0.05, self.freeze[1] - 0.05, A(size=96, min=60)),
              H(Ti['slide'], s('slide') - 0.05, t('finish') - 0.05, A(size=96, min=60)),
              H(Ti['ask'], t('ask') + 0.02, t('last'), A(size=84, min=52, min_dur=1.6))]
-        L.append({'type': 'replay', 't0': round(t('replay') + 0.1, 3), 't1': round(t('ask') - 0.1, 3), 'args': {'label': 'REPLAY'}})
+        L.append({'type': 'replay', 't0': round(self.replay_hold[1] + 0.15, 3), 't1': round(t('ask') - 0.1, 3), 'args': {'label': 'REPLAY'}})   # the badge prints the speed (x0.0 on the held frame): it comes once the picture moves
         L.append({'type': 'mark', 't0': round(S['end']['mark'], 3), 't1': round(t('last'), 3), 'args': S['end'].get('mark_args', {})})
         cues, a = [], 0.0
         for first, last, text in S['subs']:
@@ -245,20 +279,29 @@ class Reel(V1.Reel):
                     out.append(f'{kk}: slow motion {v:.2f} x under 0.25 x ({x0:.2f}-{x1:.2f} s)')
                 if v > 1.1 + 1e-6:
                     out.append(f'{kk}: time runs {v:.2f} x faster than real ({x0:.2f}-{x1:.2f} s)')
-        for e in b.play['ball']:                                                      # passes and shots in real time wherever they are seen
-            if e['type'] in ('pass', 'layup', 'shot'):
-                for kk in ORDER[:-1]:
-                    K = self.shots[self.at[kk]]['time']
-                    for (x0, y0), (x1, y1) in zip(K, K[1:]):
-                        v = (y1 - y0) / max(1e-6, x1 - x0)
-                        if y0 < e['t0'] + 0.05 and y1 > e['t0'] + 0.05 and 0.02 < v < 0.95 and kk not in ('hook', 'ask'):
-                            out.append(f'{kk}: the {e["type"]} {e.get("from", e.get("player"))} at {e["t0"]:.2f} plays at {v:.2f} x (real speed wanted)')
+        for e in b.play['ball']:                                                      # passes and shots at real speed on the curve the renderer draws
+            if e['type'] not in ('pass', 'layup', 'shot'):
+                continue
+            t0, t1 = e['t0'], (e.get('t1') or e['t0'] + 0.5)
+            for kk in ORDER[:-1]:
+                if kk in ('hook', 'ask'):
+                    continue
+                K = self.shots[self.at[kk]]['time']
+                n = int(self.shots[self.at[kk]]['duration'] * 120)
+                v = []
+                for j in range(n):
+                    c0, c1 = j / 120, (j + 1) / 120
+                    y0, y1 = play_at(K, c0), play_at(K, c1)
+                    if t0 <= y0 <= t1:
+                        v.append((y1 - y0) * 120)
+                if v and (min(v) < 0.9 or max(v) > 1.15):
+                    out.append(f'{kk}: the {e["type"]} {e.get("from", e.get("player"))} at {t0:.2f} runs at {min(v):.2f}-{max(v):.2f} x on the drawn curve (real speed wanted)')
         for p, q in zip(self.cues, self.cues[1:]):
             if q['t0'] - p['t1'] > 2.9:
                 out.append(f"nobody speaks from {p['t1']:.1f} to {q['t0']:.1f} s")
-        for q in self.cues:
-            n = len(q['text'].split())
-            if max(map(len, q['text'].split('\n'))) > 32 or q['text'].count('\n') > 1 or not 3 <= n <= 6:
+        for q in self.cues:                                                          # brief: at most 2 lines of 3-6 words
+            L = q['text'].split('\n')
+            if max(map(len, L)) > 32 or len(L) > 2 or not all(3 <= len(x.split()) <= 6 for x in L):
                 out.append(f"subtitle outside 2 lines of 3-6 words: {q['text']!r}")
         for s in self.shots:
             if max(y for _, y in s['time']) > b.play['duration'] + 1e-6:
