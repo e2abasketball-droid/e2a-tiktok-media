@@ -1,6 +1,7 @@
 // E2A Graphics Engine V2: finished file from an edit (Gev2Edit JSON, docs/graphics-engine-v2/EDIT.md).
 //   node scripts/gev2-export.mjs edit.json out.mp4 [--preset reel|tiktok|shorts|learn|square|draft|master] [--serve <bundle>] [--scale 1]
 //        [--profile PREVIEW|PRODUCTION|ULTRA] [--segment 45] [--range 0-89] [--step 1] [--tier PRODUCTION|ULTRA|ULTRA_ADAPT] [--px 1.5] [--frames <dir>] [--ask 1] [--budget 85] [--plan] [--lint] [--force] [--keep]
+//        [--comp <composition id>]  (opt-in: another composition of the gev2 entry with the same Gev2Edit, e.g. E2A-ZB-08-Baseline-Runner; default Gev2Edit)
 // The piece is rendered in segments (one short hold of tools/gev2/lock.sh each) as single FRAMES and encoded once at the end: there is no
 // join in the video stream. Every frame is a pure function of its number; the first frame of a segment repeats the last one of the segment
 // before and both are compared (`joins` in the report). Start again after a stop: frames that exist are not rendered twice. After a change of the
@@ -96,7 +97,7 @@ if (pics.length && fs.existsSync(keyFile)) {
 }
 fs.writeFileSync(sigFile, JSON.stringify(sigs)); fs.writeFileSync(keyFile, key);
 const first = range ? range[0] : 0, end = Math.min(total - 1, range ? range[1] : 1e9), have = (f) => fs.existsSync(path.join(dir, name(f, ext))), jobs = [];
-const job = (a, o) => { const j = path.join(dir, `seg_${step > 1 ? `every${step}_` : ''}${name(a, 'json')}`); fs.writeFileSync(j, JSON.stringify({serveUrl, props, dir, scale, frames: P.frames, ext, budget: Number(opt('budget', 85)), ...o})); return j; };
+const job = (a, o) => { const j = path.join(dir, `seg_${step > 1 ? `every${step}_` : ''}${name(a, 'json')}`); fs.writeFileSync(j, JSON.stringify({serveUrl, props, dir, scale, frames: P.frames, ext, budget: Number(opt('budget', 85)), ...(opt('comp') ? {comp: opt('comp')} : {}), ...o})); return j; };
 const wanted = Array.from({length: Math.floor((end - first) / step) + 1}, (_, i) => first + i * step);
 if (step > 1) { const todo = wanted.filter((f) => !have(f)); for (let i = 0; i < todo.length; i += seg) { const q = todo.slice(i, i + seg); jobs.push([job(q[0], {meta: true, pick: Object.fromEntries(q.map((f) => [f, path.join(dir, name(f, ext))]))}), q]); } }
 else for (let a = first; a <= end; ) {

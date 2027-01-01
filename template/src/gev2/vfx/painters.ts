@@ -462,6 +462,21 @@ registerPainter('decisionTree', (g, c, a) => {
   }
 });
 /** {at, text, size?, dx?, dy?}: word or number on the floor (words that need a quiet place: spec.labels, vfx/labels.ts) */
+/** {ids?, links: [[a, b], ...], a?: 0.6, w?, draw?, word?: '3-2', at?: [x, y], size?}: the shape of a zone, faint: a thin line from foot to foot between defenders who share the floor and a
+ *  quiet open ring under each of them; live (it follows them as they shift), no arrow heads: a shape, not a movement. The word (e.g. '3-2') stands on the floor at `at`. Opt-in (Zone Busters 08) */
+registerPainter('zoneShape', (g, c, a) => {
+  const ids = (a.ids ?? Object.keys(c.anim.players).filter((i) => team(i) === 'X')) as string[], on = easeOut(c.since / (a.draw ?? 0.6)), color = col(c, a, 'defence'), k = a.a ?? 0.6, A = g.globalAlpha, r = 0.62;
+  g.globalAlpha = A * k;
+  for (const [p, q] of (a.links ?? []) as [string, string][]) {
+    const P = c.foot(p), Q = c.foot(q), L = dist(P, Q);
+    if (L < 2 * r + 0.2) continue;
+    const u: V2 = [(Q[0] - P[0]) / L, (Q[1] - P[1]) / L];
+    beam(g, edges([add(P, u, r), add(P, u, r + (L - 2 * r) * on)], false), {color, w: a.w ?? 0.03, glow: 0.35}, c.ink);
+  }
+  g.globalAlpha = A;
+  for (const id of ids) mark(g, c, id, 'defender', clamp(c.since / 0.4), {a: k});
+  if (a.word && a.at) floorWord(g, c, String(a.word), a.at[0], a.at[1], a.size ?? 0.55, color, c.yaw, c.ink);
+});
 registerPainter('floorWord', (g, c, a) => { const p = pt(c, a.at); floorWord(g, c, a.text, p[0] + (a.dx ?? 0), p[1] + (a.dy ?? 0), a.size ?? 0.42, a.color ?? c.pal[(a.role ?? 'ink') as Role], a.yaw ?? c.yaw, c.ink); });
 /** soft light pool or shade around points: {at: [..], r?, role?} */
 registerPainter('glow', (g, c, a) => { for (const q of (a.at ?? [a.id]) as any[]) { const p = pt(c, q); pool(g, p[0], p[1], a.r ?? 1.4, col(c, a, 'space'), a.a ?? 0.35); } });
