@@ -82,8 +82,23 @@ def main():
               open(f'{a.out}/events.json', 'w'), indent=1)
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
-    print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', f'{trim:.2f}').stdout[-800:])
-    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'voice_cut_s': a.cut, 'voice_cut_level_db': round(quiet, 1),
+    music, music_db, lift = f'{a.out}/bed.wav', trim, S.get('sound', {}).get('outro_lift_db')
+    if lift:
+        # opt-in (story sound.outro_lift_db): once the last word has gone the music comes up (the replay and the question are not voiced) and goes back down
+        # over the last frames, so the loop lands on the level of the hook. The trim goes INTO the bed first and the lift after, saved as 24-bit PCM with its
+        # peak checked, so nothing clips on disk (the bed's float decode has overs); the mixer then gets --music-db 0.
+        so = S['sound']
+        Bm = RA.load(f'{a.out}/bed.wav', 2) * np.float32(10 ** (trim / 20))
+        t = np.arange(len(Bm)) / RA.SR
+        up0 = words[-1]['end'] + so.get('outro_after', 0.25)
+        up1, dn0 = up0 + so.get('outro_ramp', 0.8), end - so.get('outro_fall', 0.6)
+        g = float(lift) * np.clip((t - up0) / (up1 - up0), 0, 1) * np.clip((end - t) / (end - dn0), 0, 1)
+        Bm = Bm * (10 ** (g / 20)).astype(np.float32)[:, None]
+        assert float(np.abs(Bm).max()) < 0.99, f'the lifted bed would clip: peak {float(np.abs(Bm).max()):.3f}'
+        music, music_db = f'{a.out}/bed_lifted.wav', 0.0
+        RA.save(Bm, music)
+    print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', music, '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', f'{music_db:.2f}').stdout[-800:])
+    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_file': music, 'outro_lift_db': lift, 'voice_cut_s': a.cut, 'voice_cut_level_db': round(quiet, 1),
                'voice': 'one continuous Nathaniel take, processed with voice-dynamics --preserve', 'track': json.load(open(f'{a.out}/music.report.json'))},
               open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))

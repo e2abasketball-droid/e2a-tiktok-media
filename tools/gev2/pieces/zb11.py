@@ -57,10 +57,11 @@ class Reel(V1.Reel):
         self.MAIN = T.fit(b.crowd(ALL, [0.0, 0.8, 1.6, 2.4], rim=True), a[0], a[1], a[2], SAFE, rest=self.rest('main', 0.45))
         a = C['seal']
         self.SEAL = T.fit(b.crowd(four, [M['seal.set'] - 0.35, M['seal.set'], M['contact.seal'], M['contact.seal'] + 0.25], rim=True), a[0], a[1], a[2], SAFE, rest=self.rest('seal', 0.4))
+        kb = set(S.get('keep_ball', []))                                    # opt-in (story keep_ball): these shots also keep the passer and the ball in the picture
         a = C['cross']
-        self.CUT = T.fit(b.crowd(four, [M['contact.seal'] + 0.15, (M['contact.seal'] + M['inside.release']) / 2, M['inside.release'] - 0.2], rim=True), a[0], a[1], a[2], SAFE, rest=self.rest('cross', 0.4))
+        self.CUT = T.fit(b.crowd(four + ([c['passer']] if 'cross' in kb else []), [M['contact.seal'] + 0.15, (M['contact.seal'] + M['inside.release']) / 2, M['inside.release'] - 0.2], rim=True, ball='cross' in kb), a[0], a[1], a[2], SAFE, rest=self.rest('cross', 0.4))
         a = C['read']
-        self.READ = T.fit(b.crowd(four, [M['inside.release'] - 0.7, M['inside.release'] - 0.2], rim=True, extra=self.ring_pts()), a[0], a[1], a[2], SAFE, rest=self.rest('read', 0.45))      # X2, the screen, the free floor: the corner comes with the pass
+        self.READ = T.fit(b.crowd(four + ([c['passer']] if 'read' in kb else []), [M['inside.release'] - 0.7, M['inside.release'] - 0.2], rim=True, ball='read' in kb, extra=self.ring_pts()), a[0], a[1], a[2], SAFE, rest=self.rest('read', 0.45))      # X2, the screen, the free floor (without keep_ball the corner comes with the pass)
         a = C['win']
         self.WIN = T.fit(b.crowd([c['passer'], c['cutter'], c['middle'], c['low']], [M['inside.release'] - 0.2, M['inside.catch'], M['finish.release'], b.make], rim=True), a[0], a[1], a[2], SAFE, rest=self.rest('win', 0.4))
         self.FINISH = None
@@ -88,6 +89,7 @@ class Reel(V1.Reel):
         return self.pos(self.c['cutter'], self.M['inside.catch'])
 
     def add(self, k, K, cam, style, role, why, ess=(), **more):
+        role = self.S.get('roles', {}).get(k, role)                          # opt-in (story roles): the camera role a shot is judged by, e.g. the formation is a wide shot
         s = super().add(k, K, cam, style, role, why, ess, **more)
         if k not in CLOCKED:
             s.pop('shotClock', None)
@@ -213,9 +215,11 @@ class Reel(V1.Reel):
         # the free floor at the block and the name of the man who has to decide (X2 stays on Four's hip: his way round is not in the play, so it is not drawn)
         fl = [{'painter': 'zone', 'args': {'at': spot, 'r': self.S.get('free_r', 1.05), 'fill': 0.28, 'width': 0.05}, 'clip': [round(a0 - 0.1, 3), round(d, 3)], 'in': 0.3, 'out': 0.2, 'beat': 'advantage'}]
         lab = [{**self.label(c['middle'], 'X2', a0 - 0.05, min(d - 0.05, a0 + stop + 0.6)), **self.S.get('read_label', {})}]
+        kb = 'read' in self.S.get('keep_ball', [])                          # opt-in: the passer and the ball stay in the picture of the decision
         self.add('read', K, T.moves(self.READ, [], d, push=0.002), 'tacticalV21', 'tactical',
-                 'X2 on Four\'s hip: to get to the block he has to go round the screen; a short stop on his decision, the free floor at the block, his name under him',
-                 [{'ids': [c['screener'], c['middle'], c['cutter'], c['low']], 't0': p0, 't1': self.read_end}], floor=fl, labels=lab,
+                 'X2 on Four\'s hip: to get to the block he has to go round the screen; a short stop on his decision, the free floor at the block, his name under him'
+                 + ('; the passer with the ball in the corner, so the lane from him to the free floor is in the picture' if kb else ''),
+                 [{'ids': [c['screener'], c['middle'], c['cutter'], c['low']] + ([c['passer']] if kb else []), 't0': p0, 't1': self.read_end}], floor=fl, labels=lab,
                  calm=[self.calm([c['screener'], c['middle'], c['cutter'], c['low']], 0.0, d + 0.3, 0.55)], look='tactical', allow=['line', 'angle', 'flight', 'replay', 'speed', 'contact'],
                  again='the same play second, closer: X2 has to decide')
 
@@ -271,7 +275,7 @@ class Reel(V1.Reel):
         Ti = S['titles']
         P = S.get('plates', {})                                                # V3 broadcast plate (navy, gold edge) per title; default none
         H = lambda lines, t0, t1, auto, k=None: {'type': 'headline', 't0': round(t0, 3), 't1': round(t1, 3), 'args': {'lines': lines, 'at': [0.0] * len(lines), 'plate': bool(P.get(k, False)), 'auto': auto}}
-        A = lambda **k: {'prefer': 'top', 'align': ['left', 'center'], 'min_dur': 0.6, **k}
+        A = lambda **k: {'prefer': 'top', 'align': ['left', 'center'], 'min_dur': 0.6, **({'xmax': S['title_xmax']} if 'title_xmax' in S else {}), **k}      # opt-in title_xmax: px no title may pass on the right
         sl = self.shots[self.at['seal']]['time']
         s_at = t('seal') + clip_at(sl, self.M['seal.set'])
         fm = self.shots[self.at['formation']]['time']

@@ -1,6 +1,6 @@
 {
  "id": "E2A_ZB_11_Double_Low_Post",
- "about": "Zone Busters 11 (owner brief 1 Jan 2027): Double Low Post vs the 3-2 zone. Play gev2-zb11 (coverage zone32: X2 drops to the ball-side block, Four seals him high on his blind side, Five crosses under Four with X4 a stride behind, bounce pass from the corner, lay-up off the glass). One Nathaniel take (template/public/zb11/take-nathaniel.mp3, never regenerated). Remotion composition E2A-ZB-11-Double-Low-Post.",
+ "about": "Zone Busters 11 (owner brief 1 Jan 2027): Double Low Post vs the 3-2 zone. Play gev2-zb11 (coverage zone32dlp: X2 drops to the ball-side block, Four seals him high on his blind side, Five crosses under Four with X4 a stride behind, bounce pass from the corner, lay-up off the glass). One Nathaniel take (template/public/zb11/take-nathaniel.mp3, never regenerated). Remotion composition E2A-ZB-11-Double-Low-Post.",
  "words": "zb11-double-low-post.words.json",
  "play": "gev2-zb11",
  "kits": {
@@ -40,9 +40,9 @@
    30
   ],
   "read": [
-   -4,
-   32,
-   30
+   -72,
+   62,
+   26
   ],
   "win": [
    -42,
@@ -105,18 +105,19 @@
  },
  "sound": {
   "track": "music/cinematic/cine-05.mp3",
-  "under": 18.0,
+  "under": 19.5,
   "presence": [
    0,
    4
-  ]
+  ],
+  "outro_lift_db": 6.0
  },
  "end": {
   "mark_in": 0.2,
   "mark_args": {
-   "x": 0.72,
-   "y": 0.165,
-   "w": 0.13
+   "x": 0.8,
+   "y": 0.225,
+   "w": 0.09
   }
  },
  "script": "template/tactical/episodes/zb11/script.json",
@@ -183,11 +184,21 @@
   "why": "brief: 165-180 wpm; the take reads at 189.8 wpm (real STT), stretched once (rubberband, formant preserved) to 176.5 wpm; never regenerated"
  },
  "formation_to": 2.4,
- "plates": {
-  "question": true
- },
+ "plates": {},
  "question_auto": {
-  "size": 52,
-  "prefer": 660
- }
+  "size": 48,
+  "min": 40,
+  "prefer": "top",
+  "align": [
+   "right"
+  ]
+ },
+ "keep_ball": [
+  "read"
+ ],
+ "roles": {
+  "formation": "wide"
+ },
+ "title_xmax": 918,
+ "final_gate": "1 Jan, after qc/run.py --final: the decision stop keeps the passer and the ball (keep_ball, camera from the attack's left at -72); the formation is judged as the wide shot it is; the closing question has no plate (house rule) and sits over the dark stands, top right, clear of the E2A SPORTS sign; no title passes x 918 (brief: right 15 % free); music 19.5 dB under the voice so that every sentence is at least 18; after the last word the music comes up 6 dB (replay and question are not voiced) and back down over the last 0.6 s for the loop."
 }
