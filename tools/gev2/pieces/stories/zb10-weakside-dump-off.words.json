@@ -1,0 +1,477 @@
+{
+ "about": "ZB-10 Nathaniel take (flow 9unAvgKavHavqFUsIGpt, gen 7DpmJivw4ZLd47RFL9Jd, 282 cr, 13.87 s). ElevenLabs alignment remapped phrase by phrase onto the waveform speech spans (it ran up to 0.3 s into pauses). Seconds of the take = seconds of the film (the voice starts at film 0).",
+ "raw_alignment": [
+  {
+   "word": "The",
+   "start": 0.15,
+   "end": 0.16
+  },
+  {
+   "word": "first",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "word": "pass",
+   "start": 0.48,
+   "end": 0.72
+  },
+  {
+   "word": "beats",
+   "start": 0.88,
+   "end": 1.12
+  },
+  {
+   "word": "one",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "word": "defender.",
+   "start": 1.44,
+   "end": 2.04
+  },
+  {
+   "word": "The",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "word": "next",
+   "start": 2.32,
+   "end": 2.56
+  },
+  {
+   "word": "one",
+   "start": 2.64,
+   "end": 2.8
+  },
+  {
+   "word": "beats",
+   "start": 2.88,
+   "end": 3.04
+  },
+  {
+   "word": "the",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "word": "help.",
+   "start": 3.28,
+   "end": 3.72
+  },
+  {
+   "word": "Get",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "word": "it",
+   "start": 4.08,
+   "end": 4.16
+  },
+  {
+   "word": "to",
+   "start": 4.2,
+   "end": 4.24
+  },
+  {
+   "word": "the",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "word": "corner,",
+   "start": 4.56,
+   "end": 4.84
+  },
+  {
+   "word": "then",
+   "start": 4.96,
+   "end": 5.12
+  },
+  {
+   "word": "feed",
+   "start": 5.2,
+   "end": 5.44
+  },
+  {
+   "word": "Five",
+   "start": 5.52,
+   "end": 5.76
+  },
+  {
+   "word": "on",
+   "start": 5.8,
+   "end": 5.84
+  },
+  {
+   "word": "the",
+   "start": 5.92,
+   "end": 6
+  },
+  {
+   "word": "block.",
+   "start": 6.16,
+   "end": 6.48
+  },
+  {
+   "word": "Freeze",
+   "start": 6.64,
+   "end": 6.88
+  },
+  {
+   "word": "it.",
+   "start": 6.96,
+   "end": 7.4
+  },
+  {
+   "word": "See",
+   "start": 7.44,
+   "end": 7.52
+  },
+  {
+   "word": "the",
+   "start": 7.6,
+   "end": 7.68
+  },
+  {
+   "word": "other",
+   "start": 7.76,
+   "end": 7.84
+  },
+  {
+   "word": "low",
+   "start": 7.92,
+   "end": 8
+  },
+  {
+   "word": "defender",
+   "start": 8.08,
+   "end": 8.48
+  },
+  {
+   "word": "crossing",
+   "start": 8.6,
+   "end": 8.8
+  },
+  {
+   "word": "the",
+   "start": 8.84,
+   "end": 8.88
+  },
+  {
+   "word": "lane?",
+   "start": 9,
+   "end": 9.44
+  },
+  {
+   "word": "Four",
+   "start": 9.52,
+   "end": 9.76
+  },
+  {
+   "word": "waits",
+   "start": 9.84,
+   "end": 10.08
+  },
+  {
+   "word": "until",
+   "start": 10.2,
+   "end": 10.32
+  },
+  {
+   "word": "he",
+   "start": 10.36,
+   "end": 10.4
+  },
+  {
+   "word": "commits.",
+   "start": 10.48,
+   "end": 11.2
+  },
+  {
+   "word": "One",
+   "start": 11.28,
+   "end": 11.36
+  },
+  {
+   "word": "quick",
+   "start": 11.44,
+   "end": 11.52
+  },
+  {
+   "word": "pass",
+   "start": 11.64,
+   "end": 11.76
+  },
+  {
+   "word": "across",
+   "start": 11.84,
+   "end": 12.08
+  },
+  {
+   "word": "the",
+   "start": 12.16,
+   "end": 12.24
+  },
+  {
+   "word": "rim",
+   "start": 12.4,
+   "end": 12.56
+  },
+  {
+   "word": "and",
+   "start": 12.68,
+   "end": 12.8
+  },
+  {
+   "word": "Four",
+   "start": 12.96,
+   "end": 13.12
+  },
+  {
+   "word": "finishes.",
+   "start": 13.2,
+   "end": 13.92
+  }
+ ],
+ "words": [
+  {
+   "word": "The",
+   "start": 0.05,
+   "end": 0.06
+  },
+  {
+   "word": "first",
+   "start": 0.181,
+   "end": 0.301
+  },
+  {
+   "word": "pass",
+   "start": 0.382,
+   "end": 0.623
+  },
+  {
+   "word": "beats",
+   "start": 0.784,
+   "end": 1.025
+  },
+  {
+   "word": "one",
+   "start": 1.106,
+   "end": 1.266
+  },
+  {
+   "word": "defender.",
+   "start": 1.347,
+   "end": 1.95
+  },
+  {
+   "word": "The",
+   "start": 2.12,
+   "end": 2.189
+  },
+  {
+   "word": "next",
+   "start": 2.258,
+   "end": 2.466
+  },
+  {
+   "word": "one",
+   "start": 2.535,
+   "end": 2.674
+  },
+  {
+   "word": "beats",
+   "start": 2.743,
+   "end": 2.882
+  },
+  {
+   "word": "the",
+   "start": 2.951,
+   "end": 3.02
+  },
+  {
+   "word": "help.",
+   "start": 3.089,
+   "end": 3.47
+  },
+  {
+   "word": "Get",
+   "start": 3.86,
+   "end": 3.937
+  },
+  {
+   "word": "it",
+   "start": 4.014,
+   "end": 4.092
+  },
+  {
+   "word": "to",
+   "start": 4.13,
+   "end": 4.169
+  },
+  {
+   "word": "the",
+   "start": 4.246,
+   "end": 4.323
+  },
+  {
+   "word": "corner,",
+   "start": 4.477,
+   "end": 4.748
+  },
+  {
+   "word": "then",
+   "start": 4.863,
+   "end": 5.018
+  },
+  {
+   "word": "feed",
+   "start": 5.095,
+   "end": 5.327
+  },
+  {
+   "word": "Five",
+   "start": 5.404,
+   "end": 5.635
+  },
+  {
+   "word": "on",
+   "start": 5.674,
+   "end": 5.712
+  },
+  {
+   "word": "the",
+   "start": 5.79,
+   "end": 5.867
+  },
+  {
+   "word": "block.",
+   "start": 6.021,
+   "end": 6.33
+  },
+  {
+   "word": "Freeze",
+   "start": 6.58,
+   "end": 6.719
+  },
+  {
+   "word": "it.",
+   "start": 6.765,
+   "end": 7.02
+  },
+  {
+   "word": "See",
+   "start": 7.38,
+   "end": 7.452
+  },
+  {
+   "word": "the",
+   "start": 7.525,
+   "end": 7.597
+  },
+  {
+   "word": "other",
+   "start": 7.67,
+   "end": 7.742
+  },
+  {
+   "word": "low",
+   "start": 7.814,
+   "end": 7.887
+  },
+  {
+   "word": "defender",
+   "start": 7.959,
+   "end": 8.321
+  },
+  {
+   "word": "crossing",
+   "start": 8.43,
+   "end": 8.611
+  },
+  {
+   "word": "the",
+   "start": 8.647,
+   "end": 8.683
+  },
+  {
+   "word": "lane?",
+   "start": 8.792,
+   "end": 9.19
+  },
+  {
+   "word": "Four",
+   "start": 9.47,
+   "end": 9.677
+  },
+  {
+   "word": "waits",
+   "start": 9.746,
+   "end": 9.953
+  },
+  {
+   "word": "until",
+   "start": 10.057,
+   "end": 10.16
+  },
+  {
+   "word": "he",
+   "start": 10.195,
+   "end": 10.23
+  },
+  {
+   "word": "commits.",
+   "start": 10.299,
+   "end": 10.92
+  },
+  {
+   "word": "One",
+   "start": 11.05,
+   "end": 11.13
+  },
+  {
+   "word": "quick",
+   "start": 11.211,
+   "end": 11.291
+  },
+  {
+   "word": "pass",
+   "start": 11.411,
+   "end": 11.532
+  },
+  {
+   "word": "across",
+   "start": 11.612,
+   "end": 11.853
+  },
+  {
+   "word": "the",
+   "start": 11.933,
+   "end": 12.014
+  },
+  {
+   "word": "rim",
+   "start": 12.174,
+   "end": 12.335
+  },
+  {
+   "word": "and",
+   "start": 12.455,
+   "end": 12.576
+  },
+  {
+   "word": "Four",
+   "start": 12.736,
+   "end": 12.897
+  },
+  {
+   "word": "finishes.",
+   "start": 12.977,
+   "end": 13.7
+  }
+ ]
+}
