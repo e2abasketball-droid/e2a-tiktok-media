@@ -511,6 +511,8 @@ def build(spec, verbose=False):
         play['zone'] = {'type': '2-3', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top right', 'X3': 'low left', 'X4': 'low right', 'X5': 'middle'}}
     if spec.get('coverage', {}).get('scheme') == 'zone212':
         play['zone'] = {'type': '2-1-2', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top right', 'X3': 'low right', 'X4': 'low left', 'X5': 'middle'}}
+    if spec.get('coverage', {}).get('scheme') == 'zone131':
+        play['zone'] = {'type': '1-3-1', 'side': 'defence', 'areas': {'X1': 'point', 'X2': 'left wing', 'X3': 'right wing', 'X4': 'baseline', 'X5': 'middle'}}
     return play, R
 
 
