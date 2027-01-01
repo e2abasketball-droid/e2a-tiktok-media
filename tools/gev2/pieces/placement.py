@@ -173,8 +173,16 @@ def candidates(w, h, prefer, aligns):
                 yield float(x), float(y), a
 
 
+def safe_right(e):
+    """opt-in (Zone Busters 17): the edit may keep a wider strip free on the right of the WHOLE picture ("safeRight": 0.15 = 15 % of the width, a brief's
+    Instagram safe zone); without it the format's margins stay as they are"""
+    if e.get('safeRight'):
+        SAFE['x1'] = SAFE['xLow'] = min(SAFE['x1'], W * (1 - float(e['safeRight'])))
+
+
 def place(edit_path, out_path, report_path=None):
     e = json.load(open(edit_path))
+    safe_right(e)
     pic = Picture(edit_path)
     fps = pic.fps
     rep = []

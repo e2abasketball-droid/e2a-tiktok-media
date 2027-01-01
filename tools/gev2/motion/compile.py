@@ -32,6 +32,7 @@ from query import build_queries, changes  # noqa: E402
 from track import load_play  # noqa: E402
 
 FPS = 60
+HOLD_SETTLE = 27      # frames after a catch before a standing holder's stance is held (the stop of a catch on the run: two steps; play flag holdStill)
 CHASE = os.environ.get('GEV2_CHASE', '0') == '1'      # V3 option, off by default (not shown to be better): a beaten defender loads and leans into his sprint (guard.chase_start)
 STRIDE = int(os.environ.get('GEV2_STRIDE', '5'))      # V3: frames of the V3.3 landing that stay after a layup in stride; 0 = 14 frames as after a layup on the spot (both feet stay down, the hips sink)
 PLANT = os.environ.get('GEV2_PLANT', '1') != '0'      # V3 default; GEV2_PLANT=0 = the legs of V2.1
@@ -141,7 +142,14 @@ def compile_play(play, base, lib, only=None, verbose=True):
         for a, b in q.sets:
             aim = next((float(np.arctan2(*(Q[k].root[max(0, c - 8)] - q.root[c])[::-1])) for k, c in struck if a - 20 <= c <= b + 30), None)
             qc, hips, con = BH.hold_screen(rig, q.sc, qc, hips, con, q.root, a, b, q.touched, aim=aim, base=None if aim is None else lambda q_, h_: SC.wide_base(rig, q_, h_, q.sc))
-        if q.sets:
+        stand = []
+        if play.get('holdStill'):                   # opt-in (Zone Busters 17): a ball holder who stands with it for more than a second holds ONE captured stance with both
+            for g, r in q.held:                     # feet down (triple threat) from his stop to just before his pass: the clips' shuffles would be steps with the ball (travel)
+                a, b = int(round(g * FPS)) + HOLD_SETTLE, int(round(r * FPS)) - 12
+                if b - a > FPS:
+                    qc, hips, con = BH.hold_screen(rig, q.sc, qc, hips, con, q.root, a, b, width=0.5)
+                    stand.append((a, b))
+        if q.sets or stand:
             hips = BH.soft_stop(hips)
         # ---- athletic posture: handlers low, screeners wide and low, shot-ready spacers slightly bent
         slow = 1 - smooth01((q.speed - 0.6) / 1.4)
@@ -237,6 +245,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
                 qc, hips, con = BH.pass_body(rig, qc, hips, con, q.sc, int(round(t0 * FPS)), to.root[min(n - 1, int(round(t0 * FPS)) + 24)])
         held = [(int(round(t[0] * FPS)), int(round(t[1] * FPS))) for t in q.held]
         still = [(a + 9, max([b - 6] + [c + SC.HOLD for _, c in struck if a <= c <= b + 6])) for a, b in q.sets]
+        still += [(a + 4, b - 4) for a, b in stand]
         soft = np.zeros((n, 2), int)
         lock = lambda x, y, c=None: footlock(rig, x, y, con if c is None else c, q.sc, widen=np.maximum(np.maximum(np.maximum(sm(scr0), probe), wide), 0.55 * waits), held=held, return_dbg=True, still=still, stride=GD.stride(q, hands_off), soft=soft)      # noqa: E731
         meets = [SC.Meet(rig, qc, hips, q.sc, pid, M2[scr], c) for scr, c in q.hits if scr in M2]          # the screener is finished: the skins of the two meet

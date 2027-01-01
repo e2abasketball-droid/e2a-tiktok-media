@@ -57,6 +57,9 @@ Coverage dictionary (scenario spec, key "coverage"):
                               `seal` man is sealed by that attacker: he sits on the post's baseline side, `seal_gap` m (0.72) from him (`seal_out` 0.55 = how
                               far toward the sideline), follows his turn and contests from behind. `help` man holds his weak-side spot until `at` (the feed) +
                               his reaction + `late` s, then sprints between that attacker and the rim: late by the physics, never by a script
+                              `deny` {'X1': {'at': 'entry.catch', 'ball': 'O4', 'man': 'O1', 'k': 0.7}}: from its own `at`, while `ball` holds it, he stands in the
+                              lane of the return pass, `k` of the way from the ball to `man` (the zone's point denies the pass back out); `until` (mark) = he keeps
+                              that lane (no collapse) until then even when the ball has gone elsewhere (he guards the kick-out)
 """
 import cmath
 import itertools
@@ -916,6 +919,14 @@ class Defence:
         """zone131 opt-in `postup` (Zone Busters 17, Sean Miller mismatch): the high-post shooter holds the middle man, the post seals the baseline runner,
         the weak-side wing comes only on the feed. None = the zone rules go on for this man"""
         pu, c, P = self.cov['postup'], self.c, self.pos[d]
+        dn = pu.get('deny', {}).get(d)
+        if dn and c.t[k] >= dn['at'] - 1e-9 and ((fl is None and own == dn['ball']) or c.t[k] < dn.get('until', -1.0)):   # the point denies the return: in the lane from the ball to `man`
+            if ('deny.' + d) not in self.marks:
+                self.marks['deny.' + d] = c.t[k]
+                self.log.append({'who': d, 'what': 'denies the return to ' + dn['man'], 'stimulus': 'the ball on the wing', 'stim': round(dn['at'], 2), 'delay': round(c.t[k] - dn['at'], 2)})
+            Bq, _ = self.see(dn['ball'], k, d)
+            Mq, VM = self.see(dn['man'], k, d)
+            return Bq + (Mq - Bq) * dn.get('k', 0.7), VM * 0.5, V_RUN, 5.0, 'deny', 0.1
         if c.t[k] < pu.get('at', 0.0) - 1e-9:
             return None
         stay, seal, hl = pu.get('stay', {}), pu.get('seal', {}), pu.get('help', {})

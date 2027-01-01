@@ -22,7 +22,8 @@
     2.13,
     1.16
    ]
-  }
+  },
+  "holdStill": true
  },
  "offence": {
   "O1": {
@@ -42,7 +43,7 @@
   "O3": {
    "at": [
     0.0,
-    6.3
+    6.6
    ],
    "role": "Best shooter, high post: steps to the right elbow"
   },
@@ -105,8 +106,18 @@
      "contest": 1.5
     }
    },
-   "gap": 1.0,
-   "stunt": 0.45
+   "gap": 1.25,
+   "stunt": 0.45,
+   "seal_gap": 0.95,
+   "deny": {
+    "X1": {
+     "at": "entry.catch+0.15",
+     "ball": "O4",
+     "man": "O1",
+     "k": 0.62,
+     "until": "finish.release"
+    }
+   }
   },
   "braking": {
    "closeout": 4.2,
@@ -167,13 +178,18 @@
     [
      -5.35,
      5.55,
-     4.6
+     4.4
+    ],
+    [
+     -5.2,
+     6.55,
+     1.8,
+     "catch"
     ],
     [
      -5.15,
-     6.75,
-     2.6,
-     "catch"
+     6.9,
+     0.9
     ]
    ],
    "pace": 4.8
@@ -233,7 +249,7 @@
    "path": [
     [
      -2.3,
-     6.05
+     6.35
     ]
    ],
    "pace": 2.6
@@ -267,7 +283,7 @@
    "to": "O5",
    "style": "chest",
    "speed": 9.5,
-   "start": 8.0
+   "start": 8.3
   },
   {
    "id": "turn",
@@ -300,7 +316,7 @@
    "who": "O5",
    "do": "layup",
    "start": "turn.rise",
-   "flight": 0.61
+   "flight": 0.51
   }
  ],
  "expect": [
@@ -369,6 +385,11 @@
    "who": "X2",
    "does": "helps on",
    "says": "X2 comes late"
+  },
+  {
+   "who": "X1",
+   "does": "denies the return",
+   "says": "X1 denies the return pass to 1"
   }
  ],
  "key_moments": {

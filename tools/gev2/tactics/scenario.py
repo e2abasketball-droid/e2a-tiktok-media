@@ -328,6 +328,7 @@ def simulate(spec, verbose=False, iters=10):
             pu = dict(cov['postup'])
             pu['at'] = ev(pu.get('at', 0.0), {**marks, **mk}, 99.0)
             pu['help'] = {x: {**h, 'at': ev(h['at'], {**marks, **mk}, 99.0)} for x, h in pu.get('help', {}).items()}
+            pu['deny'] = {x: {**h, 'at': ev(h['at'], {**marks, **mk}, 99.0), **({'until': ev(h['until'], {**marks, **mk}, 99.0)} if 'until' in h else {})} for x, h in pu.get('deny', {}).items()}
             cov['postup'] = pu
         df = D.Defence(ctx, players, cov, {x: v['at'] for x, v in spec['defence'].items() if 'at' in v})
         rec = df.run()
