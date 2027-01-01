@@ -181,8 +181,16 @@ def candidates(w, h, prefer, aligns):
                 yield float(x), float(y), a
 
 
+def ui_right(e):
+    """opt-in (ZB-16): edit key `ui` {"right": 0.15} = the right share of the picture the app's buttons take (the brief keeps 15 % free, the default keeps 6.7 % above and 12 % below)"""
+    r = (e.get('ui') or {}).get('right')
+    if r:
+        SAFE['x1'] = SAFE['xLow'] = min(SAFE['xLow'], W * (1 - r))
+
+
 def place(edit_path, out_path, report_path=None):
     e = json.load(open(edit_path))
+    ui_right(e)
     pic = Picture(edit_path)
     fps = pic.fps
     rep = []
@@ -272,6 +280,7 @@ def place(edit_path, out_path, report_path=None):
 def audit(edit_path, step=1):
     """after placement (or on any edit): every frame, every title box against every protected thing. Returns the conflicts."""
     e = json.load(open(edit_path))
+    ui_right(e)
     pic = Picture(edit_path)
     fps = pic.fps
     out = []

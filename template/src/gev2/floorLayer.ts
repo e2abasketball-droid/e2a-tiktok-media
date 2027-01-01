@@ -252,7 +252,7 @@ registerPainter('route', (g, c, a) => {
 /** pass line from a to b (players, points or 'ball'): {a, b, progress?} */
 registerPainter('pass', (g, c, a) => {
   const p = arg(c, a.a), q = arg(c, a.b);
-  path(g, [p, q], a.progress ?? smooth(0, a.draw ?? 0.35, c.since), {color: a.color ?? c.pal.pass, width: a.width ?? 0.07, dash: a.dash ?? [0.26, 0.2], dashOffset: -c.t * 1.6});
+  path(g, [p, q], a.progress ?? smooth(0, a.draw ?? 0.35, c.since), {color: a.color ?? c.pal.pass, width: a.width ?? 0.07, dash: a.dash ?? [0.26, 0.2], dashOffset: -c.t * 1.6, arrow: a.arrow}); // opt-in (ZB-16) arrow: false = a link of a zone shape, no head
 });
 /** lane: {a, b, w0, w1} */
 registerPainter('corridor', (g, c, a) => corridor(g, arg(c, a.a), arg(c, a.b), a.w0 ?? 0.5, a.w1 ?? 1.4, {color: a.color ?? c.pal.attack, fill: a.fill}));
