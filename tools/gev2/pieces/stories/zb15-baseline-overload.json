@@ -1,0 +1,212 @@
+{
+  "id": "E2A_ZB_15_BASELINE_OVERLOAD",
+  "comp": "E2A-ZB-15-Baseline-Overload",
+  "about": "Zone Busters 15, BASELINE OVERLOAD vs the 1-3-1 (owner brief 1 Jan 2027, E2A_Zone_Busters.html prompt 15). Format tools/gev2/pieces/baselineoverload.py, play gev2-zb15 (scenario tools/gev2/tactics/scenarios/zb15/gev2-zb15.json), one Nathaniel take (template/public/zb15/take-nathaniel.mp3, never regenerated), words = REAL Scribe speech-to-text.",
+  "play": "gev2-zb15",
+  "words": "zb15-baseline-overload.words.json",
+  "script": "template/tactical/episodes/zb15/script.json",
+  "kits": {
+    "O": "white",
+    "X": "navy"
+  },
+  "numbers": {
+    "O1": "1",
+    "O2": "2",
+    "O3": "3",
+    "O4": "4",
+    "O5": "5",
+    "X1": "X1",
+    "X2": "X2",
+    "X3": "X3",
+    "X4": "X4",
+    "X5": "X5"
+  },
+  "cut": {
+    "hook": 0,
+    "formation": 48,
+    "build": 126,
+    "read": 288,
+    "finish": 348,
+    "replay": 477,
+    "ask": 603,
+    "last": 681
+  },
+  "cams": {
+    "hook": {
+      "yaw": [
+        3,
+        6
+      ],
+      "pitch": [
+        48,
+        51
+      ],
+      "fov": 30,
+      "safe": [
+        0.06,
+        0.17,
+        0.235,
+        0.29
+      ],
+      "rest": 0.75
+    },
+    "formation": [
+      0,
+      38,
+      30
+    ],
+    "build": [
+      4,
+      50,
+      30
+    ],
+    "read": [
+      4,
+      56,
+      30
+    ],
+    "finish": [
+      3,
+      50,
+      30
+    ],
+    "replay": {
+      "yaw": [
+        3,
+        4
+      ],
+      "pitch": [
+        24,
+        20
+      ],
+      "fov": 32,
+      "safe": [
+        0.07,
+        0.17,
+        0.22,
+        0.29
+      ],
+      "rest": 0.2
+    }
+  },
+  "hook": {
+    "to": 4.8
+  },
+  "zone_lines": [
+    [
+      "X1",
+      "X5"
+    ],
+    [
+      "X2",
+      "X5"
+    ],
+    [
+      "X5",
+      "X3"
+    ],
+    [
+      "X5",
+      "X4"
+    ]
+  ],
+  "zone_word": {
+    "at": [
+      3.6,
+      2.5
+    ],
+    "text": "1-3-1",
+    "size": 0.6
+  },
+  "replay": {
+    "from": 4.0,
+    "slow": 0.42,
+    "hold": 0.8,
+    "numbers_at": 0.25,
+    "label": true
+  },
+  "ask_speed": 0.3,
+  "titles": {
+    "targets": [
+      "*THREE* TARGETS"
+    ],
+    "defenders": [
+      "*TWO* DEFENDERS"
+    ],
+    "find": [
+      "FIND *TWO*"
+    ],
+    "ask": [
+      "WHICH TARGET",
+      "WOULD YOU *TAKE AWAY?*"
+    ]
+  },
+  "end": {
+    "mark_after": 0.4,
+    "mark_args": {
+      "w": 0.13,
+      "y": 0.765
+    }
+  },
+  "sound": {
+    "track": "music/cinematic/cine-09.mp3",
+    "under": 18.5
+  },
+  "subs": [
+    [
+      "Two",
+      "watching",
+      "Two defenders are watching"
+    ],
+    [
+      "the",
+      "player.",
+      "the same post player."
+    ],
+    [
+      "Who's",
+      "corner?",
+      "Who's got the corner?"
+    ],
+    [
+      "Four",
+      "wing,",
+      "Four catches on the wing."
+    ],
+    [
+      "three",
+      "high,",
+      "Three flashes high,"
+    ],
+    [
+      "five",
+      "low,",
+      "Five seals low,"
+    ],
+    [
+      "and",
+      "baseline.",
+      "and Two races\nalong the baseline."
+    ],
+    [
+      "Both",
+      "five.",
+      "Both defenders\ncollapse on Five."
+    ],
+    [
+      "Four",
+      "early",
+      "Four sees it early"
+    ],
+    [
+      "and",
+      "straight",
+      "and fires straight"
+    ],
+    [
+      "to",
+      "three",
+      "to the corner for three."
+    ]
+  ]
+}

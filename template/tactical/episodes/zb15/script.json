@@ -1,0 +1,31 @@
+{
+ "episode": "E2A_ZB_15_BASELINE_OVERLOAD",
+ "flow": "continuous",
+ "source": "exact English voiceover of the owner's brief E2A_ZB_15_Baseline_Overload.txt (E2A Zone Busters, 1 Jan 2027): energetic start, 165-180 wpm, emphasis on the read, numbers read as words",
+ "lines": [
+  [
+   "tag:urgent, intriguing, energetic coach",
+   "Two defenders are watching the same post player."
+  ],
+  [
+   "tag:quick question, suspense",
+   "Who's got the corner?"
+  ],
+  [
+   "tag:fast, direct",
+   "Four catches on the wing."
+  ],
+  [
+   "tag:rising intensity, quick",
+   "Three flashes high, Five seals low, and Two races along the baseline."
+  ],
+  [
+   "tag:emphatic, the read",
+   "Both defenders collapse on Five."
+  ],
+  [
+   "tag!emphatic, energetic read, fast payoff",
+   "Four sees it early and fires straight to the corner for three."
+  ]
+ ]
+}

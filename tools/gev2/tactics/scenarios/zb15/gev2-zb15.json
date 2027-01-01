@@ -5,7 +5,7 @@
  "teaches": "Against a 1-3-1 the baseline runner has the whole baseline to himself. Put three targets around him on the ball side (a flash to the elbow, a post seal at the block, a cutter along the baseline behind the post) and two defenders end up watching the same post player. The wing reads the baseline runner: if he stays on the post, the corner is open before the weak wing can cross; if he goes out, the middle man is alone on the post and the elbow is open.",
  "target": "Three targets, two defenders: find the corner",
  "source": "Owner brief E2A_ZB_15 (Zone Busters HTML, 1 Jan 2027), after Breakthrough Basketball 'Miller attack vs 1-3-1' (initial pass to the wing) and '131slide'. The site was not reachable from the build environment: built from the brief's sequence, not live-verified.",
- "duration": 7.4,
+ "duration": 8.0,
  "ball": "O1",
  "live": false,
  "hands": {
@@ -81,7 +81,7 @@
    "collapse": {
     "X5": {
      "on": "O5",
-     "at": "seal.end-0.15"
+     "at": "seal.end-0.25"
     }
    },
    "cross": {
@@ -183,7 +183,7 @@
    "id": "seal",
    "who": "O5",
    "do": "jog",
-   "start": "entry.release+0.2",
+   "start": "entry.catch+0.45",
    "path": [
     [
      -3.75,
