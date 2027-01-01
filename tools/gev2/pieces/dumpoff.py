@@ -174,14 +174,17 @@ class Reel(V1.Reel):
         lab = self.S.get('replay_label', 1.0)                                                                           # REPLAY stands until here
         left = cc(M['step.start'])                                                                                      # Four leaves
         o4 = self.pos('O4', M['step.start'])
+        # the other read: ONE dashed line, in the air (fx passArc = an option pass over the top, from the ball in Five's hands to One's hands, thin drop line at One).
+        # On the floor the 5 -> 1 line ran through X1 and past X2 as the replay camera sees them (a standing body covers ~0.95 m of floor toward the basket: 0.02 / 0.19 m),
+        # and a bow only traded one defender for the other. lock 99: an option that is not taken fades to 22 % once `lock` has passed; this one stays white all its life.
+        alt = {'fx': 'passArc', 'args': {'from': 'O5', 'to': 'O1', 'taken': False, 'lock': 99}, 'clip': [round(dec0 + 0.05, 3), round(dec1, 3)], 'in': 0.15, 'out': 0.25, 'beat': 'alt'}
         fl = [dict(self.ring(['X4'], 'helper', 0.05, min(d, cc(b.make) + 0.2), 0.3, 0.3), beat='x4'),
               {'painter': 'floorWord', 'args': {'at': [round(o4[0] + 1.35, 2), round(o4[1] - 0.75, 2)], 'text': 'WAIT', 'size': 0.5}, 'clip': [round(lab + 0.02, 3), round(left + 0.05, 3)], 'in': 0.2, 'out': 0.2, 'beat': 'o4'},
-              dict(self.line('O5', 'O1', dec0 + 0.05, dec1, WHITE, 0.04, DASH, 0.35), beat='alt'),
               dict(self.ring(['O1'], 'open', dec0 + 0.15, dec1, 0.3, 0.2), beat='alt'),
               {'painter': 'ghostRoute', 'args': {'id': 'X1', 'from': play_at(self.Kd['replay'], dec0), 'to': 6.4, 'color': ICE, 'k': 0.6}, 'clip': [round(dec0, 3), round(dec1, 3)], 'in': 0.3, 'out': 0.2, 'beat': 'alt'}]
         self.add('replay', K, T.moves(self.TOP, [], d, push=0.002), 'tacticalV21', 'aerial',
                  'the replay from higher up, same side: X4 followed; Four waits until X4 is turned to Five; the decision frame stops: if X1 drops early, One is open on the left (one dashed line); '
-                 'then pass and finish at half speed', [{'ids': ['O5', 'X4', 'O4', 'X1'], 't0': K[0][1], 't1': K[-1][1]}], floor=fl,
+                 'then pass and finish at half speed', [{'ids': ['O5', 'X4', 'O4', 'X1'], 't0': K[0][1], 't1': K[-1][1]}], floor=fl, fx=[alt],
                  calm=[self.calm(['O5', 'X4', 'O4', 'X1', 'O1'], 0.0, d + 0.3, 0.45)], look='tactical', allow=['line', 'angle', 'flight', 'replay', 'speed', 'contact'],
                  again='the replay of the read, marked REPLAY')
 
