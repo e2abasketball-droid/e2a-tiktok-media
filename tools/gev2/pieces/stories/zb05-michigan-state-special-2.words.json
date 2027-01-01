@@ -1,0 +1,250 @@
+{
+ "source": "ElevenLabs Scribe (real STT) of the ONE Nathaniel take of ZB-05 (flow ub9kcsAKDV9COKbu1i0r, TTS generation 3RCtqVulCAcRqXCuNJsn, 316 cr; Scribe generation FymYU3kngLhrPEsEKAis, 76 cr). Word times match the waveform pauses (silencedetect -38 dB). The film starts at 0 s of the take (first word 0.10 s).",
+ "words": [
+  {
+   "word": "Lose",
+   "start": 0.1,
+   "end": 0.32
+  },
+  {
+   "word": "track",
+   "start": 0.4,
+   "end": 0.58
+  },
+  {
+   "word": "of",
+   "start": 0.62,
+   "end": 0.68
+  },
+  {
+   "word": "the",
+   "start": 0.72,
+   "end": 0.82
+  },
+  {
+   "word": "point",
+   "start": 0.86,
+   "end": 1.04
+  },
+  {
+   "word": "guard",
+   "start": 1.1,
+   "end": 1.28
+  },
+  {
+   "word": "for",
+   "start": 1.34,
+   "end": 1.42
+  },
+  {
+   "word": "a",
+   "start": 1.46,
+   "end": 1.54
+  },
+  {
+   "word": "second",
+   "start": 1.66,
+   "end": 2.04
+  },
+  {
+   "word": "and",
+   "start": 2.1,
+   "end": 2.18
+  },
+  {
+   "word": "it's",
+   "start": 2.22,
+   "end": 2.42
+  },
+  {
+   "word": "three",
+   "start": 2.5,
+   "end": 2.74
+  },
+  {
+   "word": "points.",
+   "start": 2.88,
+   "end": 3.28
+  },
+  {
+   "word": "One",
+   "start": 3.82,
+   "end": 3.96
+  },
+  {
+   "word": "gives",
+   "start": 4.04,
+   "end": 4.22
+  },
+  {
+   "word": "it",
+   "start": 4.26,
+   "end": 4.34
+  },
+  {
+   "word": "up",
+   "start": 4.4,
+   "end": 4.52
+  },
+  {
+   "word": "and",
+   "start": 4.58,
+   "end": 4.7
+  },
+  {
+   "word": "cuts",
+   "start": 4.74,
+   "end": 4.94
+  },
+  {
+   "word": "right",
+   "start": 5.14,
+   "end": 5.32
+  },
+  {
+   "word": "through",
+   "start": 5.36,
+   "end": 5.54
+  },
+  {
+   "word": "the",
+   "start": 5.58,
+   "end": 5.66
+  },
+  {
+   "word": "zone.",
+   "start": 5.74,
+   "end": 6.04
+  },
+  {
+   "word": "Four",
+   "start": 6.4,
+   "end": 6.6
+  },
+  {
+   "word": "replaces",
+   "start": 6.66,
+   "end": 7.1
+  },
+  {
+   "word": "him",
+   "start": 7.12,
+   "end": 7.22
+  },
+  {
+   "word": "at",
+   "start": 7.26,
+   "end": 7.32
+  },
+  {
+   "word": "the",
+   "start": 7.36,
+   "end": 7.44
+  },
+  {
+   "word": "top.",
+   "start": 7.5,
+   "end": 7.76
+  },
+  {
+   "word": "Watch",
+   "start": 8.0,
+   "end": 8.18
+  },
+  {
+   "word": "five",
+   "start": 8.28,
+   "end": 8.52
+  },
+  {
+   "word": "on",
+   "start": 8.54,
+   "end": 8.62
+  },
+  {
+   "word": "the",
+   "start": 8.64,
+   "end": 8.7
+  },
+  {
+   "word": "weak",
+   "start": 8.74,
+   "end": 8.9
+  },
+  {
+   "word": "side.",
+   "start": 8.98,
+   "end": 9.26
+  },
+  {
+   "word": "That",
+   "start": 9.5,
+   "end": 9.64
+  },
+  {
+   "word": "screen",
+   "start": 9.74,
+   "end": 10.04
+  },
+  {
+   "word": "buys",
+   "start": 10.1,
+   "end": 10.32
+  },
+  {
+   "word": "one",
+   "start": 10.4,
+   "end": 10.62
+  },
+  {
+   "word": "just",
+   "start": 10.72,
+   "end": 10.94
+  },
+  {
+   "word": "enough",
+   "start": 10.98,
+   "end": 11.2
+  },
+  {
+   "word": "time",
+   "start": 11.24,
+   "end": 11.44
+  },
+  {
+   "word": "to",
+   "start": 11.5,
+   "end": 11.56
+  },
+  {
+   "word": "get",
+   "start": 11.6,
+   "end": 11.72
+  },
+  {
+   "word": "to",
+   "start": 11.76,
+   "end": 11.82
+  },
+  {
+   "word": "the",
+   "start": 11.86,
+   "end": 11.92
+  },
+  {
+   "word": "corner.",
+   "start": 11.98,
+   "end": 12.3
+  },
+  {
+   "word": "Catch,",
+   "start": 12.56,
+   "end": 12.86
+  },
+  {
+   "word": "shoot",
+   "start": 13.24,
+   "end": 13.58
+  }
+ ]
+}

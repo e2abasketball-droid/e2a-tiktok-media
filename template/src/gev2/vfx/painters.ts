@@ -465,3 +465,24 @@ registerPainter('decisionTree', (g, c, a) => {
 registerPainter('floorWord', (g, c, a) => { const p = pt(c, a.at); floorWord(g, c, a.text, p[0] + (a.dx ?? 0), p[1] + (a.dy ?? 0), a.size ?? 0.42, a.color ?? c.pal[(a.role ?? 'ink') as Role], a.yaw ?? c.yaw, c.ink); });
 /** soft light pool or shade around points: {at: [..], r?, role?} */
 registerPainter('glow', (g, c, a) => { for (const q of (a.at ?? [a.id]) as any[]) { const p = pt(c, q); pool(g, p[0], p[1], a.r ?? 1.4, col(c, a, 'space'), a.a ?? 0.35); } });
+
+// ---------------------------------------------------------------- opt-in for E2A_ZB_05 (Michigan State Special 2 vs 2-3); no other piece names them
+/** {ids, color?, fill?, width?, draw?}: the shape of a zone drawn through its defenders where they stand now (live), ids in order round the shape (a 2-3 = [X1, X2, X4, X5, X3]).
+ *  Faint, in defence colour: it names the defence and steps back */
+registerPainter('zoneShell', (g, c, a) => {
+  const P = (a.ids as string[]).map((id) => c.foot(id)), color = col(c, a, 'defence'), on = easeOut(c.since / (a.draw ?? 0.5)), A = g.globalAlpha, f = a.fill ?? 0.1;
+  if (P.length < 3) return;
+  const m = centre(P), Q = P.map((p) => lerp2(m, p, 0.6 + 0.4 * on));
+  g.globalAlpha = A * on;
+  wash(g, edges(Q), color, m, Q[0], f, f * 1.6, c.ink);
+  beam(g, edges(Q), {color, w: a.width ?? 0.03, a: 0.7, glow: 0.3}, c.ink);
+  g.globalAlpha = A;
+});
+/** {a, b, bend?, color?, k?, draw?}: ONE pass that is not made (the other option of a read): the house pass line, dashes and head in the hands, bowed round the defender who
+ *  stands near its lane; bend = share of the length, + bows to the left of a -> b */
+registerPainter('passOption', (g, c, a) => {
+  const p = pt(c, a.a), q = pt(c, a.b);
+  if (dist(p, q) < 1.2) return;
+  const b = bow(p, q, a.bend ?? 0.12), pts = cut(b, 0.6, Math.max(0.9, lengthOf(b) - 0.62));
+  way(g, c, 'pass', pts, easeOut(c.since / (a.draw ?? 0.35)), {color: col(c, a, 'attack'), k: a.k ?? 1});
+});

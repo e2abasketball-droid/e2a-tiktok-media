@@ -1,0 +1,185 @@
+{
+ "id": "E2A-ZB-05-Michigan-State-Special-2",
+ "about": "E2A ZONE BUSTERS 05, MICHIGAN STATE SPECIAL 2 vs 2-3 (owner brief 1 Jan 2027, prompt E2A_ZB_05_Michigan_State_Special_2.txt). Play gev2-msu2 (1-3-1 set vs 2-3: 1 gives it up to 2 and cuts through the zone to the left baseline, X5 shadows him to the rim, 4 replaces at the top and gets the reversal, 5 sets a blind screen on X3, 1 to the left corner beyond the arc, 4 skips, 1 shoots three; X3 closes out late). One Nathaniel take (316 cr), Graphics Engine V3, format msu2.py.",
+ "words": "zb05-michigan-state-special-2.words.json",
+ "play": "gev2-msu2",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "numbers": {
+  "O1": "1",
+  "O2": "2",
+  "O3": "3",
+  "O4": "4",
+  "O5": "5",
+  "X1": "X1",
+  "X2": "X2",
+  "X3": "X3",
+  "X4": "X4",
+  "X5": "X5"
+ },
+ "cut": {
+  "hookA": 0,
+  "hookB": 24,
+  "setup": 48,
+  "screen": 237,
+  "finish": 347,
+  "replay": 443,
+  "close": 568,
+  "last": 676
+ },
+ "hookA_from": 3.0,
+ "hookB_from": 7.55,
+ "setup_hold": 0.45,
+ "screen_freeze": 7.47,
+ "replay_from": 6.3,
+ "replay_hold": 0.6,
+ "replay_decision": 8.52,
+ "replay_freeze": 0.9,
+ "cams": {
+  "main": [
+   -4,
+   50,
+   30
+  ],
+  "screen": [
+   -12,
+   46,
+   30
+  ],
+  "finish": {
+   "yaw": [
+    -24,
+    -28
+   ],
+   "pitch": [
+    56,
+    58
+   ],
+   "fov": 32
+  },
+  "replay": {
+   "yaw": [
+    -10,
+    -8
+   ],
+   "pitch": [
+    42,
+    44
+   ],
+   "fov": 32
+  },
+  "hookA": {
+   "yaw": [
+    -16,
+    -10
+   ],
+   "pitch": [
+    70,
+    72
+   ],
+   "fov": 34
+  },
+  "hookB": [
+   -18,
+   64,
+   34
+  ],
+  "close": [
+   -6,
+   54,
+   34
+  ]
+ },
+ "titles": {
+  "give": [
+   "*GIVE* IT UP"
+  ],
+  "replace": [
+   "*REPLACE*"
+  ],
+  "corner": [
+   "CORNER *THREE*"
+  ],
+  "question": [
+   "DID YOU FOLLOW",
+   "THE BALL OR THE *GUARD*?"
+  ]
+ },
+ "sound": {
+  "track": "music/cinematic/cine-03.mp3",
+  "under": 18.5,
+  "presence": [
+   0,
+   4,
+   5
+  ],
+  "duck": 9.0,
+  "drop": [
+   "skip"
+  ]
+ },
+ "end": {
+  "mark": null,
+  "why": "no end logo: the question needs the free top of the close and the loop lands on the first picture; the 2026 logo stands on the floor and the banners of the arena"
+ },
+ "script": "template/tactical/episodes/zb05/script.json",
+ "subs": [
+  [
+   "Lose",
+   "second",
+   "Lose track of the point guard\nfor a second"
+  ],
+  [
+   "and",
+   "points.",
+   "and it's three points."
+  ],
+  [
+   "One",
+   "up",
+   "One gives it up"
+  ],
+  [
+   "and",
+   "zone.",
+   "and cuts right\nthrough the zone."
+  ],
+  [
+   "Four",
+   "top.",
+   "Four replaces him\nat the top."
+  ],
+  [
+   "Watch",
+   "side.",
+   "Watch Five on the weak side."
+  ],
+  [
+   "That",
+   "time",
+   "That screen buys One\njust enough time"
+  ],
+  [
+   "to",
+   "corner.",
+   "to get to the corner."
+  ],
+  [
+   "Catch,",
+   "shoot",
+   "Catch. Shoot."
+  ]
+ ],
+ "hookB_rim": false,
+ "close_move": 1.1,
+ "question_for": 2.6,
+ "hookB_ids": [
+  "O1",
+  "X3"
+ ],
+ "hookB_ball": [
+  0.8
+ ]
+}
