@@ -170,7 +170,8 @@
    "who": "O3",
    "do": "fake",
    "start": "corner.catch+0.8",
-   "dur": 0.42
+   "dur": 0.42,
+   "hold": "corner.catch+0.02"
   },
   {
    "id": "drop",

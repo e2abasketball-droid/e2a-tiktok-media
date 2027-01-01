@@ -145,6 +145,8 @@ def offence(spec, marks, spots, notes):
             m.t = max(m.t, t1)
             mk[nm + '.start'], mk[nm + '.end'] = t0, t1
             mk.setdefault('_fakes', []).append((who, t0, t1))
+            if 'hold' in a:                                             # opt-in: his feet stay down from this mark (default: 0.3 s before his first fake)
+                mk.setdefault('_hold', {})[who] = round(ev(a['hold'], {**marks, **mk}, g), 3)
             continue
         if do == 'target':                                              # opt-in (ZB-09): a post man shows his hands as a target (V3.3 'crash' stance = hands up at head height), feet where they are
             t0 = round(ev(a['start'], {**marks, **mk}, g), 3)
@@ -546,7 +548,8 @@ def build(spec, verbose=False):
             f0 = min(t0 for w, t0, _ in fakes if w == who)
             end = min((e['t0'] for e in play['ball'] if e['type'] in ('pass', 'shot', 'layup') and e.get('from', e.get('player')) == who and e['t0'] > f0), default=None)
             if end is not None:
-                play.setdefault('holdStill', {})[who] = [[round(f0 - 0.3, 3), round(end - 0.04, 3)]]
+                h0 = R['marks'].get('_hold', {}).get(who, round(f0 - 0.3, 3))
+                play.setdefault('holdStill', {})[who] = [[h0, round(end - 0.04, 3)]]
     if 'shotClock' in spec:                                           # seconds on the shot clock at t = 0 of the play (the scene shows ceil(shotClock - t))
         play['shotClock'] = spec['shotClock']
     if spec.get('coverage', {}).get('scheme') == 'zone23':

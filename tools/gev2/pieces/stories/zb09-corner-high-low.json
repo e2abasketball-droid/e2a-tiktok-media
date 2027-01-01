@@ -1,0 +1,157 @@
+{
+ "id": "E2A-ZB-09-Corner-High-Low",
+ "about": "E2A Zone Busters 09, Corner High-Low vs 3-2 (owner brief 1 Jan 2027, prompt E2A_ZB_09_Corner_High-Low). Play gev2-zb09 (opt-in zone32 coverage: X5 runs out to the corner and bites on two shot fakes, X2 rotates late), one Nathaniel take (283 cr, never regenerated), Graphics Engine V3, format tools/gev2/pieces/zb09.py.",
+ "words": "zb09-corner-high-low.words.json",
+ "play": "gev2-zb09",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "safe": {
+  "right": 0.15,
+  "rightLow": 0.15
+ },
+ "read_stop": 0.3,
+ "read_go": 0.2,
+ "fake_top": 0.21,
+ "free_floor": [
+  -2.75,
+  2.45
+ ],
+ "after_make": 0.08,
+ "replay_speed": 0.5,
+ "replay_hold": 0.8,
+ "question_s": 2.45,
+ "shot_line_m": 2.2,
+ "zone_alpha": 0.9,
+ "cut": {
+  "hook": 0,
+  "formation": 48,
+  "read": 120,
+  "finish": 355,
+  "replay": 417,
+  "last": 676
+ },
+ "cams": {
+  "hook": {
+   "yaw": [
+    6,
+    3
+   ],
+   "pitch": [
+    54,
+    56
+   ],
+   "fov": 30
+  },
+  "formation": [
+   0,
+   50,
+   30
+  ],
+  "read": [
+   3,
+   50,
+   30
+  ],
+  "finish": {
+   "yaw": [
+    8,
+    5
+   ],
+   "pitch": [
+    60,
+    61
+   ],
+   "fov": 30
+  },
+  "replay": [
+   3,
+   30,
+   30
+  ]
+ },
+ "titles": {
+  "fake": [
+   "*SHOT* FAKE"
+  ],
+  "drop": [
+   "*DROP* BEHIND"
+  ],
+  "feed": [
+   "FEED *THE POST*"
+  ],
+  "question": [
+   "*SHOOT IT* OR",
+   "*BOUNCE IT INSIDE?*"
+  ],
+  "question_short": [
+   "*SHOOT IT* OR",
+   "*BOUNCE IT INSIDE?*"
+  ],
+  "replay": "REPLAY · CORNER ENTRY"
+ },
+ "sound": {
+  "track": "music/cinematic/cine-06.mp3",
+  "under": 18.0,
+  "presence": [
+   0,
+   4
+  ]
+ },
+ "end": {
+  "mark_after": 0.35,
+  "mark_args": {
+   "w": 0.15,
+   "y": 0.765
+  }
+ },
+ "script": "template/tactical/episodes/zb09/script.json",
+ "numbers": {
+  "O1": 1,
+  "O2": 2,
+  "O3": 3,
+  "O4": 4,
+  "O5": 5,
+  "X1": 11,
+  "X2": 12,
+  "X3": 13,
+  "X4": 14,
+  "X5": 15
+ },
+ "subs": [
+  [
+   "This",
+   "layup.",
+   "This shot fake\ngets your center a layup."
+  ],
+  [
+   "Send",
+   "three-two.",
+   "Send the ball to the corner\nagainst a 3-2."
+  ],
+  [
+   "Watch",
+   "contest.",
+   "Watch the low defender\nrun out to contest."
+  ],
+  [
+   "Five",
+   "hand.",
+   "5 drops behind him\nand shows a hand."
+  ],
+  [
+   "Three",
+   "inside.",
+   "3 sells the shot,\nthen bounces it inside."
+  ],
+  [
+   "The",
+   "late.",
+   "The help arrives\none step late."
+  ]
+ ],
+ "finish_ease": 0.3,
+ "zone_w": 0.075,
+ "zone_fade": 0.5
+}
