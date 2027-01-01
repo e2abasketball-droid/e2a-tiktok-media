@@ -4,16 +4,19 @@
     python3 tools/gev2/pieces/msu2.py tools/gev2/pieces/stories/zb05-michigan-state-special-2.json --anim DIR --out edit.json [--srt subs.srt] [--mix mix.wav] [--clean]
     python3 tools/gev2/pieces/msu2.py <story> --anim DIR --check
 
-One play (tools/gev2/tactics/scenarios/zb05/gev2-msu2.json), one Nathaniel take (the film starts at 0 s of the take), Graphics Engine V3. The montage of the brief:
+One play (tools/gev2/tactics/scenarios/zb05/gev2-msu2.json), one Nathaniel take (the film starts at 0 s of the take named by the story's `words`), Graphics Engine V3.
+The montage of the brief (times of the 178.8 wpm take, story zb05-michigan-state-special-2.json; the table `cut` decides them):
   hookA   0-0.8 s   the point guard cuts into the paint and disappears among the zone (low, cinematic, no title)
   hookB   0.8-1.6   he reappears off the blind screen in the corner, the skip in the air: cut before the catch (the outcome is kept for later)
-  setup   1.6-7.9   elevated picture of the formation, a faint 2-3 shell that fades at the first pass; ONE forward play clock from here to the basket:
-                    the pass on "gives", GIVE IT UP, his cut drawn as a continuous arrow, 4 replaces him at the top on "replaces" (REPLACE, his arrow)
-  screen  7.9-11.6  the weak side: Five on "five", the blind screen hits X3 on "screen" (a bar), the picture pauses on X3's decision with the free floor of the corner lit
-  finish  11.6-14.8 natural speed: the skip on "corner.", the catch on "Catch", the shot on "shoot", the net (CORNER THREE)
-  replay  14.8-18.9 the decisive seconds again from higher, same side, marked REPLAY: 1 and 4 have swapped places (both ways drawn), X3 followed (his run and the metres
+  setup   1.6-9.6   elevated picture of the formation, a faint 2-3 shell that fades at the first pass; ONE forward play clock from here to the basket (clock()):
+                    the pass on "gives", GIVE IT UP, his cut drawn as a continuous arrow, 4 replaces him and catches at the top on "top" (REPLACE, his arrow)
+  screen  9.6-14.3  the weak side: Five on "five", the blind screen hits X3 on "screen" (a bar), the picture pauses on X3's decision with the free floor of the corner lit
+  finish  14.3-17.5 natural speed: the skip on "corner.", the catch on "Catch", the shot on "shoot", the net (CORNER THREE)
+  replay  17.5-21.7 the decisive seconds again from higher, same side, marked REPLAY: 1 and 4 have swapped places (both ways drawn), X3 followed (his run and the metres
                     still missing), a pause on the decision frame with ONE short dashed line for the other read, the pass inside to 5 if X3 closes out
-  close   18.9-22.1 "DID YOU FOLLOW THE BALL OR THE GUARD?" on the screen (not voiced), the pass to 2 and the cut again, the camera lands on the first picture: the reel loops
+  close   21.7-25.3 "DID YOU FOLLOW THE BALL OR THE GUARD?" on the screen (not voiced), the pass to 2 and the cut again, the camera lands on the first picture: the reel loops
+SPEED   passes and the shot always at real speed; between the passes the running of the play is slowed evenly (story `run`: None = the one speed that puts the catch of 4
+        on "top" and the screen on "screen"; 0.82 with this take), a still formation first (`setup_hold`), a short slow impact (`impact_speed`) and the pause on X3.
 RULES   gold = the attacker who matters, ice = defence, no red (nobody makes an error here: the play beats the zone); continuous arrow = a cut, dashes = a pass, bar = a screen;
         graphics anchored to the court and gone when the action is done; never more than two graphics at once (titles count); titles placed by placement.py.
 """
@@ -98,6 +101,52 @@ class Reel(V1.Reel):
             raise ValueError(f'{k}: play second {p} is not in the shot ({ys[0]}-{ys[-1]})')
         return self.t(k) + clip_at(K, p)
 
+    def clock(self):
+        """ONE forward play clock, film seconds -> play seconds, from the first picture of the setup to the pause on X3 (setup + screen).
+        The passes are seen at real speed (1x from a frame before the release to a frame after the catch); the running between them is slowed evenly so that 4 catches
+        at the top on "top" and the screen hits X3 on "screen" (the take reads at the brief's 165-180 wpm: at real speed the play would run ahead of it). The formation
+        stands still first (`setup_hold`), the hit on X3 runs at `impact_speed` into the decision frame, then the picture pauses until the finish"""
+        if getattr(self, '_clock', None):
+            return self._clock
+        S, M, e = self.S, self.M, 1 / FPS
+        up = lambda x: math.ceil(round(x * FPS, 6)) / FPS
+        t0 = self.t('setup')
+        g0 = fr(self.say('gives') + 0.05)                                   # the ball leaves the hands on "gives"
+        g1 = g0 + up(M['give.catch'] - M['give.release'] + e)               # real speed until a frame after the catch
+        y1 = M['give.release'] + (g1 - g0)
+        y2 = M['reverse.release'] - e
+        rr = up(M['reverse.catch'] - y2 + e)                                # the reversal at real speed, a frame before the release to a frame after the catch
+        hit = fr(self.say('screen') + S.get('pin_at', 0.15))                # the screen hits X3 on "screen"
+        run = S.get('run') or ((y2 - y1) + (M['contact.pin'] - (y2 + rr))) / (hit - g1 - rr)
+        r0 = fr(g1 + (y2 - y1) / run)
+        if S.get('run'):                                                    # a written speed: the hit lands where it lands
+            hit = fr(r0 + rr + (M['contact.pin'] - (y2 + rr)) / run)
+        fz = fr(hit + (S['screen_freeze'] - M['contact.pin']) / S.get('impact_speed', run))
+        G = [(t0, 0.0), (t0 + fr(S['setup_hold']), 0.003), (g0, M['give.release']), (g1, y1), (r0, y2), (r0 + rr, y2 + rr), (hit, M['contact.pin']),
+             (fz, S['screen_freeze']), (self.t('finish'), S['screen_freeze'] + 0.0035)]
+        assert all(q[0] > p[0] + 1e-6 and q[1] > p[1] for p, q in zip(G, G[1:])), f'clock: keys out of order {G}'
+        self._clock = G
+        return G
+
+    def sliced(self, k):
+        """the keys of the clock seen in shot k, in clip seconds (both ends read on the clock: no jump over a cut)"""
+        G, a = self.clock(), self.t(k)
+        z = a + self.d(k)
+
+        def at(x):
+            for (x0, y0), (x1, y1) in zip(G, G[1:]):
+                if x0 - 1e-9 <= x <= x1 + 1e-9:
+                    return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+            raise ValueError(f'{k}: film second {x} is not on the clock')
+        return [(0.0, at(a))] + [(x - a, y) for x, y in G if a + 1e-6 < x < z - 1e-6] + [(z - a, at(z))]
+
+    def speeds(self):
+        """what the clock does, for the report: seconds of stills, speeds of the running"""
+        G = self.clock()
+        v = lambda i: round((G[i + 1][1] - G[i][1]) / (G[i + 1][0] - G[i][0]), 3)
+        return {'formation_still_s': round(G[1][0] - G[0][0], 3), 'before_the_pass': v(1), 'give_pass': v(2), 'run_cut_replace': v(3), 'reversal': v(4), 'run_screen': v(5),
+                'impact': v(6), 'pause_on_X3_s': round(G[8][0] - G[7][0], 3)}
+
     def route(self, pid, t0, t1, a, z, full=False, beat=None, i=0.3, o=0.25):
         r = {'painter': 'route', 'args': {'id': pid, 'from': round(t0, 3), 'to': round(t1, 3), 'color': GOLD, **({'full': True} if full else {})}, 'clip': [round(a, 3), round(z, 3)], 'in': i, 'out': o}
         if beat:
@@ -134,8 +183,7 @@ class Reel(V1.Reel):
     def setup(self):
         b, d, t0, M = self.b, self.d('setup'), self.t('setup'), self.M
         w = lambda s, *q, **k: self.say(s, *q, **k) - t0
-        rel = fr(w('gives') + 0.05)                                          # the ball leaves the hands on "gives"
-        K = self.seg([[0, 0.0], [fr(self.S['setup_hold']), 0.003], [rel, M['give.release']], [d, M['give.release'] + d - rel]])
+        K = self.seg(self.sliced('setup'))                                   # still formation, the pass on "gives", the running slowed evenly, 4 catches on "top"
         self.setup_end = K[-1][1]
         cc = lambda p: clip_at(K, p)
         give = self.say('gives') - 0.05 - t0
@@ -156,8 +204,8 @@ class Reel(V1.Reel):
         b, d, t0, M = self.b, self.d('screen'), self.t('screen'), self.M
         w = lambda s, *q, **k: self.say(s, *q, **k) - t0
         p0, f = self.setup_end, self.S['screen_freeze']
-        x1 = fr(f - p0)
-        K = self.seg([[0, p0], [x1, p0 + x1], [d, p0 + x1 + 0.0035]])              # real time to the decision, then the picture pauses
+        K = self.seg(self.sliced('screen'))                                       # the running on the same clock, the hit on "screen", then the picture pauses
+        x1 = next(x for x, y in self.clock() if abs(y - f) < 1e-9) - t0             # clip second of the decision frame
         cc = lambda p: clip_at(K, p)
         hit = cc(M['contact.pin'])
         fl = [self.ring(['O5'], 'attacker', w('five') - 0.1, hit - 0.05, 0.25, 0.2),
@@ -174,7 +222,7 @@ class Reel(V1.Reel):
         b, d, t0, M, a = self.b, self.d('finish'), self.t('finish'), self.M, self.S['cams']['finish']
         w = lambda s, *q, **k: self.say(s, *q, **k) - t0
         p0 = self.shots[self.at['screen']]['time'][-1][1]
-        rel = fr(w('corner.') + 0.09)                                        # the skip leaves the hands as "corner" is said
+        rel = fr(w('corner.') + self.S.get('skip_at', 0.09))                 # the skip leaves the hands as "corner" is said (inside the word)
         mk = fr(rel + (b.make - M['skip.release']))                          # real time from the pass to the net
         y_mk = M['skip.release'] + (mk - rel)
         end = min(b.play['duration'] - 0.05, y_mk + 0.2)
@@ -296,11 +344,13 @@ class Reel(V1.Reel):
         sync = [('setup', M['give.release'], say('gives'), 0.15, 'the pass to the wing does not leave on "gives"'),
                 ('setup', M['reverse.catch'], say('top.'), 0.3, 'four does not catch at the top on "top"'),
                 ('screen', M['contact.pin'], say('screen'), 0.3, 'the screen does not hit X3 on "screen"'),
-                ('finish', M['skip.release'], say('corner.'), 0.2, 'the skip does not leave on "corner"'),
                 ('finish', M['shot.release'], say('shoot'), 0.15, 'the shot does not leave on "shoot"')]
         for k, p, at, tol, msg in sync:
             if abs(film(k, p) - at) > tol:
                 out.append(f'{msg} ({film(k, p):.2f} vs {at:.2f} s)')
+        k0, k1 = say('corner.'), say('corner.', 'corner.')                       # the skip leaves while "corner" is said
+        if not k0 - 0.1 <= film('finish', M['skip.release']) <= k1:
+            out.append(f"the skip ({film('finish', M['skip.release']):.2f} s) does not leave on \"corner\" ({k0:.2f}-{k1:.2f} s)")
         c0, c1 = say('Catch,'), say('Catch,', 'Catch,')
         if not c0 - 0.12 <= film('finish', M['skip.catch']) <= c1 + 0.05:
             out.append(f"the catch ({film('finish', M['skip.catch']):.2f} s) is not on \"Catch\" ({c0:.2f}-{c1:.2f} s)")
@@ -362,6 +412,7 @@ def main():
     bad = r.check()
     print('\n'.join('CHECK ' + x for x in bad) or 'CHECK nothing found')
     print('FACTS', json.dumps(r.facts()))
+    print('SPEEDS', json.dumps(r.speeds()))
     print('TIMELINE', json.dumps(r.timeline()))
     if a.check:
         sys.exit(1 if bad else 0)

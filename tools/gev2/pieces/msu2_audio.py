@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Sound of E2A ZONE BUSTERS 05 · Michigan State Special 2 (msu2.py): ONE continuous Nathaniel take from 0 s of the film (processed with voice-dynamics --preserve: never padded,
-moved, cut or time-stretched), a licensed library track at least 18 dB under the voice while he speaks, a few sounds of the E2A library on frames the film knows.
-No ball bounce, no shoes (owner rule 18 Nov 2026); the library has no crowd; the rim is the net of the made three.
+"""Sound of E2A ZONE BUSTERS 05 · Michigan State Special 2 (msu2.py): ONE continuous Nathaniel take from 0 s of the film, a licensed library track at least 18 dB under the
+voice while he speaks, a few sounds of the E2A library on frames the film knows. The take is the story's `voice.take`: the one take of ZB-05 (never regenerated)
+time-stretched once to the brief's 165-180 wpm (story `voice`: rubberband tempo 0.82, formant preserved, the first 24 ms of silence trimmed), then processed with
+voice-dynamics --preserve; nothing is padded, moved or cut inside the speech. No ball bounce, no shoes (owner rule 18 Nov 2026); the library has no crowd; the rim is
+the net of the made three.
 
+    ffmpeg -i template/public/zb05/take-179.flac -c:a pcm_s24le take.wav
     python3 tools/gev2/pieces/msu2_audio.py tools/gev2/pieces/stories/zb05-michigan-state-special-2.json --voice take.wav --anim DIR --out DIR      # -> DIR/mix.wav, DIR/sound.report.json
     then: python3 tools/audio/e2a_audio_gate.py --events DIR/sfx/events.resolved.json --music DIR/bed.wav --mix DIR/mix.wav
 """
@@ -57,7 +60,7 @@ def main():
     under = a.under if a.under is not None else S.get('sound', {}).get('under', 18.5)
     told = f'{a.out}/words.json'
     json.dump([{**w, 'text': w['word']} for w in words], open(told, 'w'))
-    RA.voice(a.voice, a.out, told, {'curve': curve(S)}, end)                       # the whole take, continuous: nothing cut, moved or stretched
+    RA.voice(a.voice, a.out, told, {'curve': curve(S)}, end)                       # the whole take, continuous: nothing cut, moved or padded
     track = os.path.join(ROOT, a.track or S.get('sound', {}).get('track', 'music/cinematic/cine-03.mp3'))
     hits = [m['freeze'], m['net'], m['replay'], m['close']]
     RA.run('python3', f'{ROOT}/template/scripts/tactical-music-bed.py', '--track', track, '--voice', f'{a.out}/voice.wav', '--duration', end, '--events', ','.join(f'{x:.2f}' for x in hits), '--end-card', round(end - 1.4, 2),
@@ -80,7 +83,7 @@ def main():
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1400:])
     print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', f'{trim:.2f}').stdout[-800:])
-    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'voice': 'one continuous Nathaniel take from 0 s, processed with voice-dynamics --preserve (nothing cut, moved or stretched)',
+    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'voice': f"one continuous Nathaniel take from 0 s ({S.get('voice', {}).get('take', 'template/public/zb05/take-nathaniel.mp3')}: time-stretched once, tempo {S.get('voice', {}).get('tempo', 1.0)}, formant preserved), processed with voice-dynamics --preserve (nothing cut, moved or padded)",
                'no_sounds': 'no ball bounce, no shoes (owner rule 18 Nov 2026); no crowd in the E2A library', 'track': json.load(open(f'{a.out}/music.report.json'))},
               open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))

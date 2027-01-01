@@ -1,7 +1,7 @@
 {
  "id": "E2A-ZB-05-Michigan-State-Special-2",
  "about": "E2A ZONE BUSTERS 05, MICHIGAN STATE SPECIAL 2 vs 2-3 (owner brief 1 Jan 2027, prompt E2A_ZB_05_Michigan_State_Special_2.txt). Play gev2-msu2 (1-3-1 set vs 2-3: 1 gives it up to 2 and cuts through the zone to the left baseline, X5 shadows him to the rim, 4 replaces at the top and gets the reversal, 5 sets a blind screen on X3, 1 to the left corner beyond the arc, 4 skips, 1 shoots three; X3 closes out late). One Nathaniel take (316 cr), Graphics Engine V3, format msu2.py.",
- "words": "zb05-michigan-state-special-2.words.json",
+ "words": "zb05-michigan-state-special-2.words-179.json",
  "play": "gev2-msu2",
  "kits": {
   "O": "white",
@@ -23,15 +23,15 @@
   "hookA": 0,
   "hookB": 24,
   "setup": 48,
-  "screen": 237,
-  "finish": 347,
-  "replay": 443,
-  "close": 568,
-  "last": 676
+  "screen": 289,
+  "finish": 430,
+  "replay": 526,
+  "close": 651,
+  "last": 759
  },
  "hookA_from": 3.0,
  "hookB_from": 7.55,
- "setup_hold": 0.45,
+ "setup_hold": 1.3,
  "screen_freeze": 7.47,
  "replay_from": 6.3,
  "replay_hold": 0.6,
@@ -181,5 +181,15 @@
  ],
  "hookB_ball": [
   0.8
- ]
+ ],
+ "pin_at": 0.15,
+ "skip_at": 0.26,
+ "voice": {
+  "take": "template/public/zb05/take-179.flac",
+  "from": "template/public/zb05/take-nathaniel.mp3",
+  "tempo": 0.82,
+  "lead_trim_s": 0.024,
+  "how": "ffmpeg -i take-nathaniel.mp3 -af \"aresample=48000,rubberband=tempo=0.82:transients=mixed:detector=soft:formant=preserved:pitchq=quality:window=standard,atrim=start=0.024,asetpts=PTS-STARTPTS\" (ONE take, never regenerated: 218 wpm natural -> 178.8 wpm, brief 165-180)"
+ },
+ "impact_speed": 0.45
 }
