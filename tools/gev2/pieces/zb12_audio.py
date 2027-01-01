@@ -81,8 +81,8 @@ def main():
     if T0.get('db'):
         x = np.arange(len(B)) / RA.SR
         g = 10 ** (T0['db'] * np.clip((x - t0) / T0['ramp'], 0, 1) / 20)
-        B = (B * g[:, None]).astype(np.float32)
-        RA.save(B, f'{a.out}/bed.wav')
+        B = (B * g[:, None]).astype(np.float32)                                        # kept in float: tactical-music-bed writes crests over 1.0 and the lift adds
+        # 8 dB, so saving the lifted bed here (24-bit) clipped 28,599 samples under the replay and the question (ZB-06/03/14): saved below, at its mix level
     k = min(len(V), len(B))
     s = RA.speech(words, k)
     trim = (RA.loud(V[:k][s]) - under) - RA.loud(B[:k][s])
@@ -100,19 +100,48 @@ def main():
     if low_db < target:
         trim -= target - low_db
         per = gaps(trim)
+    # ... and in every 3 s window of speech (the EBU short-term length; speech samples only): sentences >= 18.5 still left a window that straddles
+    # "defenders. / One has to close out" at 17.2 dB (ZB-05 found the same). The bed goes down by what the worst window lacks from `window_min_db`
+    wtarget = S.get('sound', {}).get('window_min_db', 18.2)
+    def windows(tr):
+        out, t, G = [], words[0]['start'], 10 ** (tr / 20)
+        while t + 3.0 <= words[-1]['end'] + 1e-9:
+            i0, i1 = int(t * RA.SR), int((t + 3.0) * RA.SR)
+            sm = s[i0:i1]
+            if sm.sum() > RA.SR * 0.5:
+                out.append((round(t, 2), round(RA.loud(V[i0:i1][sm]) - RA.loud(B[i0:i1][sm] * G), 2)))
+            t += 0.1
+        return out
+    win = windows(trim)
+    wlow = min(g for _, g in win)
+    if wlow < wtarget:
+        trim -= wtarget - wlow
+        per, win = gaps(trim), windows(trim)
+    wmin = min(win, key=lambda x: x[1])
     print('music under the voice per sentence (dB):', per)
+    print(f'music under the voice, worst 3 s window of speech: {wmin[1]} dB at {wmin[0]} s; over all speech {RA.loud(V[:k][s]) - RA.loud(B[:k][s] * 10 ** (trim / 20)):.2f} dB')
+    B = (B * 10 ** (trim / 20)).astype(np.float32)                                     # the bed AT ITS MIX LEVEL: nothing clips on disk, and the gate (G5b) sees the real bed
+    peak = float(np.abs(B).max())
+    assert peak < 0.99, f'the bed peaks at {peak:.3f} at its mix level: it would clip on disk'
+    RA.save(B, f'{a.out}/bed.wav')
     E = [dict(id='freeze', type='DECISION_FREEZE', sound='shutter_soft_b', t=m['freeze'], rel_db=-16, visual='the picture stops at X4\'s decision, the bar of the screen'),
          dict(id='space', type='SPACE_REVEAL', t=m['space'], rel_db=-18, visual='the free floor at the right block lights up'),
          dict(id='contact', type='SCREEN_IMPACT', t=m['contact'], rel_db=-17, visual='X4 runs into 4 as the picture runs again'),
          dict(id='net', type='NET', t=m['net'], rel_db=-10, visual='the lay-up falls through the ring'),
          dict(id='replay', type='SECOND_READ', t=m['replay'], rel_db=-19, visual='cut to the REPLAY from above'),
          dict(id='end', type='FINAL_REVEAL', sound='resolve_sting_final', t=round(S['end']['mark'], 3), rel_db=-12, visual='the question and the logo')]
+    # story sound.rel {id: rel_db} overrides the levels above. Measured on the bed at its mix level, the screen impact sat 25 dB under bed + voice in its
+    # own band, the rewind whoosh 11 dB and the final sting 8 dB under the lifted bed: inaudible, so no editorial value (standard starting values:
+    # screen impact -12, deep whoosh -9..-10, resolution -8)
+    for e in E:
+        e['rel_db'] = S.get('sound', {}).get('rel', {}).get(e['id'], e['rel_db'])
     json.dump({'version': S['id'], 'fps': SR.FPS, 'voice': f'{a.out}/voice.wav', 'words': told, 'duration': end, 'density': {'max_events': 10, 'max_impacts': 2, 'merge_window_s': 0.8}, 'events': E},
               open(f'{a.out}/events.json', 'w'), indent=1)
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
-    print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', f'{trim:.2f}').stdout[-800:])
-    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_under_voice_per_sentence_db': per, 'sentence_min_db': target, 'music_tail': {**T0, 'from_s': round(t0, 3)},
+    print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', '0').stdout[-800:])
+    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_trim_in_bed': True, 'bed_peak': round(peak, 4), 'music_under_voice_db': under,
+               'music_under_voice_per_sentence_db': per, 'sentence_min_db': target, 'music_under_voice_worst_3s_window_db': list(wmin), 'window_min_db': wtarget, 'music_tail': {**T0, 'from_s': round(t0, 3)},
                'voice': 'one continuous Nathaniel take (flow PNLf2IWqHGbl4KznCLxo, generation AHQpSCYHM1PnxNcGF55d)' + (f", slowed to tempo {snd['tempo']} (ffmpeg {snd.get('tempo_filter', 'atempo')}), first {snd.get('lead_trim', 0.0)} s of silence cut" if snd.get('tempo') else '') + ', processed with voice-dynamics --preserve', 'track': json.load(open(f'{a.out}/music.report.json'))},
               open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))

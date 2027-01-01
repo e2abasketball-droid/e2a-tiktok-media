@@ -152,7 +152,8 @@
     "track": "music/cinematic/cine-09.mp3",
     "under": 19.0,
     "tempo": 0.935,
-    "lead_trim": 0.02
+    "lead_trim": 0.02,
+    "rel": {"contact": -12, "replay": -10, "end": -8}
   },
   "end": {
     "mark": 19.9,
