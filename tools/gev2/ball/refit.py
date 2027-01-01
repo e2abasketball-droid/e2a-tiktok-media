@@ -732,6 +732,15 @@ class Refit:
                         if k in ('rim', 'board') and not p['make']:
                             state[g] = k
                         events.append({'k': k if not k.startswith('body') else 'body', 't': round(float(tt), 4), 'v': round(float(v), 2)})
+        for f in self.play.get('ballFakes', []):                      # opt-in pass fake (scenario action `passfake`): the held ball goes out toward the receiver and comes back;
+            m = (owner == f['player']) & (state == 'controlled') & (t >= f['t0'] - 1e-9) & (t <= f['t1'] + 1e-9)     # the arms are fitted to it afterwards
+            if m.any() and f['to'] in self.A.players:
+                u = np.clip((t[m] - f['t0']) / max(1e-6, f['t1'] - f['t0']), 0, 1)
+                w = np.where(u < 0.4, smooth(u / 0.4), smooth((1 - u) / 0.6))[:, None]    # out fast, a beat at the end of the arm, back slower
+                dv = self.A.players[f['to']].hips[m] - X[m]
+                dv[:, 2] = 0
+                dv = dv / np.maximum(1e-6, np.linalg.norm(dv, axis=1))[:, None]
+                X[m] = X[m] + dv * f.get('reach', 0.32) * w + UP * f.get('lift', 0.06) * w
         self.X, self.state, self.owner, self.touch, self.flight, self.om, self.dirw, self.events = X, state, owner, touch, flight, om, dirw, events
         return X
 

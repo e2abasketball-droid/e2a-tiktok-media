@@ -135,6 +135,13 @@ def offence(spec, marks, spots, notes):
             passes.append(e)
             mk[nm + '.release'], mk[nm + '.catch'] = t0, t1
             continue
+        if do == 'passfake':                                            # opt-in (Zone Busters 08): the holder shows the ball toward `to` and brings it back, feet still; the
+            fr = a.get('from', who)                                     # dribble is picked up `pick` s before (ball_events), refit.py moves the held ball, the arms follow
+            t0 = round(ev(a.get('start', 0), {**marks, **mk}, g), 3)
+            t1 = round(t0 + a.get('dur', 0.45), 3)
+            mk[nm + '.start'], mk[nm + '.end'] = t0, t1
+            mk.setdefault('_fakes', []).append({'player': fr, 'to': a['to'], 't0': t0, 't1': t1, 'reach': a.get('reach', 0.32), 'lift': a.get('lift', 0.06), 'pick': a.get('pick', 0.3)})
+            continue
         if do == 'dunk':                                                # two hands, from a catch on the move (motion/dunk.py draws the body)
             finish = dunk_finish(M[who], ev(a['make'], {**marks, **mk}, g), a, nm, mk, notes, float(spec['duration']))
             continue
@@ -261,7 +268,7 @@ def _at(m, t):
     return complex(*F.EngineTrack(m.track(max(t + 1, m.t + 1))).pos(t))
 
 
-def ball_events(spec, passes, finish, ballmoves, dur, cross=()):
+def ball_events(spec, passes, finish, ballmoves, dur, cross=(), fakes=()):
     """possessions -> hold / dribble / pick-up / pass / shot events in the engine format. spec['hands'] = {'O2': 'R'} and the `cross` of the
     actions say which hand dribbles and on which bounce it changes; without them the engine takes the hand near the ball, as always"""
     out, who, ta = [], spec['ball'], 0.0
@@ -279,6 +286,9 @@ def ball_events(spec, passes, finish, ballmoves, dur, cross=()):
             df = ta if (ta == 0.0 and live0) else max(ta, mv[0][1])
             # the pick-up of a finish starts when the last dribble move is almost over, never earlier than PICK before the release
             dt = tb - pick
+            fk = [f for f in fakes if f['player'] == who and ta < f['t0'] < tb]
+            if fk:                                                      # a pass fake needs the ball in two hands: the dribble ends before it
+                dt = min(dt, fk[0]['t0'] - fk[0]['pick'])
             if dt - df > 0.3:
                 if df - ta > 0.02:
                     out.append({'type': 'hold', 'player': who, 'from': round(ta, 3), 'to': round(df, 3)})
@@ -312,7 +322,7 @@ def simulate(spec, verbose=False, iters=10):
         notes = []
         M, mk, scr, passes, fin, bm = offence(spec, marks, spots, notes)
         tracks = {o: m.track(dur) for o, m in M.items()}
-        ball = ball_events(spec, passes, fin, bm, dur, mk.get('_cross', ()))
+        ball = ball_events(spec, passes, fin, bm, dur, mk.get('_cross', ()), mk.get('_fakes', ()))
         for s in scr:
             if s.get('shoulder') is not None:
                 s['user_side'] = S.user_side(s['spot'], s['shoulder'])
@@ -322,6 +332,10 @@ def simulate(spec, verbose=False, iters=10):
         cov = dict(spec.get('coverage', {}))
         if cov.get('flyby'):                                            # marks of the bite on a fake (defense.py: flyby)
             cov['flyby'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 0.0)} for x, f in cov['flyby'].items()}
+        if cov.get('fake'):                                             # zone32 pass fake / post hold (defense.py): marks to seconds
+            cov['fake'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 0.0)} for x, f in cov['fake'].items()}
+        if cov.get('hold'):
+            cov['hold'] = {x: {**f, 'from': ev(f['from'], {**marks, **mk}, 0.0), 'until': ev(f['until'], {**marks, **mk}, 99.0)} for x, f in cov['hold'].items()}
         if cov.get('rim'):                                              # marks of the rotation to the rim (defense.py: rim)
             cov['rim'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} for x, f in cov['rim'].items()}
         df = D.Defence(ctx, players, cov, {x: v['at'] for x, v in spec['defence'].items() if 'at' in v})
@@ -509,6 +523,10 @@ def build(spec, verbose=False):
         play['shotClock'] = spec['shotClock']
     if spec.get('coverage', {}).get('scheme') == 'zone23':
         play['zone'] = {'type': '2-3', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top right', 'X3': 'low left', 'X4': 'low right', 'X5': 'middle'}}
+    if R['marks'].get('_fakes'):                                      # pass fakes for refit.py (opt-in; older plays have none)
+        play['ballFakes'] = [{k: v for k, v in f.items() if k != 'pick'} for f in R['marks']['_fakes']]
+    if spec.get('coverage', {}).get('scheme') == 'zone32':
+        play['zone'] = {'type': '3-2', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'middle (high post)', 'X3': 'top right', 'X4': 'low left', 'X5': 'low right'}}
     if spec.get('coverage', {}).get('scheme') == 'zone212':
         play['zone'] = {'type': '2-1-2', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top right', 'X3': 'low right', 'X4': 'low left', 'X5': 'middle'}}
     return play, R
