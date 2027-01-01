@@ -10,7 +10,7 @@
  "read_speed": 0.25,
  "burst": 0.05,
  "voice_tempo": 0.865,
- "voice_lead": 0.108,
+ "voice_lead": 0.086,
  "tail_speed": 0.42,
  "replay_hold": 0.9,
  "room_at": [-1.15, 1.45],
@@ -26,7 +26,7 @@
           ["to", "zone.", "to slide behind the zone."],
           ["A", "corner", "A quick pass\nfrom the corner"],
           ["beats", "layup", "beats the rotation\nfor a layup."]],
- "sound": {"track": "music/cinematic/cine-06.mp3", "under": 18.5},
+ "sound": {"track": "music/cinematic/cine-06.mp3", "under": 18.5, "outro_lift_db": 8.0},
  "script": "template/tactical/episodes/zb13slide/script.json",
  "end": {"mark": 19.1, "mark_args": {}}
 }

@@ -1,5 +1,5 @@
 {
- "source": "film seconds = real STT of the raw take x 1/0.865 (rubberband tempo 0.865, formant preserved) - 0.108 s (lead trimmed so the first word starts at 0.10 s)",
+ "source": "film seconds = real STT of the raw take x 1/0.865 (ffmpeg atempo 0.865) - 0.108 s (lead trimmed so the first word starts at 0.10 s)",
  "words": [
   {
    "word": "One",
