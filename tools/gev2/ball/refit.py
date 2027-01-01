@@ -516,7 +516,7 @@ class Refit:
             if q['kind'] == 'layup' and make:
                 cands = []
                 for k in ((0.0, 0.03, 0.06) if it < 2 else (best,)):
-                    s = S.layup(P0 + d0 + out * k, t0, t1)
+                    s = S.layup(P0 + d0 + out * k, t0, t1, prefer=e.get('prefer'))          # opt-in 'glass' (Zone Busters 11: off the glass)
                     cands.append((s.t1 - t0 + 30 * max(0, -getattr(s, 'gap', 0)) + 2.0 * k, k, s))
                 _, best, s = min(cands, key=lambda c: c[0])
             elif make:

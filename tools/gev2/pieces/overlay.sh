@@ -4,6 +4,7 @@
 # 1) plate  = the edit with "layers": [] rendered as usual (gev2-export.mjs, any profile) -> JPEG frames (keep the --frames dir)
 # 2) titles = the same edit with "pass": "overlay" (only the layers, transparent PNG, ~0.1 s per frame) -> PNG frames
 # 3) both laid together by ffmpeg; the sound is copied untouched from the audio source (an approved master keeps its exact mix)
+# OVERLAY_COMP=<composition id> (opt-in): the titles pass renders through that composition of src/gev2/entry.tsx (same as gev2-export --comp)
 # Change a title: edit the layers (or run tools/gev2/pieces/placement.py again) and run this script: the 3D is not drawn again.
 set -euo pipefail
 edit=$1; bundle=$2; plate=$3; out=$4; snd=${5:-}
@@ -13,7 +14,7 @@ python3 - "$edit" "$out.overlay.json" <<'EOF'
 import json, sys
 e = json.load(open(sys.argv[1])); e['pass'] = 'overlay'; json.dump(e, open(sys.argv[2], 'w'))
 EOF
-(cd "$here/template" && node scripts/gev2-export.mjs "$out.overlay.json" "$out.titles.mov" --preset master --serve "$bundle" --frames "$ov" --budget 420 --segment 300 --keep >/dev/null)
+(cd "$here/template" && node scripts/gev2-export.mjs "$out.overlay.json" "$out.titles.mov" --preset master --serve "$bundle" --frames "$ov" --budget 420 --segment 300 --keep ${OVERLAY_COMP:+--comp "$OVERLAY_COMP"} >/dev/null)
 n=$(ls "$plate" | grep -c '^f[0-9]*\.jpg$'); m=$(ls "$ov" | grep -c '^f[0-9]*\.png$')
 [ "$n" = "$m" ] || { echo "plate has $n frames, titles $m: not the same edit" >&2; exit 3; }
 if [ -n "$snd" ]; then au=(-i "$snd" -map 2:a -c:a copy); [[ "$snd" == *.wav ]] && au=(-i "$snd" -map 2:a -c:a aac -b:a 192k -ar 48000); else au=(-an); fi

@@ -1,0 +1,193 @@
+{
+ "id": "E2A_ZB_11_Double_Low_Post",
+ "about": "Zone Busters 11 (owner brief 1 Jan 2027): Double Low Post vs the 3-2 zone. Play gev2-zb11 (coverage zone32: X2 drops to the ball-side block, Four seals him high on his blind side, Five crosses under Four with X4 a stride behind, bounce pass from the corner, lay-up off the glass). One Nathaniel take (template/public/zb11/take-nathaniel.mp3, never regenerated). Remotion composition E2A-ZB-11-Double-Low-Post.",
+ "words": "zb11-double-low-post.words.json",
+ "play": "gev2-zb11",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "hook_from": 0.16,
+ "hook_past": 0.1,
+ "hook_push": 0.003,
+ "read_stop": 1.1,
+ "close_speed": 0.5,
+ "cut": {
+  "hook": 0,
+  "formation": 48,
+  "seal": 129,
+  "cross": 205,
+  "read": 293,
+  "play": 372,
+  "replay": 464,
+  "close": 608,
+  "last": 695
+ },
+ "cams": {
+  "main": [
+   -22,
+   48,
+   32
+  ],
+  "seal": [
+   -45,
+   54,
+   28
+  ],
+  "cross": [
+   -20,
+   52,
+   30
+  ],
+  "read": [
+   -4,
+   32,
+   30
+  ],
+  "win": [
+   -42,
+   58,
+   34
+  ],
+  "finish": [
+   -42,
+   58,
+   34,
+   0.45
+  ],
+  "hook": [
+   -30,
+   66,
+   32
+  ],
+  "replay": [
+   -18,
+   24,
+   32
+  ]
+ },
+ "replay": {
+  "from": 2.95,
+  "slow_to": 1.5,
+  "slow_play": 3.67,
+  "freeze_at": 2.5,
+  "freeze": 4.15,
+  "stop": 0.9,
+  "to": 5.45,
+  "alt_to": [
+   1.55,
+   1.8
+  ],
+  "label_from": 1.5,
+  "label_for": 1.4,
+  "label_place": {
+   "X4": {
+    "at": "feet",
+    "dx": 0,
+    "dy": 92
+   }
+  }
+ },
+ "titles": {
+  "drop": [
+   "MIDDLE *DROPS*"
+  ],
+  "seal": [
+   "*SEAL*"
+  ],
+  "cut": [
+   "*CROSS* CUT"
+  ],
+  "question": [
+   "WHAT IF THE LOW",
+   "DEFENDER *FOLLOWS FIVE?*"
+  ]
+ },
+ "sound": {
+  "track": "music/cinematic/cine-05.mp3",
+  "under": 18.0,
+  "presence": [
+   0,
+   4
+  ]
+ },
+ "end": {
+  "mark_in": 0.2,
+  "mark_args": {
+   "x": 0.72,
+   "y": 0.165,
+   "w": 0.13
+  }
+ },
+ "script": "template/tactical/episodes/zb11/script.json",
+ "numbers": {
+  "O1": "1",
+  "O2": "2",
+  "O3": "3",
+  "O4": "4",
+  "O5": "5",
+  "X1": "",
+  "X2": "",
+  "X3": "",
+  "X4": "",
+  "X5": ""
+ },
+ "subs": [
+  [
+   "When",
+   "him.",
+   "When the middle defender\ndrops, screen him."
+  ],
+  [
+   "The",
+   "corner.",
+   "The ball goes\nto the corner."
+  ],
+  [
+   "Four",
+   "arrives.",
+   "Four gets set before\nthe help arrives."
+  ],
+  [
+   "Watch",
+   "block.",
+   "Watch Five cut underneath\nfrom the opposite block."
+  ],
+  [
+   "The",
+   "screen.",
+   "The defender has to go\naround the screen."
+  ],
+  [
+   "Three",
+   "inside",
+   "Three threads the pass inside"
+  ],
+  [
+   "and",
+   "glass.",
+   "and Five finishes\noff the glass."
+  ]
+ ],
+ "free_r": 0.8,
+ "drop_title": -0.22,
+ "read_label": {
+  "at": "feet",
+  "dx": 0,
+  "dy": 92
+ },
+ "voice": {
+  "take": "template/public/zb11/take-nathaniel.mp3",
+  "stretched": "template/public/zb11/take-176.flac",
+  "tempo": 0.93,
+  "why": "brief: 165-180 wpm; the take reads at 189.8 wpm (real STT), stretched once (rubberband, formant preserved) to 176.5 wpm; never regenerated"
+ },
+ "formation_to": 2.4,
+ "plates": {
+  "question": true
+ },
+ "question_auto": {
+  "size": 52,
+  "prefer": 660
+ }
+}

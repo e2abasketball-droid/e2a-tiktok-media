@@ -1,0 +1,269 @@
+{
+ "id": "gev2-zb11",
+ "title": "Zone Busters 11: double low post vs the 3-2 zone. The middle man drops to the ball-side block, Four seals him, Five crosses under and scores",
+ "concept": "zone32-double-low-post",
+ "teaches": "Against a 3-2 the ball in the corner pulls the low man out and the middle man has to drop to the ball-side block. Seal him before he gets there: the opposite post cuts underneath into the block he was going to cover, one stride ahead of the far low man.",
+ "target": "Reverse, corner, seal the middle man, cross cut, pass inside",
+ "duration": 7.6,
+ "ball": "O1",
+ "live": false,
+ "offence": {
+  "O1": {
+   "at": [
+    2.45,
+    8.85
+   ],
+   "role": "Point guard, top left"
+  },
+  "O2": {
+   "at": [
+    -2.55,
+    8.75
+   ],
+   "role": "Guard, top right"
+  },
+  "O3": {
+   "at": [
+    -6.82,
+    1.05
+   ],
+   "role": "Forward, right corner: the passer inside"
+  },
+  "O4": {
+   "at": [
+    -2.75,
+    3.9
+   ],
+   "role": "Post, right mid-post: seals the middle man"
+  },
+  "O5": {
+   "at": [
+    2.75,
+    3.75
+   ],
+   "role": "Post, left mid-post: cross cut under Four, the finisher"
+  }
+ },
+ "defence": {
+  "X1": {
+   "guards": "O1",
+   "role": "Top left of the 3-2"
+  },
+  "X2": {
+   "guards": "O4",
+   "role": "Top middle, a little sunk: drops to the ball-side block"
+  },
+  "X3": {
+   "guards": "O2",
+   "role": "Top right of the 3-2: out to the ball on the reversal"
+  },
+  "X4": {
+   "guards": "O5",
+   "role": "Low left: follows the cutter one stride behind"
+  },
+  "X5": {
+   "guards": "O3",
+   "role": "Low right: runs out to the corner"
+  }
+ },
+ "coverage": {
+  "scheme": "zone32",
+  "follow": {
+   "X4": {
+    "who": "O5",
+    "at": "cross.start+0.8",
+    "lag": 1.0
+   }
+  },
+  "pin": {
+   "X2": 1.9
+  },
+  "lift": {
+   "X5": 1.3
+  },
+  "closeout": {
+   "X5": 1.3
+  },
+  "braking": {
+   "closeout": 2.8
+  },
+  "unseen": {
+   "X2": [
+    "seal"
+   ]
+  },
+  "unseen_r": {
+   "X2": 0.68
+  },
+  "pin_gap": {
+   "X2": 0.06
+  }
+ },
+ "actions": [
+  {
+   "id": "reverse",
+   "do": "pass",
+   "from": "O1",
+   "to": "O2",
+   "style": "chest",
+   "start": 0.55
+  },
+  {
+   "id": "corner",
+   "do": "pass",
+   "from": "O2",
+   "to": "O3",
+   "style": "overhead",
+   "arc": 2.6,
+   "start": "reverse.catch+0.75"
+  },
+  {
+   "id": "seal",
+   "who": "O4",
+   "do": "screen",
+   "kind": "down",
+   "on": "X2",
+   "for": "O5",
+   "spot": [
+    -1.75,
+    3.2
+   ],
+   "start": "corner.release-0.05",
+   "pace": 3.0,
+   "use": "cross.start+0.9",
+   "leave": "inside.catch+0.6"
+  },
+  {
+   "id": "cross",
+   "who": "O5",
+   "do": "cut",
+   "start": "seal.set+0.3",
+   "path": [
+    [
+     2.05,
+     1.95,
+     3.6
+    ],
+    [
+     0.95,
+     0.88,
+     3.8
+    ],
+    [
+     -0.5,
+     0.8,
+     3.8
+    ],
+    [
+     -1.3,
+     1.0,
+     3.4
+    ],
+    [
+     -1.85,
+     1.3,
+     3.0
+    ],
+    [
+     -2.15,
+     1.55,
+     2.4,
+     "catch"
+    ],
+    [
+     -1.65,
+     1.9,
+     2.2
+    ]
+   ],
+   "pace": 3.8
+  },
+  {
+   "id": "inside",
+   "do": "pass",
+   "from": "O3",
+   "to": "O5",
+   "style": "bounce",
+   "catch": "cross.catch"
+  },
+  {
+   "id": "finish",
+   "who": "O5",
+   "do": "layup",
+   "start": "cross.catch+0.42",
+   "flight": 0.5,
+   "prefer": "glass"
+  }
+ ],
+ "expect": [
+  {
+   "order": [
+    "reverse.release",
+    "reverse.catch",
+    "corner.release",
+    "seal.set",
+    "corner.catch",
+    "cross.start",
+    "contact.seal",
+    "inside.release",
+    "inside.catch",
+    "finish.release"
+   ],
+   "says": "reverse, corner, the seal is set, cross cut, pass inside, finish"
+  },
+  {
+   "screen": "O4",
+   "says": "the seal is legal and it hits X2"
+  },
+  {
+   "who": "X2",
+   "does": "drops",
+   "says": "the middle man drops to the ball-side block"
+  },
+  {
+   "who": "X5",
+   "does": "closes out to O3",
+   "says": "the low man runs out to the corner"
+  },
+  {
+   "who": "X4",
+   "does": "follows",
+   "says": "the far low man follows the cutter"
+  },
+  {
+   "open": "O5",
+   "at": "inside.catch",
+   "min": 0.9,
+   "says": "Five catches at the block ahead of the help"
+  }
+ ],
+ "key_moments": {
+  "REVERSE": "reverse.release",
+  "CORNER": "corner.release",
+  "DROP": "drop.X2",
+  "SEAL": "seal.set",
+  "CONTACT": "contact.seal",
+  "CROSS": "cross.start",
+  "PASS": "inside.release",
+  "CATCH": "inside.catch",
+  "FINISH": "finish.release"
+ },
+ "camera": {
+  "shot": "high behind half court, basket up, the five zone defenders in frame",
+  "focus": "X2"
+ },
+ "options": [
+  {
+   "if": "X4 follows Five across",
+   "then": "Four turns (reverse pivot) and steps to the opposite block for the pass: he has inside position"
+  }
+ ],
+ "mistakes": [
+  "The seal is set after the middle man has arrived",
+  "Five cuts too early, in front of Four",
+  "The pass goes over the top of the corner defender"
+ ],
+ "flags": {
+  "screenArmClear": true
+ }
+}

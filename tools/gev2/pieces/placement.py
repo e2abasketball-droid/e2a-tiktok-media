@@ -99,7 +99,8 @@ def fixed_boxes(layer, t):
     elif ty == 'mark':
         lw = a.get('w', 0.2) * W
         cy = a.get('y', 0.8) * H
-        out.append(((W - lw) / 2, cy - lw * 0.5, (W + lw) / 2, cy + lw * 0.5 + (90 if a.get('line') else 0)))
+        cx = a['x'] * W if 'x' in a else W / 2                             # edit/reel.tsx Mark: opt-in x (centre, share of the width), default the middle
+        out.append((cx - lw / 2, cy - lw * 0.5, cx + lw / 2, cy + lw * 0.5 + (90 if a.get('line') else 0)))
         if a.get('line'):
             ww = real(plain(a['line'])) * a.get('size', 46)
             out.append(((W - ww) / 2, cy, (W + ww) / 2, cy + lw * 0.5 + 22 + a.get('size', 46)))

@@ -239,7 +239,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
         still = [(a + 9, max([b - 6] + [c + SC.HOLD for _, c in struck if a <= c <= b + 6])) for a, b in q.sets]
         soft = np.zeros((n, 2), int)
         lock = lambda x, y, c=None: footlock(rig, x, y, con if c is None else c, q.sc, widen=np.maximum(np.maximum(np.maximum(sm(scr0), probe), wide), 0.55 * waits), held=held, return_dbg=True, still=still, stride=GD.stride(q, hands_off), soft=soft)      # noqa: E731
-        meets = [SC.Meet(rig, qc, hips, q.sc, pid, M2[scr], c) for scr, c in q.hits if scr in M2]          # the screener is finished: the skins of the two meet
+        meets = [SC.Meet(rig, qc, hips, q.sc, pid, M2[scr], c, arms=bool(play.get('screenArmClear'))) for scr, c in q.hits if scr in M2]          # the screener is finished: the skins of the two meet
         for m in meets:
             for _ in range(4):
                 m.solve(*m.apply(qc, hips))
@@ -298,6 +298,8 @@ def compile_play(play, base, lib, only=None, verbose=True):
         qc = GD.wait_arms(rig, qc, hips, q, base.ball.pos, waits * (1 - np.maximum(no, set_w)))
         for m in meets:
             qc = m.ease(qc, hips)
+            if play.get('screenArmClear'):             # opt-in: no arm of his inside the screener, also through a long pin
+                qc = m.clear_arms(qc.copy(), hips, M2[m.on_id])
         q.met = [m.report(qc, hips) for m in meets]
         for r in q.react:
             qc = BH.contest_arms(rig, qc, hips, q.sc, r, base.ball.pos, Q[r['shooter']].root)

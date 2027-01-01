@@ -100,7 +100,7 @@ class Mover:
 def offence(spec, marks, spots, notes):
     """the attackers' tracks, ball events and screens for the current marks (defensive marks come from the last simulation)"""
     M = {o: Mover(o, v['at']) for o, v in spec['offence'].items()}
-    mk = {k: v for k, v in marks.items() if k.split('.')[0] in ('beat', 'help', 'tag', 'contact', 'pass', 'free', 'out') or re.match(r'X\d', k)}
+    mk = {k: v for k, v in marks.items() if k.split('.')[0] in ('beat', 'help', 'tag', 'contact', 'pass', 'free', 'out', 'drop', 'follow', 'close') or re.match(r'X\d', k)}
     screens, passes, finish, ballmoves, hands = [], [], None, [], []
     acts = spec['actions']
     for i, a in enumerate(acts):
@@ -150,6 +150,8 @@ def offence(spec, marks, spots, notes):
                 finish['contested'] = True
             if a.get('hand'):
                 finish['hand'] = a['hand']
+            if a.get('prefer'):                                         # opt-in: 'glass' = the layup is banked off the board (ball/shot.py layup prefer)
+                finish['prefer'] = a['prefer']
             mk[nm + '.release'], mk[nm + '.make'] = t0, finish['t1']
             continue
         m = M[who]
@@ -324,6 +326,8 @@ def simulate(spec, verbose=False, iters=10):
             cov['flyby'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 0.0)} for x, f in cov['flyby'].items()}
         if cov.get('rim'):                                              # marks of the rotation to the rim (defense.py: rim)
             cov['rim'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} for x, f in cov['rim'].items()}
+        if cov.get('follow'):                                           # marks of a zone man who chases a cutter (defense.py: zone32 follow)
+            cov['follow'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} for x, f in cov['follow'].items()}
         df = D.Defence(ctx, players, cov, {x: v['at'] for x, v in spec['defence'].items() if 'at' in v})
         rec = df.run()
         bumps = D.solid(rec, ctx)
@@ -509,6 +513,8 @@ def build(spec, verbose=False):
         play['shotClock'] = spec['shotClock']
     if spec.get('coverage', {}).get('scheme') == 'zone23':
         play['zone'] = {'type': '2-3', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top right', 'X3': 'low left', 'X4': 'low right', 'X5': 'middle'}}
+    if spec.get('coverage', {}).get('scheme') == 'zone32':
+        play['zone'] = {'type': '3-2', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top middle', 'X3': 'top right', 'X4': 'low left', 'X5': 'low right'}}
     if spec.get('coverage', {}).get('scheme') == 'zone212':
         play['zone'] = {'type': '2-1-2', 'side': 'defence', 'areas': {'X1': 'top left', 'X2': 'top right', 'X3': 'low right', 'X4': 'low left', 'X5': 'middle'}}
     return play, R

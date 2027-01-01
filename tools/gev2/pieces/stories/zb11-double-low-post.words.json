@@ -1,0 +1,241 @@
+{
+ "source": "real STT (Scribe) of the original take, times / 0.93 = the take time-stretched once with rubberband tempo 0.93 (formant preserved) -> template/public/zb11/take-176.flac (176.5 wpm; brief 165-180). Text = the script words. Raw STT: template/tactical/episodes/zb11/words-stt-raw.json",
+ "tempo": 0.93,
+ "words": [
+  {
+   "word": "When",
+   "start": 0.108,
+   "end": 0.215
+  },
+  {
+   "word": "the",
+   "start": 0.258,
+   "end": 0.323
+  },
+  {
+   "word": "middle",
+   "start": 0.366,
+   "end": 0.581
+  },
+  {
+   "word": "defender",
+   "start": 0.624,
+   "end": 1.032
+  },
+  {
+   "word": "drops,",
+   "start": 1.118,
+   "end": 1.484
+  },
+  {
+   "word": "screen",
+   "start": 1.785,
+   "end": 2.194
+  },
+  {
+   "word": "him.",
+   "start": 2.258,
+   "end": 2.473
+  },
+  {
+   "word": "The",
+   "start": 2.774,
+   "end": 2.882
+  },
+  {
+   "word": "ball",
+   "start": 2.925,
+   "end": 3.097
+  },
+  {
+   "word": "goes",
+   "start": 3.183,
+   "end": 3.419
+  },
+  {
+   "word": "to",
+   "start": 3.462,
+   "end": 3.548
+  },
+  {
+   "word": "the",
+   "start": 3.591,
+   "end": 3.656
+  },
+  {
+   "word": "corner.",
+   "start": 3.72,
+   "end": 4.086
+  },
+  {
+   "word": "Four",
+   "start": 4.495,
+   "end": 4.645
+  },
+  {
+   "word": "gets",
+   "start": 4.731,
+   "end": 4.925
+  },
+  {
+   "word": "set",
+   "start": 5.011,
+   "end": 5.204
+  },
+  {
+   "word": "before",
+   "start": 5.269,
+   "end": 5.699
+  },
+  {
+   "word": "the",
+   "start": 5.742,
+   "end": 5.806
+  },
+  {
+   "word": "help",
+   "start": 5.871,
+   "end": 6.086
+  },
+  {
+   "word": "arrives.",
+   "start": 6.129,
+   "end": 6.581
+  },
+  {
+   "word": "Watch",
+   "start": 6.925,
+   "end": 7.118
+  },
+  {
+   "word": "Five",
+   "start": 7.226,
+   "end": 7.484
+  },
+  {
+   "word": "cut",
+   "start": 7.591,
+   "end": 7.763
+  },
+  {
+   "word": "underneath",
+   "start": 7.828,
+   "end": 8.28
+  },
+  {
+   "word": "from",
+   "start": 8.323,
+   "end": 8.43
+  },
+  {
+   "word": "the",
+   "start": 8.473,
+   "end": 8.624
+  },
+  {
+   "word": "opposite",
+   "start": 8.688,
+   "end": 9.054
+  },
+  {
+   "word": "block.",
+   "start": 9.14,
+   "end": 9.462
+  },
+  {
+   "word": "The",
+   "start": 9.828,
+   "end": 9.914
+  },
+  {
+   "word": "defender",
+   "start": 9.957,
+   "end": 10.43
+  },
+  {
+   "word": "has",
+   "start": 10.602,
+   "end": 10.839
+  },
+  {
+   "word": "to",
+   "start": 10.903,
+   "end": 10.989
+  },
+  {
+   "word": "go",
+   "start": 11.032,
+   "end": 11.161
+  },
+  {
+   "word": "around",
+   "start": 11.247,
+   "end": 11.527
+  },
+  {
+   "word": "the",
+   "start": 11.548,
+   "end": 11.634
+  },
+  {
+   "word": "screen.",
+   "start": 11.72,
+   "end": 12.129
+  },
+  {
+   "word": "Three",
+   "start": 12.495,
+   "end": 12.731
+  },
+  {
+   "word": "threads",
+   "start": 12.817,
+   "end": 13.097
+  },
+  {
+   "word": "the",
+   "start": 13.14,
+   "end": 13.226
+  },
+  {
+   "word": "pass",
+   "start": 13.29,
+   "end": 13.527
+  },
+  {
+   "word": "inside",
+   "start": 13.57,
+   "end": 14.108
+  },
+  {
+   "word": "and",
+   "start": 14.151,
+   "end": 14.258
+  },
+  {
+   "word": "Five",
+   "start": 14.452,
+   "end": 14.753
+  },
+  {
+   "word": "finishes",
+   "start": 14.903,
+   "end": 15.29
+  },
+  {
+   "word": "off",
+   "start": 15.333,
+   "end": 15.462
+  },
+  {
+   "word": "the",
+   "start": 15.505,
+   "end": 15.57
+  },
+  {
+   "word": "glass.",
+   "start": 15.634,
+   "end": 16.086
+  }
+ ]
+}

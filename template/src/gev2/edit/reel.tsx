@@ -86,11 +86,12 @@ const Cta: React.FC<LayerProps> = ({a, c}) => {
 };
 /** MARK {w?: share of the width, y?: middle of the logo (share of the height), line?: 'FOLLOW FOR MORE *BASKETBALL IQ*'} : the 2026 logo, small, over the running picture (no card, no dark screen),
  *  uncovered (never redrawn), and one quiet line under it */
+/** MARK {w?: share of the width (0.2), y?: centre, share of the height (0.8), x?: centre, share of the width (opt-in; default the middle), line?, size?, lineAt?} */
 const Mark: React.FC<LayerProps> = ({a, c}) => {
   const lw = (a.w ?? 0.2) * c.W, lh = lw / LOGO_ASPECT, cy = (a.y ?? 0.8) * c.H, line = a.line ? String(a.line) : '', S = (a.size ?? 46) * c.u;
   return (
     <div style={{position: 'absolute', inset: 0, opacity: 1 - leave(c)}}>
-      <LogoReveal s={c.since} w={lw} whole={1.0} style={{position: 'absolute', left: (c.W - lw) / 2, top: cy - lh / 2}} />
+      <LogoReveal s={c.since} w={lw} whole={1.0} style={{position: 'absolute', left: a.x !== undefined ? a.x * c.W - lw / 2 : (c.W - lw) / 2, top: cy - lh / 2}} />
       {line ? <div style={{position: 'absolute', left: 0, right: 0, top: cy + lh / 2 + 22 * c.u, display: 'flex', justifyContent: 'center'}}>
         <Rise k={go(c.since, a.lineAt ?? 0.45, 0.5)} size={S}>{parts(line).map((p, j) => <span key={j} style={{color: p.gold ? INK.goldLight : INK.white, whiteSpace: 'pre'}}>{p.t}</span>)}</Rise>
       </div> : null}

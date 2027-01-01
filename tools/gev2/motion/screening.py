@@ -104,12 +104,13 @@ class Meet:
     """One defender and the screener he runs into. scr = record of the screener in compile.py (final body), c = frame of the contact.
     `apply` moves and leans a body, `solve` corrects shift and lean from the skins of the body it is given (before and after the foot lock)"""
 
-    def __init__(self, rig, qc, hips, sc, pid, scr, c, step=3):
+    def __init__(self, rig, qc, hips, sc, pid, scr, c, step=3, arms=False):
         self.rig, self.sc, self.pid, self.c, n = rig, sc, pid, c, len(qc)
         self.f, self.on_id = np.arange(n), scr['q'].id
         self.fr = np.arange(max(0, c - 26), min(n - 1, c + HOLD + 34) + 1, step)
         q2, h2, rs = scr['qc'], scr['hips'], scr['rig']
-        self.S = {(f, p): Skin.of(self.on_id, p).pose(qmul(q2[f], rs.R), h2[f], scr['q'].sc, rs) for p in (SOLID, LOW) for f in self.fr}
+        part = {SOLID: SOLID + (('upperarm', 'forearm') if arms else ()), LOW: LOW}      # arms (opt-in): his arms, crossed on his front, are part of his volume
+        self.S = {(f, p): Skin.of(self.on_id, part[p]).pose(qmul(q2[f], rs.R), h2[f], scr['q'].sc, rs) for p in (SOLID, LOW) for f in self.fr}
         self.u = unit(gauss(unit(h2[:, :2] - hips[:, :2]), 4))                 # from him to the screener
         self.ax = np.stack([-self.u[:, 1], self.u[:, 0], np.zeros(n)], -1)
         self.on = bump(n, c + 1, c + HOLD, 24, 26)                              # weight of the contact
@@ -150,6 +151,60 @@ class Meet:
         for _ in range(rounds):
             a = np.clip((REST - _gap(self.rig, qc, hips, self.sc, self.pid, self.S, self.fr, SOLID, SOLID)) / 0.46, 0, np.radians(8))
             qc = tilt(qc, self.ax, -gauss(dilate(np.interp(self.f, self.fr, a), 2)[:, None], 3)[:, 0])
+        return qc
+
+    def clear_arms(self, qc, hips, scr, rounds=6, most=np.radians(38), near=1.0):
+        """opt-in (play flag screenArmClear, Zone Busters 11 seal with a long pin): after all arms, an arm of his that went into the screener (his upper
+        arm, forearm and hand against the screener's trunk and arms) swings away about its own shoulder; chest, pelvis and feet stay. It works on every
+        frame from just before the contact for as long as the two centres are closer than `near` m (a pinned man is held much longer than HOLD). The
+        turn grows and fades over about 0.2 s and is exactly zero where there is no conflict"""
+        n = len(qc)
+        q2, h2, rs = scr['qc'], scr['hips'], scr['rig']
+        dist = np.linalg.norm(h2[:, :2] - hips[:, :2], axis=1)
+        fr = np.array([f for f in range(max(0, self.c - 20), n, 2) if dist[f] < near])
+        if not len(fr):
+            return qc
+        mine, other = Skin.of(self.pid, ('upperarm', 'forearm', 'hand')), Skin.of(self.on_id, SOLID + ('upperarm', 'forearm', 'hand', 'thigh', 'shin'))
+        S = {f: other.pose(qmul(q2[f], rs.R), h2[f], scr['q'].sc, rs) for f in fr}
+        u3 = np.concatenate([self.u, np.zeros((n, 1))], 1)
+        total = {s: np.zeros(n) for s in 'LR'}
+        chain = ('upperarm', 'forearm', 'hand', 'fingers1', 'fingers2', 'thumb')
+        for _ in range(rounds):
+            P = fk(self.rig, qc, hips, self.sc)
+            add = {s: np.zeros(len(fr)) for s in 'LR'}
+            for x, f in enumerate(fr):
+                v, m = mine.pose(qmul(qc[f], self.rig.R), hips[f], self.sc, self.rig)
+                vb, nb = S[f]
+                for s in 'LR':
+                    k = mine.side == s
+                    if not k.any():
+                        continue
+                    g1, pa, _ = signed(v[k], m[k], vb, nb)
+                    g2, _, pb = signed(vb, nb, v[k], m[k])
+                    g, at = (g1, pa) if g1 <= g2 else (g2, pb)
+                    if g < REST + 0.006:
+                        lever = max(0.12, float(np.linalg.norm(at - P[f, IX[f'upperarm.{s}']])))
+                        add[s][x] = (REST + 0.010 - g) / lever
+            moved = False
+            for s in 'LR':
+                if add[s].max() <= 0:
+                    continue
+                moved = True
+                a = np.interp(self.f, fr, add[s]) * (self.f >= fr[0] - 2) * (self.f <= fr[-1] + 2)
+                a = gauss(dilate(a, 4)[:, None], 3)[:, 0]
+                a = np.minimum(a, most - total[s])
+                total[s] += a
+                v = P[:, IX[f'forearm.{s}']] - P[:, IX[f'upperarm.{s}']]
+                ax = np.cross(u3, v)
+                bad = np.linalg.norm(ax, axis=1) < 1e-4
+                ax[bad] = np.cross(u3[bad], [0, 0, 1.0])
+                R = axang(ax, a)
+                for b in chain:
+                    i = IX[f'{b}.{s}']
+                    qc[:, i] = qmul(R, qc[:, i])
+            if not moved:
+                break
+        self.arm_turn = {s: round(float(np.degrees(total[s].max())), 1) for s in 'LR'}
         return qc
 
     def report(self, qc, hips):
