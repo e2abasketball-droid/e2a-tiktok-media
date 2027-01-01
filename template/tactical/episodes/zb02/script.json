@@ -1,0 +1,30 @@
+{
+ "episode": "E2A_ZB_02_Kansas_High-Low",
+ "flow": "continuous",
+ "lines": [
+  [
+   "tag:energetic, urgent",
+   "Want a layup against a packed paint?"
+  ],
+  [
+   "tag:clear, confident",
+   "Start by moving your center away from the rim."
+  ],
+  [
+   "tag:building momentum",
+   "Five swings it through Two to the corner, then flashes back to the elbow."
+  ],
+  [
+   "tag!suspenseful, emphatic",
+   "Look at the middle defender stepping up."
+  ],
+  [
+   "tag:rising, energetic reveal",
+   "Four already has inside position."
+  ],
+  [
+   "tag:fast payoff",
+   "One pass over the top and it's a layup."
+  ]
+ ]
+}

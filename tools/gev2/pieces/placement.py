@@ -157,8 +157,9 @@ def fits(mask, x, y, w, h, rects=None):
     return True
 
 
-def candidates(w, h, prefer, aligns):
-    """places in order of preference: rows from the preferred height outwards, then the alignments"""
+def candidates(w, h, prefer, aligns, lim=None):
+    """places in order of preference: rows from the preferred height outwards, then the alignments
+    (lim, opt-in `auto.right`: px of the right edge no title may pass, e.g. 918 = right 15 % kept free; default = the format's safe area)"""
     top, bot = SAFE['y0'], SAFE['y1'] - h
     if bot < top:
         return
@@ -166,6 +167,8 @@ def candidates(w, h, prefer, aligns):
     ys = sorted(np.arange(top, bot + 1, CELL), key=lambda y: (abs(y - want), y))
     for y in ys:
         right = SAFE['xLow'] if y + h > H / 2 else SAFE['x1']          # the apps' buttons sit on the right of the lower half
+        if lim is not None:
+            right = min(right, lim)
         xs = {'left': SAFE['x0'], 'center': (W - w) / 2, 'right': right - w}
         for a in aligns:
             x = xs[a]
@@ -213,7 +216,7 @@ def place(edit_path, out_path, report_path=None):
                 for pl in ([plate, False] if plate else [False]):               # 2: tighter = the plate's margins go
                     w, h = box_of(lines_layer, s, pl)
                     rc = rects_of(lines_layer, s, pl)
-                    for x, y, al in candidates(w, h, A.get('prefer', 'top'), aligns):
+                    for x, y, al in candidates(w, h, A.get('prefer', 'top'), aligns, A.get('right')):
                         if fits(m, x, y, w, h, rc):
                             return dict(x=round(x, 1), y=round(y, 1), size=float(s), plate=pl, align=al, w=round(w, 1), h=round(h, 1))
             return None

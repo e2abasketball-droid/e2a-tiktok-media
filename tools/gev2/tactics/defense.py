@@ -13,7 +13,8 @@ Coverage dictionary (scenario spec, key "coverage"):
   collapse      {'X3': 'O4'}  (zone23) from the catch in the lane on, this man leaves his area for this attacker under the rim (the corner is left open)
   late          {'X1': 0.3}   (zone23) extra seconds, counted from the catch in the lane, before this man reacts to it
   highpost      {'step': 'X5', 'shade': -0.6}   (zone23) ball (or pass) at the free-throw line: only `step` steps up (his spot moved `shade` m sideways), the others keep the
-                              HIGH spots instead of shrinking to the rim
+                              HIGH spots instead of shrinking to the rim. Opt-in `eyes`: 0.35 = `step` reads the passer's eyes and starts up this many seconds before
+                              the pass to the free-throw line leaves (plus his reaction); without it he waits for the pass
   pin           {'X2': 0.9}   seconds a well set screen holds this defender once his chest is on it (default: 0.45 s of slow fighting through)
   one_pass      'gap' (default) | 'deny'              defenders one pass away
   ball_screen   'drop' | 'switch' | 'hedge' | 'show' | 'blitz' | 'ice'       (what the screener's defender does)
@@ -39,6 +40,9 @@ Coverage dictionary (scenario spec, key "coverage"):
   rim           {'X5': {'at': 'feed.release', 'watch': 'O3', 'gap': 1.2, 'speed': 4.4}}   opt-in (short roll V002): from `at` (resolved by scenario.py) the
                               man leaves his roller to the tagger and rotates to the rim on the cutter's line: a spot `gap` m from the hoop toward `watch` (never closer than `stop`, 1.1 m, to him),
                               running at most `speed` m/s, braking on two feet; then he contests the finish (after_shot). `hold` s first he sits in his drop (no closeout on the roller)
+  keep          {'X2': {'on': 'O2', 'at': 'corner.release', 'lean': 0.45}}   opt-in (zone23, Zone Busters 02): from `at` (a mark, resolved by
+                              scenario.py) this zone man respects that shooter: his spot is the shooter's spot moved only `lean` of the way to his zone spot
+                              (`min` m at least off him). He still takes the ball if it comes to his area
   flyby         {'X2': {'at': 'fake.start', 'dur': 0.55, 'past': 1.7, 'land': 0.6}}   opt-in: the closing defender BITES on the shot fake: from `at`
                               (seconds or a mark, resolved by scenario.py) for `dur` s he sprints through the shooter's spot and ends `past` m beyond
                               it and `side` m (0.8) to his baseline side (around the body, never through it), then needs `land` s to stop and turn before he can chase again
@@ -753,6 +757,14 @@ class Defence:
     def zone(self, d, k, own, B, VB, fl):
         c = self.c
         cov = self.cov
+        hp0 = cov.get('highpost')
+        if hp0 and hp0.get('eyes') and fl is None and d == hp0.get('step', 'X5'):     # opt-in (Zone Busters 02): the step man reads the passer's eyes
+            ts = c.t[max(0, k - self.rk[d])]
+            e = next((e for e in c.ball if e['type'] == 'pass' and e['t0'] - hp0['eyes'] <= ts < e['t0']), None)
+            if e is not None:
+                Bn = c.P[e['to']][c.k(e['t1'])]
+                if abs(Bn.real) < 2.7 and 3.2 < abs(Bn - HOOP) < 4.6:        # the pass will go to the free-throw line: he starts up before it leaves
+                    B, VB = Bn, 0j
         if self.lane_k is None and fl is None and (cov.get('stay') or cov.get('collapse') or cov.get('late')):
             o = c.owner[k]                                            # the REAL ball (not the seen one): the moment it is caught in the lane
             if o and o[0] == 'O' and c.flight[k] is None and abs(c.P[o][k].real) < 2.7 and abs(c.P[o][k] - HOOP) < 4.6:
@@ -783,6 +795,13 @@ class Defence:
             return Q + unit(HOOP - Q) * 0.75, VQ * 0.6, V_SPRINT, 4.6, 'help', 0.06
         if d in stay:
             return T, VB * 0.25, V_RUN, 4.8, 'zone', 0.28
+        kp = cov.get('keep', {}).get(d)                               # opt-in (Zone Busters 02): from `at` on he respects this shooter, leaning only `lean` of the way to his zone spot
+        if kp and d != ball_x and isinstance(kp.get('at', 0.0), (int, float)) and k * DT >= kp.get('at', 0.0) + self.react[d]:
+            Q, VQ = self.see(kp['on'], k, d)
+            Tk = Q + (T - Q) * kp.get('lean', 0.4)
+            if abs(Tk - Q) < kp.get('min', 0.95):
+                Tk = Q + unit(Tk - Q if abs(Tk - Q) > 1e-6 else HOOP - Q) * kp.get('min', 0.95)
+            return Tk, VQ * 0.5, V_RUN, 4.8, 'zone', 0.28
         flash = None
         for o in c.P:                                                 # a man standing inside his area pulls him one step (never out of it)
             if o == own:

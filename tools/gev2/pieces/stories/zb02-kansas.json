@@ -1,0 +1,152 @@
+{
+ "id": "E2A-ZB-02-Kansas-High-Low",
+ "about": "E2A Zone Busters 02, Kansas high-low vs 2-3 (owner brief 1 Jan 2027, prompt E2A_ZB_02_Kansas_High-Low.txt): play gev2-zb02-kansas (coachesclipboard Play #1 A-C adapted by E2A; opt-in coverage keys highpost.eyes + keep in defense.py), one Nathaniel take (316 cr) played at 0.87 tempo (178 wpm, brief 165-180), Graphics Engine V3, format kansas.py. One reel, no trial (coordinator note).",
+ "words": "zb02-kansas.words.json",
+ "play": "gev2-zb02-kansas",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "numbers": {
+  "O1": "1",
+  "O2": "2",
+  "O3": "3",
+  "O4": "4",
+  "O5": "5",
+  "X1": "X1",
+  "X2": "X2",
+  "X3": "X3",
+  "X4": "X4",
+  "X5": "X5"
+ },
+ "swing_word": "swings",
+ "lob_word": "One",
+ "freeze_after_catch": 0.12,
+ "hook_cut_before": 0.14,
+ "replay_len": 2.3,
+ "replay_stop_after_catch": 0.04,
+ "question_delay": 0.25,
+ "cut": {
+  "hook": 0,
+  "setup": 48,
+  "swing": 158,
+  "seal": 371,
+  "replay": 527,
+  "last": 685
+ },
+ "cams": {
+  "hook": {
+   "yaw": [
+    32,
+    26
+   ],
+   "pitch": [
+    66,
+    68
+   ],
+   "fov": 34
+  },
+  "setup": [
+   6,
+   40,
+   30
+  ],
+  "main": [
+   18,
+   52,
+   30
+  ],
+  "read": [
+   22,
+   50,
+   28
+  ],
+  "seal": [
+   26,
+   58,
+   30
+  ],
+  "replay": {
+   "yaw": [
+    10,
+    12
+   ],
+   "pitch": [
+    32,
+    30
+   ],
+   "fov": 30
+  }
+ },
+ "titles": {
+  "swing": [
+   "*SWING*"
+  ],
+  "flash": [
+   "*FLASH*"
+  ],
+  "seal": [
+   "*SEAL*"
+  ],
+  "question": [
+   "WOULD YOU TAKE",
+   "THE *ELBOW JUMPER*?"
+  ]
+ },
+ "sound": {
+  "track": "music/cinematic/cine-05.mp3",
+  "under": 19.0,
+  "presence": [
+   0,
+   3,
+   5
+  ]
+ },
+ "end": {
+  "mark_after_question": 0.35,
+  "mark_args": {
+   "w": 0.11,
+   "y": 0.77
+  }
+ },
+ "script": "template/tactical/episodes/zb02/script.json",
+ "subs": [
+  [
+   "Want",
+   "paint?",
+   "Want a layup\nagainst a packed paint?"
+  ],
+  [
+   "Start",
+   "rim.",
+   "Start by moving your center\naway from the rim."
+  ],
+  [
+   "Five",
+   "corner,",
+   "Five swings it through Two\nto the corner,"
+  ],
+  [
+   "then",
+   "elbow.",
+   "then flashes back\nto the elbow."
+  ],
+  [
+   "Look",
+   "up.",
+   "Look at the middle\ndefender stepping up."
+  ],
+  [
+   "Four",
+   "position.",
+   "Four already has inside position."
+  ],
+  [
+   "One",
+   "layup",
+   "One pass over the top\nand it's a layup."
+  ]
+ ],
+ "jumper_frac": 0.5,
+ "jumper_peak": 1.0
+}

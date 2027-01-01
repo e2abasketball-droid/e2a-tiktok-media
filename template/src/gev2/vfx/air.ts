@@ -120,6 +120,21 @@ registerFx('passArc', (a, pal, ink) => {
     drop.forEach((x, j) => { const [v, k] = legs[j]; x.u.c.value.copy(r.u.c.value); x.set(Array.from({length: M}, (_, i) => new THREE.Vector3(v.x, 0.02 + (v.y - 0.16) * (i / (M - 1)), v.z)), () => 0.018, () => k, c.cam, 2.6); x.u.k.value = r.u.k.value * 0.75; });
   }};
 });
+/** {from, to?, peak?, frac?, delay?} (opt-in, Kansas High-Low 1 Jan 2027): the OTHER read on a decision frame, a shot that could be taken. A brief dashed gold arc (the dash of the line code) from the
+ *  ball in the shooter's hands (over his head when he has no ball) towards the ring; frac = the share of the way that is drawn, so it never scores; no drop lines, it draws itself in 0.35 s and stands */
+registerFx('jumperArc', (a, pal, ink) => {
+  const N = 120, r = new Ribbon(N, a.color ?? pal.attack, ink, 1.25, true), S = LINES.pass, [d0, d1] = S.dash!, per = d0 + d1;
+  return {object: r.mesh, update: (c: FxCtx) => {
+    const ball = c.ball(), p0 = spot(c, a.from, a.z0 ?? 2.0), p = Math.hypot(ball.x - p0.x, ball.z - p0.z) < 1.2 ? ball.clone() : p0, q = spot(c, a.to ?? 'rim', 3.05), m = p.clone().add(q).multiplyScalar(0.5);
+    m.y = Math.max(p.y, q.y) + (a.peak ?? 1.3);
+    const way = Array.from({length: 61}, (_, i) => { const u = i / 60; return p.clone().multiplyScalar((1 - u) ** 2).add(m.clone().multiplyScalar(2 * u * (1 - u))).add(q.clone().multiplyScalar(u * u)); }), cum = [0];
+    for (let i = 1; i < way.length; i++) cum.push(cum[i - 1] + way[i].distanceTo(way[i - 1]));
+    const len = cum[cum.length - 1] || 1, at = (d: number) => { let i = 1; while (i < cum.length - 1 && cum[i] < d) i++; return way[i - 1].clone().lerp(way[i], (d - cum[i - 1]) / Math.max(1e-6, cum[i] - cum[i - 1])); };
+    const s0 = a.skip ?? 0.3, s1 = Math.max(s0 + 0.3, len * (a.frac ?? 0.7)), on = easeOut((c.since - (a.delay ?? 0)) / 0.35), tip = s0 + (s1 - s0) * on;
+    r.set(Array.from({length: N}, (_, i) => at(s0 + ((s1 - s0) * i) / (N - 1))), () => (a.width ?? S.w) * 0.72, (i) => { const d = s0 + ((s1 - s0) * i) / (N - 1), f = ((d - s0) % per + per) % per; return (on > 0 && d <= tip ? 1 : 0) * (f < d0 ? smooth(0, 0.04, Math.min(f, d0 - f) + 0.01) : 0); }, c.cam, 5);
+    r.u.k.value = c.k * (a.gain ?? 1) * S.a;
+  }};
+});
 /** column of light over an open player: {on, r?, h?}: brightest at the floor, its sides go out softly (no edge like a pane of glass). Only its far half is drawn: the light stands behind him, his body stays clean */
 registerFx('column', (a, pal, ink) => {
   const R = a.r ?? 0.66, H = a.h ?? 3.1, g = new THREE.CylinderGeometry(R * 1.1, R, H, 64, 1, true);

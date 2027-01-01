@@ -1,0 +1,262 @@
+{
+ "source": "ElevenLabs Scribe v1 real STT (generation 9ibBqR4PKlL90fMYpKUj, 83.6 cr) of the single Nathaniel take (flow cOOnYfjb1f7qgEMWYz6e, generation cJW4BJtRZFy6QT8wBj4l, 316 cr), times x 1/0.87 minus 0.05 s (the first 0.05 s of the stretched take are silence and are cut so that \"Want\" starts inside the first 0.12 s): the take is played with ffmpeg atempo=0.87 (WSOLA, pitch kept) = 178 wpm as the brief asks (165-180); the original take is kept untouched in template/public/zb02/take-nathaniel.mp3. Pauses checked on the stretched waveform (silencedetect -38 dB).",
+ "tempo": 0.87,
+ "words": [
+  {
+   "word": "Want",
+   "start": 0.111,
+   "end": 0.249
+  },
+  {
+   "word": "a",
+   "start": 0.295,
+   "end": 0.341
+  },
+  {
+   "word": "layup",
+   "start": 0.456,
+   "end": 0.755
+  },
+  {
+   "word": "against",
+   "start": 0.824,
+   "end": 1.099
+  },
+  {
+   "word": "a",
+   "start": 1.145,
+   "end": 1.26
+  },
+  {
+   "word": "packed",
+   "start": 1.329,
+   "end": 1.628
+  },
+  {
+   "word": "paint?",
+   "start": 1.743,
+   "end": 2.088
+  },
+  {
+   "word": "Start",
+   "start": 2.571,
+   "end": 2.824
+  },
+  {
+   "word": "by",
+   "start": 2.87,
+   "end": 3.007
+  },
+  {
+   "word": "moving",
+   "start": 3.076,
+   "end": 3.352
+  },
+  {
+   "word": "your",
+   "start": 3.398,
+   "end": 3.536
+  },
+  {
+   "word": "center",
+   "start": 3.628,
+   "end": 3.996
+  },
+  {
+   "word": "away",
+   "start": 4.157,
+   "end": 4.525
+  },
+  {
+   "word": "from",
+   "start": 4.616,
+   "end": 4.755
+  },
+  {
+   "word": "the",
+   "start": 4.824,
+   "end": 4.893
+  },
+  {
+   "word": "rim.",
+   "start": 4.961,
+   "end": 5.237
+  },
+  {
+   "word": "Five",
+   "start": 5.628,
+   "end": 5.858
+  },
+  {
+   "word": "swings",
+   "start": 5.973,
+   "end": 6.203
+  },
+  {
+   "word": "it",
+   "start": 6.249,
+   "end": 6.341
+  },
+  {
+   "word": "through",
+   "start": 6.364,
+   "end": 6.617
+  },
+  {
+   "word": "two",
+   "start": 6.686,
+   "end": 6.87
+  },
+  {
+   "word": "to",
+   "start": 6.939,
+   "end": 7.007
+  },
+  {
+   "word": "the",
+   "start": 7.053,
+   "end": 7.145
+  },
+  {
+   "word": "corner,",
+   "start": 7.214,
+   "end": 7.536
+  },
+  {
+   "word": "then",
+   "start": 7.789,
+   "end": 7.927
+  },
+  {
+   "word": "flashes",
+   "start": 8.111,
+   "end": 8.571
+  },
+  {
+   "word": "back",
+   "start": 8.617,
+   "end": 8.801
+  },
+  {
+   "word": "to",
+   "start": 8.87,
+   "end": 8.939
+  },
+  {
+   "word": "the",
+   "start": 9.007,
+   "end": 9.076
+  },
+  {
+   "word": "elbow.",
+   "start": 9.145,
+   "end": 9.559
+  },
+  {
+   "word": "Look",
+   "start": 10.065,
+   "end": 10.226
+  },
+  {
+   "word": "at",
+   "start": 10.272,
+   "end": 10.364
+  },
+  {
+   "word": "the",
+   "start": 10.387,
+   "end": 10.479
+  },
+  {
+   "word": "middle",
+   "start": 10.525,
+   "end": 10.732
+  },
+  {
+   "word": "defender",
+   "start": 10.801,
+   "end": 11.214
+  },
+  {
+   "word": "stepping",
+   "start": 11.352,
+   "end": 11.72
+  },
+  {
+   "word": "up.",
+   "start": 11.835,
+   "end": 12.019
+  },
+  {
+   "word": "Four",
+   "start": 12.433,
+   "end": 12.686
+  },
+  {
+   "word": "already",
+   "start": 12.801,
+   "end": 13.283
+  },
+  {
+   "word": "has",
+   "start": 13.352,
+   "end": 13.513
+  },
+  {
+   "word": "inside",
+   "start": 13.582,
+   "end": 13.95
+  },
+  {
+   "word": "position.",
+   "start": 13.996,
+   "end": 14.502
+  },
+  {
+   "word": "One",
+   "start": 14.824,
+   "end": 14.939
+  },
+  {
+   "word": "pass",
+   "start": 15.053,
+   "end": 15.283
+  },
+  {
+   "word": "over",
+   "start": 15.352,
+   "end": 15.513
+  },
+  {
+   "word": "the",
+   "start": 15.559,
+   "end": 15.651
+  },
+  {
+   "word": "top,",
+   "start": 15.72,
+   "end": 15.973
+  },
+  {
+   "word": "and",
+   "start": 16.272,
+   "end": 16.364
+  },
+  {
+   "word": "it's",
+   "start": 16.433,
+   "end": 16.594
+  },
+  {
+   "word": "a",
+   "start": 16.64,
+   "end": 16.686
+  },
+  {
+   "word": "layup",
+   "start": 16.847,
+   "end": 17.283
+  }
+ ],
+ "trim": 0.05
+}

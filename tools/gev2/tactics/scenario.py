@@ -322,6 +322,8 @@ def simulate(spec, verbose=False, iters=10):
         cov = dict(spec.get('coverage', {}))
         if cov.get('flyby'):                                            # marks of the bite on a fake (defense.py: flyby)
             cov['flyby'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 0.0)} for x, f in cov['flyby'].items()}
+        if cov.get('keep'):                                             # marks of the zone men who respect a shooter (defense.py: keep)
+            cov['keep'] = {x: {**f, 'at': ev(f.get('at', 0.0), {**marks, **mk}, 99.0)} for x, f in cov['keep'].items()}
         if cov.get('rim'):                                              # marks of the rotation to the rim (defense.py: rim)
             cov['rim'] = {x: {**f, 'at': ev(f['at'], {**marks, **mk}, 99.0)} for x, f in cov['rim'].items()}
         df = D.Defence(ctx, players, cov, {x: v['at'] for x, v in spec['defence'].items() if 'at' in v})
