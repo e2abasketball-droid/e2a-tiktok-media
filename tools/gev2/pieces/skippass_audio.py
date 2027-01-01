@@ -8,7 +8,7 @@ the ball into the hands on the catches, two sneaker plants, the house getting up
 effects made for E2A, licence in library.json). NO ball bounce ever: the owner's standing rule (18 Nov 2026, kept on 29 Dec) wins over the brief.
 
     python3 tools/gev2/pieces/skippass_audio.py tools/gev2/pieces/stories/zb16-skip-pass.json --anim DIR --out DIR      # -> DIR/mix.wav, DIR/sound.report.json
-    then: python3 tools/audio/e2a_audio_gate.py --events DIR/sfx/events.resolved.json --music DIR/bed.wav --mix DIR/mix.wav
+    then: python3 tools/audio/e2a_audio_gate.py --events DIR/sfx/events.resolved.json --music DIR/music_in_mix.wav --mix DIR/mix.wav
 """
 import argparse
 import json
@@ -137,24 +137,27 @@ def main():
     B = RA.load(f'{a.out}/bed_long.mp3', 2)[:int(round(end * SR))].copy()
     f = int(0.03 * SR)
     B[-f:] *= np.linspace(1, 0, f)[:, None]
+    lift = snd.get('lift_after_voice', 12.0)                            # after the last word nobody speaks for ~8 s (finish + replay): the track comes up so the reel does not drop
+    t = np.arange(len(B)) / SR
+    t0 = words[-1]['end'] + 0.35
+    u = np.clip((t - t0) / 1.0, 0, 1)
+    B *= db(lift * (u * u * (3 - 2 * u) - 1))[:, None].astype(np.float32)       # smoothstep, no bump; the part under the voice goes DOWN by `lift` and the end keeps the file level:
+    pk = float(np.abs(B).max())                                                   # a lift upwards clipped the 24-bit bed (ZB-10 found the same); the trim below absorbs both scalings
+    if pk > 0.89:
+        B *= 0.89 / pk                                                            # -1 dBFS of headroom in the file
     RA.save(B, f'{a.out}/bed.wav')
     V = RA.load(f'{a.out}/voice.wav', 2)
     k = min(len(V), len(B))
     sp = RA.speech(words, k)
     trim = (RA.loud(V[:k][sp]) - under) - RA.loud(B[:k][sp])          # measured while he speaks: the brief's 18 dB hold there
-    lift = snd.get('lift_after_voice', 12.0)                            # after the last word nobody speaks for ~8 s (finish + replay): the track comes up a little so the reel does not drop
-    t = np.arange(len(B)) / SR
-    t0 = words[-1]['end'] + 0.35
-    u = np.clip((t - t0) / 1.0, 0, 1)
-    B *= db(lift * u * u * (3 - 2 * u))[:, None].astype(np.float32)             # smoothstep: no bump
-    RA.save(B, f'{a.out}/bed.wav')
+    RA.save(B * db(trim), f'{a.out}/music_in_mix.wav')                 # the bed at its level in the mix (the audio gate reads --music at file level: ZB-10)
     rr = lambda x: round(float(x), 3)
     # no effect on the cut hook -> read: it falls inside "layup." (the take is continuous) and the standard bans effects over words
     E = [dict(id='room', type='SPACE_REVEAL', t=rr(m['room']), rel_db=-17, visual='the picture stops on X2 in the paint: the free floor around One lights up'),
          dict(id='net', type='NET', t=rr(m['net']), rel_db=-11, visual='the three through the net'),
-         dict(id='replay', type='SECOND_READ', t=rr(m['replay']), rel_db=-18, visual='cut to the REPLAY from above'),
-         dict(id='alt', type='OPTION_ACCENT', sound='accent_option_1', t=rr(m['alt0']), rel_db=-17, visual='if X2 stays up: the short pass to Four, one dashed line'),
-         dict(id='skip', type='OPTION_ACCENT', sound='accent_option_2', t=rr(m['alt1'] - 0.1), rel_db=-17, visual='he dropped: the route over the help, then the question')]
+         dict(id='replay', type='SECOND_READ', t=rr(m['replay']), rel_db=snd.get('replay_db', -15), visual='cut to the REPLAY from above'),
+         dict(id='alt', type='OPTION_ACCENT', sound='accent_option_1', t=rr(m['alt0']), rel_db=snd.get('tail_fx_db', -11), visual='if X2 stays up: the short pass to Four, one dashed line'),
+         dict(id='skip', type='OPTION_ACCENT', sound='accent_option_2', t=rr(m['alt1'] - 0.1), rel_db=snd.get('tail_fx_db', -11), visual='he dropped: the route over the help, then the question')]   # after the lift the tail effects sit higher against the voice ref, or the music buries them (ZB-10: about -10 / -6)
     json.dump({'version': S['id'], 'fps': V1.FPS, 'voice': f'{a.out}/voice.wav', 'words': told, 'duration': end, 'density': {'max_events': 8, 'max_impacts': 2, 'merge_window_s': 0.6}, 'events': E},
               open(f'{a.out}/events.json', 'w'), indent=1)
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'

@@ -181,7 +181,9 @@
   "court": null,
   "lift_after_voice": 12.0,
   "track": "music/cinematic/cine-09.mp3",
-  "note": "voice = the one raw take (take-nathaniel.mp3) stretched once with atempo 0.83 to 177 wpm (brief 165-180); court = null: no crowd/sneakers (E2A Sound Design Standard, like the rest of the series); set e.g. -22 to add the low court layer the brief asked for"
+  "note": "voice = the one raw take (take-nathaniel.mp3) stretched once with atempo 0.83 to 177 wpm (brief 165-180); court = null: no crowd/sneakers (E2A Sound Design Standard, like the rest of the series); set e.g. -22 to add the low court layer the brief asked for",
+  "tail_fx_db": -5.0,
+  "replay_db": -13.0
  },
  "script": "template/tactical/episodes/zb16skip/script.json",
  "safe": [
