@@ -1,242 +1,242 @@
 {
- "about": "ZB-10 Nathaniel take (flow 9unAvgKavHavqFUsIGpt, gen 7DpmJivw4ZLd47RFL9Jd, 282 cr) read at 206 wpm; brief 165-180 wpm: the SAME take time-stretched once, ffmpeg rubberband tempo=0.865 formant preserved (template/public/zb10/take-178.flac, 16.0 s, 178 wpm; never regenerated). Words = the waveform-remapped times of zb10-weakside-dump-off.words.json x 1/0.865 (silencedetect on the stretched take: every pause within 0.04 s). Seconds of the take = seconds of the film.",
+ "about": "ZB-10 Nathaniel take (flow 9unAvgKavHavqFUsIGpt, gen 7DpmJivw4ZLd47RFL9Jd, 282 cr) read at 206 wpm; brief 165-180 wpm: the SAME take time-stretched once, ffmpeg rubberband tempo=0.865 formant preserved (template/public/zb10/take-178.flac, 16.0 s, 178 wpm; never regenerated). Word times = REAL Scribe STT (eleven_scribe_v1, 132 cr, flow 9unAvgKavHavqFUsIGpt, generation kfVShqfFAxPmkVIHUjCZ) of the final mix template/public/zb10/qc-mix-master.mp3 (voice from film 0): 47/47 words = the script. Spelling of the script kept (Five, Four). The remapped TTS alignment had mid-phrase words up to 0.23 s early (\"pass\").",
  "tempo": 0.865,
- "source": "zb10-weakside-dump-off.words.json",
+ "source": "Scribe STT of qc-mix-master.mp3 (words in film seconds)",
  "words": [
   {
    "word": "The",
-   "start": 0.058,
-   "end": 0.069
+   "start": 0.08,
+   "end": 0.16
   },
   {
    "word": "first",
-   "start": 0.209,
-   "end": 0.348
+   "start": 0.24,
+   "end": 0.5
   },
   {
    "word": "pass",
-   "start": 0.442,
-   "end": 0.72
+   "start": 0.6,
+   "end": 0.9
   },
   {
    "word": "beats",
-   "start": 0.906,
-   "end": 1.185
+   "start": 1.06,
+   "end": 1.32
   },
   {
    "word": "one",
-   "start": 1.279,
-   "end": 1.464
+   "start": 1.48,
+   "end": 1.66
   },
   {
    "word": "defender.",
-   "start": 1.557,
-   "end": 2.254
+   "start": 1.72,
+   "end": 2.22
   },
   {
    "word": "The",
-   "start": 2.451,
-   "end": 2.531
+   "start": 2.52,
+   "end": 2.62
   },
   {
    "word": "next",
-   "start": 2.61,
-   "end": 2.851
+   "start": 2.7,
+   "end": 2.98
   },
   {
    "word": "one",
-   "start": 2.931,
-   "end": 3.091
+   "start": 3.08,
+   "end": 3.22
   },
   {
    "word": "beats",
-   "start": 3.171,
-   "end": 3.332
+   "start": 3.34,
+   "end": 3.58
   },
   {
    "word": "the",
-   "start": 3.412,
-   "end": 3.491
+   "start": 3.64,
+   "end": 3.74
   },
   {
    "word": "help.",
-   "start": 3.571,
-   "end": 4.012
+   "start": 3.8,
+   "end": 4.12
   },
   {
    "word": "Get",
-   "start": 4.462,
-   "end": 4.551
+   "start": 4.56,
+   "end": 4.68
   },
   {
    "word": "it",
-   "start": 4.64,
-   "end": 4.731
+   "start": 4.72,
+   "end": 4.8
   },
   {
    "word": "to",
-   "start": 4.775,
-   "end": 4.82
+   "start": 4.86,
+   "end": 4.96
   },
   {
    "word": "the",
-   "start": 4.909,
-   "end": 4.998
+   "start": 5,
+   "end": 5.08
   },
   {
    "word": "corner,",
-   "start": 5.176,
-   "end": 5.489
+   "start": 5.16,
+   "end": 5.5
   },
   {
    "word": "then",
-   "start": 5.622,
-   "end": 5.801
+   "start": 5.74,
+   "end": 5.94
   },
   {
    "word": "feed",
-   "start": 5.89,
-   "end": 6.158
+   "start": 6.04,
+   "end": 6.3
   },
   {
    "word": "Five",
-   "start": 6.247,
-   "end": 6.514
+   "start": 6.4,
+   "end": 6.68
   },
   {
    "word": "on",
-   "start": 6.56,
-   "end": 6.603
+   "start": 6.72,
+   "end": 6.8
   },
   {
    "word": "the",
-   "start": 6.694,
-   "end": 6.783
+   "start": 6.84,
+   "end": 6.94
   },
   {
    "word": "block.",
-   "start": 6.961,
-   "end": 7.318
+   "start": 7,
+   "end": 7.3
   },
   {
    "word": "Freeze",
-   "start": 7.607,
-   "end": 7.768
+   "start": 7.68,
+   "end": 7.98
   },
   {
    "word": "it.",
-   "start": 7.821,
-   "end": 8.116
+   "start": 8.06,
+   "end": 8.2
   },
   {
    "word": "See",
-   "start": 8.532,
-   "end": 8.615
+   "start": 8.62,
+   "end": 8.74
   },
   {
    "word": "the",
-   "start": 8.699,
-   "end": 8.783
+   "start": 8.8,
+   "end": 8.88
   },
   {
    "word": "other",
-   "start": 8.867,
-   "end": 8.95
+   "start": 8.94,
+   "end": 9.12
   },
   {
    "word": "low",
-   "start": 9.034,
-   "end": 9.118
+   "start": 9.18,
+   "end": 9.3
   },
   {
    "word": "defender",
-   "start": 9.201,
-   "end": 9.62
+   "start": 9.36,
+   "end": 9.74
   },
   {
    "word": "crossing",
-   "start": 9.746,
-   "end": 9.955
+   "start": 9.82,
+   "end": 10.16
   },
   {
    "word": "the",
-   "start": 9.997,
-   "end": 10.038
+   "start": 10.2,
+   "end": 10.28
   },
   {
    "word": "lane?",
-   "start": 10.164,
-   "end": 10.624
+   "start": 10.34,
+   "end": 10.58
   },
   {
    "word": "Four",
-   "start": 10.948,
-   "end": 11.187
+   "start": 11.02,
+   "end": 11.26
   },
   {
    "word": "waits",
-   "start": 11.267,
-   "end": 11.506
+   "start": 11.38,
+   "end": 11.64
   },
   {
    "word": "until",
-   "start": 11.627,
-   "end": 11.746
+   "start": 11.7,
+   "end": 11.96
   },
   {
    "word": "he",
-   "start": 11.786,
-   "end": 11.827
+   "start": 11.98,
+   "end": 12.06
   },
   {
    "word": "commits.",
-   "start": 11.906,
-   "end": 12.624
+   "start": 12.12,
+   "end": 12.56
   },
   {
    "word": "One",
-   "start": 12.775,
-   "end": 12.867
+   "start": 12.92,
+   "end": 13.08
   },
   {
    "word": "quick",
-   "start": 12.961,
-   "end": 13.053
+   "start": 13.16,
+   "end": 13.36
   },
   {
    "word": "pass",
-   "start": 13.192,
-   "end": 13.332
+   "start": 13.42,
+   "end": 13.64
   },
   {
    "word": "across",
-   "start": 13.424,
-   "end": 13.703
+   "start": 13.7,
+   "end": 14.0
   },
   {
    "word": "the",
-   "start": 13.795,
-   "end": 13.889
+   "start": 14.06,
+   "end": 14.16
   },
   {
    "word": "rim",
-   "start": 14.074,
-   "end": 14.26
+   "start": 14.22,
+   "end": 14.44
   },
   {
    "word": "and",
-   "start": 14.399,
-   "end": 14.539
+   "start": 14.56,
+   "end": 14.66
   },
   {
    "word": "Four",
-   "start": 14.724,
-   "end": 14.91
+   "start": 14.86,
+   "end": 15.1
   },
   {
    "word": "finishes.",
-   "start": 15.002,
-   "end": 15.838
+   "start": 15.24,
+   "end": 15.82
   }
  ]
 }

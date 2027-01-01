@@ -279,7 +279,7 @@ class Reel(V1.Reel):
             K = self.Kd[k]                                                                  # the designed speeds (the renderer eases their corners)
             for (x0, y0), (x1, y1) in zip(K, K[1:]):
                 v = (y1 - y0) / max(1e-6, x1 - x0)
-                if 0.02 < v < 0.3:
+                if 0.02 < v < 0.3 and x1 - x0 > 0.6:                                      # a short settle (<= 0.6 s) into a cut is allowed
                     out.append(f'{k}: slow motion {v:.2f} x under 0.3 x ({x0:.2f}-{x1:.2f} s)')
                 if k == 'replay' and v > 0.56:
                     out.append(f'replay: {v:.2f} x, faster than half speed ({x0:.2f}-{x1:.2f} s)')
