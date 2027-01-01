@@ -1,5 +1,5 @@
 {
- "source": "real Scribe STT (eleven_scribe_v1, generation sbPVaY1UtgwAtuTBDC7K) of the ONE Nathaniel take (generation FEssQ8vkXJGDZ14LpPlP, template/public/zb07/take-nathaniel.mp3), times divided by 0.86 = the take time-stretched to tempo 0.86 (rubberband, pitch kept) that the reel uses",
+ "source": "real Scribe STT (eleven_scribe_v1, generation sbPVaY1UtgwAtuTBDC7K) of the ONE Nathaniel take (generation FEssQ8vkXJGDZ14LpPlP, template/public/zb07/take-nathaniel.mp3), times divided by 0.86 = the take time-stretched to tempo 0.86 (ffmpeg atempo=0.86, WSOLA, pitch kept: template/public/zb07/take-nathaniel-tempo086.flac) that the reel uses",
  "stretch": 0.86,
  "words": [
   {
