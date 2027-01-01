@@ -210,7 +210,7 @@ class Reel(V1.Reel):
         film = lambda k, p: self.t(k) + clip_at(self.shots[self.at[k]]['time'], p)
         sw = film('swing', M['swing.release'])
         L = [H(Ti['swing'], sw - 0.1, film('swing', M['corner.release']) - 0.15, A(size=92, min=60)),
-             H(Ti['flash'], film('swing', M['flash.start']) - 0.05, film('swing', M['elbow.release']) - 0.1, A(size=92, min=60)),
+             H(Ti['flash'], film('swing', M['flash.start']) - 0.05 + S.get('flash_delay', 0.0), film('swing', M['elbow.release']) - 0.1, A(size=92, min=60)),   # flash_delay: wait for the corner pass line to fade (title + pass + route = 3 graphics)
              H(Ti['seal'], s('Four') - 0.05, s(S.get('seal_off', 'One')) - 0.35, A(size=92, min=60))]
         rep = self.t('replay')
         L.append({'type': 'replay', 't0': round(rep + 0.08, 3), 't1': round(rep + self.replay_run - 0.05, 3), 'args': {'label': 'REPLAY'}})
