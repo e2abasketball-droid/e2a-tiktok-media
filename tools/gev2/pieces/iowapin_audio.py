@@ -2,9 +2,12 @@
 """Sound of the double pin reel (iowapin.py, E2A Zone Busters 03): ONE continuous Nathaniel take (voice-dynamics --preserve: never padded, moved or turned down), a licensed
 track from music/cinematic 18 dB or more under the voice (brief), a few sounds from the E2A library on frames the film knows. No ball bounce, no shoes, no crowd (owner rule 18 Nov 2026):
 the two pins are soft screen impacts, the pause a soft shutter, the made three the net, the question a soft sting: five sounds in 22 s (guide 5-10 per ~37 s).
+The bed is ridden SENTENCE BY SENTENCE (every sentence 18 dB or more under the voice, not only the average: cine-03 builds after the hook and left "Watch both
+defenders on the right." at 15.9 dB) and lifted after the last word (story sound.outro_lift_db), so the silent replay and question do not play as dead air on a phone;
+it comes back down into the loop (the reel starts again under the voice).
 
     python3 tools/gev2/pieces/iowapin_audio.py tools/gev2/pieces/stories/zb03-iowa-double-pin.json --voice take.mp3 --anim DIR --out DIR      # -> DIR/mix.wav, DIR/sound.report.json
-    then: python3 tools/audio/e2a_audio_gate.py --events DIR/events.resolved.json --music DIR/bed.wav --mix DIR/mix.wav
+    then: python3 tools/audio/e2a_audio_gate.py --events DIR/sfx/events.resolved.json --music DIR/bed_mix.wav --mix DIR/mix.wav
 """
 import argparse
 import json
@@ -21,6 +24,53 @@ from gev2.pieces import reads_audio as RA  # noqa: E402
 from gev2.pieces import shortroll as SR  # noqa: E402
 
 TRACK = 'music/cinematic/cine-03.mp3'          # licensed library track (music/cinematic)
+
+
+def sentences(words):
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if w['word'].rstrip()[-1:] in '.?!':
+            out, cur = out + [cur], []
+    return out + ([cur] if cur else [])
+
+
+def box(x, s):
+    """moving average over s seconds (same length, edges held)"""
+    n = max(1, int(s * RA.SR)) | 1
+    c = np.cumsum(np.pad(x, (n // 2, n // 2), mode='edge'), dtype=np.float64)
+    return (c[n - 1:] - np.concatenate([[0.0], c[:-n]])) / n
+
+
+def ratios(V, B, words, g=None):
+    """[(sentence, voice LUFS - bed LUFS)] while that sentence is spoken; g = dB curve on the bed"""
+    Bg = B if g is None else B * (10 ** (g / 20))[:, None].astype(np.float32)
+    out = []
+    for s in sentences(words):
+        m = RA.speech(s, len(V))
+        out.append((' '.join(w['word'] for w in s), round(RA.loud(V[m]) - RA.loud(Bg[m]), 2)))
+    return out
+
+
+def ride(V, B, words, under, pad=0.2, smooth=0.3):
+    """dB curve for the bed: every sentence gets the music `under` dB or more under the voice (what it lacks, over the sentence +- pad, smoothed)"""
+    raw = np.zeros(len(V))
+    for _ in range(10):
+        g = box(raw, smooth)
+        lack = [(s, under - r) for s, r in zip(sentences(words), [r for _, r in ratios(V, B, words, g)])]
+        if all(x <= 0.02 for _, x in lack):
+            return g
+        for s, x in lack:
+            if x > 0.02:
+                raw[max(0, int((s[0]['start'] - pad) * RA.SR)):int((s[-1]['end'] + pad) * RA.SR)] -= x + 0.05
+    raise SystemExit('the bed could not be ridden under every sentence')
+
+
+def outro(n, up_at, down_at, end, lift, up=0.6):
+    """+lift dB on the bed from up_at (after the last word) in `up` s, held under the replay and the question, back to 0 from down_at to the end of the reel"""
+    t = np.arange(n) / RA.SR
+    s = lambda u: u * u * (3 - 2 * u)
+    return lift * (s(np.clip((t - up_at) / up, 0, 1)) - s(np.clip((t - down_at) / max(1e-3, end - down_at), 0, 1)))
 
 
 def curve(S):
@@ -70,6 +120,17 @@ def main():
     k = min(len(V), len(B))
     s = RA.speech(words, k)
     trim = (RA.loud(V[:k][s]) - under) - RA.loud(B[:k][s])
+    snd = S.get('sound', {})
+    Bt = B[:k] * np.float32(10 ** (trim / 20))
+    g = ride(V[:k], Bt, words, snd.get('under_each', under)) if snd.get('ride', True) else np.zeros(k)
+    lift = snd.get('outro_lift_db', 0.0)
+    if lift:
+        g = g + outro(k, words[-1]['end'] + snd.get('lift_after', 0.12), m['question'][1], end, lift)
+    per = ratios(V[:k], Bt, words, g)
+    assert min(r for _, r in per) >= 18, f'brief: the music 18 dB or more under the voice in every sentence: {per}'
+    Bm = B.copy()
+    Bm[:k] *= (10 ** (g / 20))[:, None].astype(np.float32)
+    RA.save(Bm, f'{a.out}/bed_mix.wav')
     E = [dict(id='pin4', type='SCREEN_IMPACT', t=m['pin4_set'], rel_db=-17, visual='four sets the pin on the top defender (the bar appears)'),
          dict(id='pin5', type='SCREEN_IMPACT', t=m['pin5_set'], rel_db=-17, visual='five sets the pin on the bottom defender (the second bar)'),
          dict(id='decision', type='DECISION_FREEZE', sound='shutter_soft_b', t=m['decision_freeze'], rel_db=-17, visual='the picture stops: both pinned men must choose, the free floor of 2 lights up'),
@@ -79,8 +140,9 @@ def main():
               open(f'{a.out}/events.json', 'w'), indent=1)
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
-    print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', f'{trim:.2f}').stdout[-800:])
-    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'voice_cut_s': cut, 'voice_cut_level_db': round(quiet, 1),
+    print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed_mix.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', f'{trim:.2f}').stdout[-800:])
+    json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_under_voice_per_sentence_db': per,
+               'bed_ride_db': [round(float(g.min()), 2), round(float(g.max()), 2)], 'outro_lift_db': lift, 'voice_cut_s': cut, 'voice_cut_level_db': round(quiet, 1),
                'voice': 'one continuous Nathaniel take, processed with voice-dynamics --preserve', 'track': json.load(open(f'{a.out}/music.report.json'))},
               open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))

@@ -84,6 +84,7 @@
  "sound": {
   "track": "music/cinematic/cine-03.mp3",
   "under": 18.5,
+  "outro_lift_db": 8,
   "presence": [
    0,
    5,

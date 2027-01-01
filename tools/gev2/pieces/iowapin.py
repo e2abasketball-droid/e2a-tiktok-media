@@ -21,13 +21,15 @@ import math
 import os
 import sys
 
+import numpy as np
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path[:0] = [os.path.join(ROOT, 'tools', 'gev2'), os.path.join(ROOT, 'tools')]
 from gev2.pieces import reads as RD  # noqa: E402
 from gev2.pieces import shortroll as V1  # noqa: E402
 from gev2.pieces import tactical as T  # noqa: E402
-from gev2.pieces.tactical21 import clip_at, follow  # noqa: E402
+from gev2.pieces.tactical21 import clip_at, follow, play_at  # noqa: E402
 
 FPS = V1.FPS
 ALL = RD.ALL
@@ -36,6 +38,61 @@ CLOCKED = ('setup', 'pins', 'finish', 'catch')
 WHITE, GOLD, ICE = '#FFFFFF', '#C9A24D', '#9FC3E6'
 SAFE = (0.04, 0.15, 0.215, 0.30)          # left, right, top, bottom kept free: titles above, subtitles below, the apps' buttons on the right (brief: right 15 %)
 CAST = {'point': 'O1', 'shooter': 'O2', 'passer': 'O3', 'top_pin': 'O4', 'low_pin': 'O5', 'top': 'X2', 'low': 'X4', 'ball_d': 'X1', 'wing_d': 'X3', 'mid': 'X5'}
+STEP = 1 / 60                             # dense time keys: the renderer's curve (monotone cubic, vfx/time.ts playAt = tactical21.play_at) follows them
+
+
+def keys_of(t, p, C):
+    """dense keys (every STEP s and every anchor clip second C) of the play curve sampled on the fine grid t -> p"""
+    K = sorted({round(c, 4) for c in C} | {round(k * STEP, 4) for k in range(int(C[-1] / STEP) + 1)})
+    return [[c, round(float(np.interp(c, t, p)), 5)] for c in K if c <= C[-1] + 1e-9]
+
+
+def speedmap(A, ramps=None, fine=1 / 1200):
+    """[[clip s, play s]] anchors -> (dense keys, run speeds): the play runs at a TRUE constant speed between two anchors and changes speed only on a linear ramp
+    ramps[j] = (a, z): from a s before anchor j to z s after it (z = 0: the ramp ends on the anchor, e.g. a brake into a freeze). Every anchor is met exactly
+    (one linear system for the run speeds). Through a few sparse keys the renderer's cubic bulged: 0.78-1.23x in the pins and 1.32x coming out of the last
+    freeze (LEEME_HILOS ZB-07 / ZB-09); with dense keys it draws these runs and ramps."""
+    ramps = ramps or {}
+    n = len(A)
+    C, P = [a[0] for a in A], [a[1] for a in A]
+    az = [(0.0, 0.0)] + [tuple(ramps.get(j, (0.0, 0.0))) for j in range(1, n - 1)] + [(0.0, 0.0)]
+    M, y = np.zeros((n - 1, n - 1)), np.zeros(n - 1)
+    for i in range(n - 1):                                                          # run i between anchors i and i + 1
+        a0, z0 = az[i]
+        a1, z1 = az[i + 1]
+        if z0 > 0:                                                                  # the end of the ramp on anchor i: from v(c_i) to v_i
+            f = a0 / (a0 + z0)
+            M[i, i - 1] += z0 / 2 * (1 - f)
+            M[i, i] += z0 / 2 * (1 + f)
+        M[i, i] += (C[i + 1] - a1) - (C[i] + z0)
+        if a1 > 0:                                                                  # the start of the ramp on anchor i + 1: from v_i to v(c_i+1)
+            g = a1 / (a1 + z1)
+            M[i, i] += a1 / 2 * (2 - g)
+            M[i, i + 1] += a1 / 2 * g
+        y[i] = P[i + 1] - P[i]
+    v = np.linalg.solve(M, y)
+    t = np.arange(0, C[-1] + fine / 2, fine)
+    i = np.clip(np.searchsorted(C, t, side='right') - 1, 0, n - 2)
+    sp = v[i].astype(float)
+    for j in range(1, n - 1):
+        a, z = az[j]
+        if a + z > 0:
+            w = (t >= C[j] - a) & (t <= C[j] + z)
+            sp[w] = v[j - 1] + (v[j] - v[j - 1]) * (t[w] - (C[j] - a)) / (a + z)
+    p = P[0] + np.concatenate([[0.0], np.cumsum((sp[1:] + sp[:-1]) / 2 * np.diff(t))])
+    return keys_of(t, p, C), [round(float(x), 4) for x in v]
+
+
+def launch(p0, c1, p1, v, creep=0.003, hold=0.0):
+    """a held picture from clip 0 (play p0, creeping `creep` s of play) that ends at clip c1 on play p1 moving at v x real time: the speed rises as a smoothstep
+    over the last 2 (p1 - p0 - creep) / v seconds, so it never goes over v (the reel loops into a shot that runs at v). Returns (dense keys, start of the rise)"""
+    r = 2 * (p1 - p0 - creep) / v
+    r0 = c1 - r
+    assert r0 >= hold, f'no room to start the play again: {r:.2f} s needed, {c1 - hold:.2f} s left'
+    t = np.arange(0, c1 + 1 / 2400, 1 / 1200)
+    u = np.clip((t - r0) / r, 0, 1)
+    p = p0 + creep * np.clip(t / r0, 0, 1) + v * r * (u ** 3 - u ** 4 / 2)          # integral of v * (3u^2 - 2u^3)
+    return keys_of(t, p, [0.0, r0, c1]), r0
 
 
 class Reel(V1.Reel):
@@ -141,7 +198,9 @@ class Reel(V1.Reel):
         k4 = w('pins') + v
         k5 = w('pins', a=self.say('Five')) + v
         stop = w('one.') - S.get('stop_before_one', 0.08)                         # the picture stops as "one" is said
-        K = self.seg([[0, p0], [k4, M['pin4.set']], [k5, M['pin5.set']], [stop, self.p_dec], [d, self.p_dec + 0.003]])
+        R = S.get('pins_ramps', {'1': [0.2, 0.2], '2': [0.12, 0.12], '3': [0.1, 0.0]})  # soft speed changes on the two pins, a 0.1 s brake into the decision frame
+        K, self.pins_runs = speedmap([[0, p0], [k4, M['pin4.set']], [k5, M['pin5.set']], [stop, self.p_dec], [d, self.p_dec + 0.003]], {int(j): r for j, r in R.items()})
+        self.pins_stop = stop
         self.pins_end = K[-1][1]
         cc = lambda t: clip_at(K, t)
         fl = self.bars({'top': cc(M['pin4.set']) - 0.05, 'low': cc(M['pin5.set']) - 0.05}, d) + \
@@ -216,7 +275,9 @@ class Reel(V1.Reel):
         assert tail > 0.15, tail
         glide = S.get('close_glide', 1.2)
         g0 = d - tail - glide
-        K = self.seg([[0, self.p_dec], [g0 + glide, self.p_dec + 0.003], [d, self.hook_start - 1 / FPS]])
+        H = self.shots[self.at['hook']]['time']
+        self.hook_speed = (H[-1][1] - H[0][1]) / (H[-1][0] - H[0][0])
+        K, self.close_rise = launch(self.p_dec, d, self.hook_start - 1 / FPS, self.hook_speed, hold=g0)   # held under the question, then up to the hook's speed (the loop)
         h0 = {k: self.hook_cam[0]['rig'][k] for k in ('type', 'target', 'dist', 'pitch', 'yaw', 'fov')}
         cam = T.moves(self.QUESTION, [(g0, g0 + glide, h0)], d, push=0)
         self.close_cam = cam
@@ -233,7 +294,7 @@ class Reel(V1.Reel):
         H = lambda lines, t0, t1, auto, beat=None: {'type': 'headline', 't0': round(t0, 3), 't1': round(t1, 3), 'args': {'lines': lines, 'at': [0.0] * len(lines), 'plate': False, 'auto': auto},
                                                    **({'beat': beat} if beat else {})}
         A = lambda **k: {'prefer': 'top', 'align': ['left', 'center'], 'min_dur': 0.9, **k}                # never in the right 15 % (brief)
-        pins_stop = t('pins') + next(u[0] for u, v in zip(self.shots[self.at['pins']]['time'], self.shots[self.at['pins']]['time'][1:]) if abs(v[1] - u[1]) < 0.01)
+        pins_stop = t('pins') + self.pins_stop
         catch = self.film('catch', self.M['skip.catch'])
         skip = self.film('finish', self.M['skip.release'])
         L = [H(Ti['shift'], s('goes') + 0.08, s('Four') + 0.4, A(size=84, min=56)),
@@ -265,6 +326,11 @@ class Reel(V1.Reel):
     def film(self, k, p):
         return self.t(k) + clip_at(self.shots[self.at[k]]['time'], p)
 
+    def speeds(self, k):
+        """[(clip s of the shot, x real time)] of every frame of shot k, on the renderer's curve"""
+        K = self.shots[self.at[k]]['time']
+        return [(i / FPS, (play_at(K, (i + 1) / FPS) - play_at(K, i / FPS)) * FPS) for i in range(int(round(self.d(k) * FPS)))]
+
     def check(self):
         out, b, M, s = [], self.b, self.M, self.say
         last = None
@@ -294,19 +360,24 @@ class Reel(V1.Reel):
             out.append('catch: the shot ends before the net has moved')
         if self.shots[self.at['hook']]['time'][-1][1] > M['shot.release'] - 0.1:
             out.append('hook: the ball leaves the hands inside the hook (the outcome must not be seen)')
-        for kk in ('hook', 'setup', 'pins', 'finish', 'catch'):                      # main action: real speed, a little slower at most, or a freeze
-            K = self.shots[self.at[kk]]['time']
-            for (x0, y0), (x1, y1) in zip(K, K[1:]):
-                v = (y1 - y0) / max(1e-6, x1 - x0)
-                if 0.02 < v < 0.7 and x1 - x0 > 0.2:
-                    out.append(f'{kk}: slow motion {v:.2f} x ({x0:.2f}-{x1:.2f} s)')
-                if v > 1.1:
-                    out.append(f'{kk}: time runs {v:.2f} x faster than real ({x0:.2f}-{x1:.2f} s)')
-        K = self.shots[self.at['replay']]['time']
-        for (x0, y0), (x1, y1) in zip(K, K[1:]):
-            v = (y1 - y0) / max(1e-6, x1 - x0)
-            if v > 0.56:
-                out.append(f'replay: {v:.2f} x, a replay runs at half speed or slower')
+        V = {kk: self.speeds(kk) for kk in ('hook', 'setup', 'pins', 'finish', 'catch', 'replay', 'close')}   # what the renderer draws, frame by frame (not the chords between keys)
+        for kk in ('hook', 'setup', 'pins', 'finish', 'catch', 'close'):             # main action: real speed, a little slower at most, or a freeze; the loop rises from the freeze
+            fast = [(t, v) for t, v in V[kk] if v > 1.05]
+            if fast:
+                out.append(f'{kk}: time runs {max(v for _, v in fast):.2f} x faster than real ({fast[0][0]:.2f}-{fast[-1][0]:.2f} s of the shot)')
+            slow = 0.0
+            for t, v in V[kk] if kk != 'close' else ():
+                slow = slow + 1 / FPS if 0.02 < v < 0.7 else 0.0
+                if slow > 0.2 + 1e-6:
+                    out.append(f'{kk}: slow motion {v:.2f} x ({t - slow:.2f}-{t:.2f} s of the shot)')
+                    break
+        top = max(v for _, v in V['replay'])
+        if top > 0.56:
+            out.append(f'replay: {top:.2f} x, a replay runs at half speed or slower')
+        if abs(V['close'][-1][1] - self.hook_speed) > 0.08:
+            out.append(f"close: it runs {V['close'][-1][1]:.2f} x into the hook that runs {self.hook_speed:.2f} x (the loop jumps)")
+        if self.close_rise < self.q_window[1]:
+            out.append('close: the play starts again under the question')
         K = self.shots[self.at['close']]['time']
         if abs(K[-1][1] + 1 / FPS - self.hook_start) > 0.02:
             out.append(f'close: the last picture ({K[-1][1]:.3f}) does not lead into the first one ({self.hook_start:.3f})')
@@ -332,7 +403,7 @@ class Reel(V1.Reel):
     def moments(self):
         """film seconds of what the eye must catch (for the sound, the stills and the report)"""
         M, b = self.M, self.b
-        frz = lambda k: round(self.t(k) + next(u[0] for u, v in zip(self.shots[self.at[k]]['time'], self.shots[self.at[k]]['time'][1:]) if abs(v[1] - u[1]) < 0.01), 3)
+        frz = lambda k: round(self.t(k) + self.pins_stop, 3)
         return {'swing_release': round(self.film('setup', M['swing.release']), 3), 'swing_catch': round(self.film('setup', M['swing.catch']), 3),
                 'pin4_set': round(self.film('pins', M['pin4.set']), 3), 'pin5_set': round(self.film('pins', M['pin5.set']), 3), 'decision_freeze': frz('pins'),
                 'skip_release': round(self.film('finish', M['skip.release']), 3), 'contact_pin4': round(self.film('finish', M['contact.pin4']), 3),
