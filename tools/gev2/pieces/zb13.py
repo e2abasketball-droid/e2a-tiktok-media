@@ -69,7 +69,9 @@ class Reel(V1.Reel):
         # so every shot frames only the players its idea needs (the formation and the replay need all of them)
         fit = lambda ids, times, c, rest=0.5, rim=False, extra=(): T.fit(b.crowd(ids, times, rim=rim, extra=extra), c[0], c[1], c[2], SAFE, rest=rest)
         hs, hr = M['slide.start'], M['feed.release'] - 0.1
-        self.HOOK = fit(['O3', 'O4', 'X4', 'X5'], [hs, (hs + hr) / 2, hr], C['hook'], rim=True)      # the ball in the corner, the runner, Four behind him
+        # Four sliding in behind the runner while he sprints out towards the ball: the corner (the ball) stays out of the opening, it would double the
+        # width of the group and shrink the players from 152 to 116 px (measured on the final plate); the runner leaving the picture says where the ball is
+        self.HOOK = fit(['O4', 'X4', 'X5'], [hs, (hs + hr) / 2, hr], C['hook'], rim=True)
         self.ASK0 = fit(['O3', 'O4', 'X4', 'X5'], [M['corner.catch'] - 0.15, M['corner.catch'], M['X4.go']], C['hook'])
         self.FORM = fit(ALL, [0.6, 1.2, 1.8, 2.4, 3.0], C['formation'])
         self.SWING = fit(['O2', 'O3', 'O5', 'X1', 'X3', 'X4', 'X5'], [3.0, M['corner.release'], M['corner.catch'], M['X4.go']], C['swing'])
