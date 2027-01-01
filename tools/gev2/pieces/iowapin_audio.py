@@ -128,8 +128,10 @@ def main():
         g = g + outro(k, words[-1]['end'] + snd.get('lift_after', 0.12), m['question'][1], end, lift)
     per = ratios(V[:k], Bt, words, g)
     assert min(r for _, r in per) >= 18, f'brief: the music 18 dB or more under the voice in every sentence: {per}'
-    Bm = B.copy()
-    Bm[:k] *= (10 ** (g / 20))[:, None].astype(np.float32)
+    Bm = B * np.float32(10 ** (trim / 20))                                         # the trim goes INTO the bed before the ride and the lift: the file is 24-bit PCM, so a lifted
+    Bm[:k] *= (10 ** (g / 20))[:, None].astype(np.float32)                         # full-level bed would be hard-clipped on disk and only then turned down (LEEME ZB-06)
+    peak = float(np.abs(Bm).max())
+    assert peak < 0.99, f'the ridden bed clips ({peak:.3f})'
     RA.save(Bm, f'{a.out}/bed_mix.wav')
     E = [dict(id='pin4', type='SCREEN_IMPACT', t=m['pin4_set'], rel_db=-17, visual='four sets the pin on the top defender (the bar appears)'),
          dict(id='pin5', type='SCREEN_IMPACT', t=m['pin5_set'], rel_db=-17, visual='five sets the pin on the bottom defender (the second bar)'),
@@ -140,9 +142,9 @@ def main():
               open(f'{a.out}/events.json', 'w'), indent=1)
     T = f'{ROOT}/tools/audio/e2a_sound_events.py'
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
-    print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed_mix.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', f'{trim:.2f}').stdout[-800:])
+    print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed_mix.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', '0').stdout[-800:])
     json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'music_under_voice_per_sentence_db': per,
-               'bed_ride_db': [round(float(g.min()), 2), round(float(g.max()), 2)], 'outro_lift_db': lift, 'voice_cut_s': cut, 'voice_cut_level_db': round(quiet, 1),
+               'bed_ride_db': [round(float(g.min()), 2), round(float(g.max()), 2)], 'outro_lift_db': lift, 'bed_mix_peak': round(peak, 3), 'voice_cut_s': cut, 'voice_cut_level_db': round(quiet, 1),
                'voice': 'one continuous Nathaniel take, processed with voice-dynamics --preserve', 'track': json.load(open(f'{a.out}/music.report.json'))},
               open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))
