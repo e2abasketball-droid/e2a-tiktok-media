@@ -140,7 +140,7 @@ class Reel(V1.Reel):
         sw0, sw1 = cc(M['swing.release']), cc(M['swing.catch'])
         run0 = w('he') - 0.05
         # the 3-2 is gone before the first pass is drawn (one idea at a time: the zone, then the pass; the runner's ring and route are one idea)
-        fl = [{'painter': 'zoneShape', 'args': {'ids': ['X1', 'X2', 'X3', 'X4', 'X5'], 'links': LINKS, 'a': self.S.get('zone_alpha', 0.62), 'word': '3-2', 'at': self.S.get('zone_word_at', [0.0, 4.35]), 'size': 0.6},
+        fl = [{'painter': 'zoneLinks', 'args': {'ids': ['X1', 'X2', 'X3', 'X4', 'X5'], 'links': LINKS, 'a': self.S.get('zone_alpha', 0.62), 'word': '3-2', 'at': self.S.get('zone_word_at', [0.0, 4.35]), 'size': 0.6},
                'clip': [0.15, round(sw0 - 0.07, 3)], 'in': 0.5, 'out': 0.3, 'beat': 'zone'},
               self.pas(c['handler'], self.pos(c['wing'], M['swing.catch']), sw0 - 0.06, sw1 + 0.2, 'swing'),
               {'painter': 'ghostRoute', 'args': {'id': c['runner'], 'from': M['run.start'], 'to': M['corner.catch'], 'color': GOLD, 'k': 0.9}, 'clip': [round(run0, 3), round(d, 3)], 'in': 0.3, 'out': 0.0, 'beat': 'run'}]

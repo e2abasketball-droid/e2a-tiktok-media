@@ -462,9 +462,9 @@ registerPainter('decisionTree', (g, c, a) => {
   }
 });
 /** {at, text, size?, dx?, dy?}: word or number on the floor (words that need a quiet place: spec.labels, vfx/labels.ts) */
-/** {ids?, links: [[a, b], ...], a?: 0.6, w?, draw?, word?: '3-2', at?: [x, y], size?}: the shape of a zone, faint: a thin line from foot to foot between defenders who share the floor and a
+/** zoneLinks {ids?, links: [[a, b], ...], a?: 0.6, w?, draw?, word?: '3-2', at?: [x, y], size?}: the shape of a zone, faint: a thin line from foot to foot between defenders who share the floor and a
  *  quiet open ring under each of them; live (it follows them as they shift), no arrow heads: a shape, not a movement. The word (e.g. '3-2') stands on the floor at `at`. Opt-in (Zone Busters 08) */
-registerPainter('zoneShape', (g, c, a) => {
+registerPainter('zoneLinks', (g, c, a) => {
   const ids = (a.ids ?? Object.keys(c.anim.players).filter((i) => team(i) === 'X')) as string[], on = easeOut(c.since / (a.draw ?? 0.6)), color = col(c, a, 'defence'), k = a.a ?? 0.6, A = g.globalAlpha, r = 0.62;
   g.globalAlpha = A * k;
   for (const [p, q] of (a.links ?? []) as [string, string][]) {
