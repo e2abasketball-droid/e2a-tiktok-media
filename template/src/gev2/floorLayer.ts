@@ -246,10 +246,10 @@ registerPainter('route', (g, c, a) => {
   const pr = a.full ? 1 : clamp01((c.t + (a.lead ?? 0.35) - t0) / Math.max(1e-3, t1 - t0));
   path(g, pts, pr, {color: a.color ?? (a.id.startsWith('X') ? c.pal.defence : c.pal.attack), width: a.width ?? 0.09, ribbon: a.ribbon ?? true, dash: a.dash});
 });
-/** pass line from a to b (players, points or 'ball'): {a, b, progress?} */
+/** pass line from a to b (players, points or 'ball'): {a, b, progress?, arrow?} ; arrow: false = a plain link with no head (opt-in, e.g. the faint lines that name a zone) */
 registerPainter('pass', (g, c, a) => {
   const p = arg(c, a.a), q = arg(c, a.b);
-  path(g, [p, q], a.progress ?? smooth(0, a.draw ?? 0.35, c.since), {color: a.color ?? c.pal.pass, width: a.width ?? 0.07, dash: a.dash ?? [0.26, 0.2], dashOffset: -c.t * 1.6});
+  path(g, [p, q], a.progress ?? smooth(0, a.draw ?? 0.35, c.since), {color: a.color ?? c.pal.pass, width: a.width ?? 0.07, dash: a.dash ?? [0.26, 0.2], dashOffset: -c.t * 1.6, ...(a.arrow === false ? {arrow: false} : {})});
 });
 /** lane: {a, b, w0, w1} */
 registerPainter('corridor', (g, c, a) => corridor(g, arg(c, a.a), arg(c, a.b), a.w0 ?? 0.5, a.w1 ?? 1.4, {color: a.color ?? c.pal.attack, fill: a.fill}));

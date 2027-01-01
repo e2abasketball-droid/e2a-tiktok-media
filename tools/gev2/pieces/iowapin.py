@@ -95,7 +95,7 @@ class Reel(V1.Reel):
     def zone(self, a, z, i=0.45, o=0.3):
         """the 2-3 drawn faint: the top pair, the bottom line (the lines follow the men)"""
         c = self.c
-        return [{'painter': 'pass', 'args': {'a': p, 'b': q, 'color': ICE, 'width': 0.035, 'dash': [], 'draw': 0.45}, 'clip': [round(a, 3), round(z, 3)], 'in': i, 'out': o, 'beat': 'zone'}
+        return [{'painter': 'pass', 'args': {'a': p, 'b': q, 'color': ICE, 'width': 0.035, 'dash': [], 'draw': 0.45, 'arrow': False}, 'clip': [round(a, 3), round(z, 3)], 'in': i, 'out': o, 'beat': 'zone'}
                 for p, q in ((c['ball_d'], c['top']), (c['wing_d'], c['mid']), (c['mid'], c['low']))]
 
     # ---- 1 the hook: 2 armed to shoot, both defenders on the right held by the pins; cut before the ball leaves his hands (no clock: it is the future)
