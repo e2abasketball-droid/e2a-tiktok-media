@@ -7,8 +7,8 @@ with speed, braking <= 7, turning <= 7.5, slides <= 3.6 m/s, sprints <= 6.3 m/s)
 "Beaten", "late help", "hit by the screen" are therefore results of the physics, not of the script.
 
 Coverage dictionary (scenario spec, key "coverage"):
-  scheme        'man' (default) | 'zone23' | 'zone212' | 'zone32'
-  zone32 opt-ins (Zone Busters 11, 1 Jan 2027; nothing changes for the other schemes):
+  scheme        'man' (default) | 'zone23' | 'zone212' | 'zone32dlp'
+  zone32dlp opt-ins (Zone Busters 11 Double Low Post, 1 Jan 2027; own name so it never clashes with ZB-08's 'zone32'; nothing changes for the other schemes):
   follow        {'X4': {'who': 'O5', 'at': 'cut.start', 'lag': 0.95}}   from `at` (resolved by scenario.py) + his reaction, this zone man chases the cutter who
                               crosses his area from behind, `lag` m behind him (one stride): he is late, he is never teleported
   around        {'X2': -1}    a screened zone man goes round the screener on this side only (+1 body on his right hand, -1 on his left): the seal keeps him high
@@ -186,7 +186,7 @@ _Z212 = {'SLOT': ((4.2, 9.4), {'X1': (2.50, 7.00), 'X2': (-1.55, 6.65), 'X3': (-
 KEYS_212 = _mirrored(_Z212)
 
 
-# settled 3-2 spots (opt-in scheme 'zone32', Zone Busters 11): X1 X2 X3 on top from the attack's left to its right (engine +x = left), X2 the middle man a little
+# settled 3-2 spots (opt-in scheme 'zone32dlp', Zone Busters 11): X1 X2 X3 on top from the attack's left to its right (engine +x = left), X2 the middle man a little
 # sunk, X4 low left, X5 low right. Ball in the corner: the low man of that side takes it, the middle man drops to the ball-side block, the far low man sinks to the lane
 _Z32 = {'TOP': ((0.0, 8.8), {'X1': (2.40, 7.30), 'X2': (0.0, 6.50), 'X3': (-2.40, 7.30), 'X4': (2.30, 2.50), 'X5': (-2.30, 2.50)}),
         'SLOT': ((-2.5, 8.8), {'X1': (1.70, 6.60), 'X2': (-0.30, 6.20), 'X3': (-2.10, 7.70), 'X4': (2.00, 2.40), 'X5': (-2.50, 2.60)}),
@@ -207,7 +207,7 @@ def _mirrored32(table):
 
 
 KEYS_32 = _mirrored32(_Z32)
-ZKEYS = {'zone23': None, 'zone212': KEYS_212, 'zone32': KEYS_32}
+ZKEYS = {'zone23': None, 'zone212': KEYS_212, 'zone32dlp': KEYS_32}
 
 
 def zone_spot(d, B, keys=ZONE_KEYS):
@@ -317,7 +317,7 @@ class Defence:
         self.start = start or {}
         self.contact, self.stopping = {}, {}
         self.stand = {}
-        self.zonal = cov.get('scheme') in ('zone23', 'zone212', 'zone32')
+        self.zonal = cov.get('scheme') in ('zone23', 'zone212', 'zone32dlp')
         self.free_k = self.from_ = None                 # zone212: step at which the ball came off the screens with nobody on it; spot the man who steps out left
         self.rim_k = None                               # zone212: step at which the ball gets to the rim
         self.lane_k = None                              # zone23 high-post reads: step at which the ball is caught in the lane
@@ -589,8 +589,8 @@ class Defence:
             return self.zone(d, k, own, B, VB, fl)
         if cov.get('scheme') == 'zone212':
             return self.zone212(d, k, own, B, VB, fl)
-        if cov.get('scheme') == 'zone32':
-            return self.zone32(d, k, own, B, VB, fl)
+        if cov.get('scheme') == 'zone32dlp':
+            return self.zone32dlp(d, k, own, B, VB, fl)
         M, VM = self.see(man, k, d)
         if d in self.lost_k and (fl is not None or man == own or k >= self.lost_k[d] + int(round(0.45 / DT))):
             return self.trail(d, k, M, VM)
@@ -869,7 +869,7 @@ class Defence:
             T = complex(s * 1.55, 5.35) if (d == 'X2') == (s < 0) else complex(-s * 0.55, 6.0)
         return T, VB * 0.12, V_RUN if d in ('X1', 'X2') else 2.6, 4.2, 'zone', 0.22
 
-    def zone32(self, d, k, own, B, VB, fl):
+    def zone32dlp(self, d, k, own, B, VB, fl):
         """3-2 (opt-in): the five slide as one unit with the ball (settled spots KEYS_32). The man whose settled spot is nearest the ball closes out on it; with the
         ball in the lane nobody closes out, the ones near it turn and come at it. `follow`: a low man chases a cutter through his area from behind. Screens hold
         a man through the bodies and `pin`; `around` forces the side he goes round the screener"""
@@ -928,7 +928,7 @@ class Defence:
         if self.cov.get('scheme') == 'zone212' and abs(P - c.P[c.shooter][k]) > 2.6 and abs(P - HOOP) < 4.2:       # the three inside men make the rebound triangle
             T = HOOP + unit(P - HOOP) * 1.9 if d != 'X5' else HOOP + complex(0.1 * P.real, 2.3)
             return (T if abs(T - P) < 1.5 else P + unit(T - P) * 1.5), 0j, 2.8, 4.0, 'boxout', 0.30
-        if self.cov.get('scheme') == 'zone32':                                             # the ones near the finish go up with him, a metre off; the others
+        if self.cov.get('scheme') == 'zone32dlp':                                             # the ones near the finish go up with him, a metre off; the others
             S = c.P[c.shooter][k]                                                          # take one step to the rim for the rebound, around the bodies
             if abs(P - S) < 2.6:
                 return S + unit(P - S) * 1.2, 0j, 3.2, 5.0, 'contest', 0.2

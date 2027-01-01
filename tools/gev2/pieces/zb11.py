@@ -3,7 +3,7 @@
 
     python3 tools/gev2/pieces/zb11.py tools/gev2/pieces/stories/zb11-double-low-post.json --anim DIR --out edit.json [--srt subs.srt] [--mix mix.wav] [--clean] [--check]
 
-PLAY    tools/gev2/tactics/scenarios/zb11/gev2-zb11.json (coverage zone32): 1 reverses to 2, 2 finds 3 in the right corner, X5 closes out, the middle man X2
+PLAY    tools/gev2/tactics/scenarios/zb11/gev2-zb11.json (coverage zone32dlp): 1 reverses to 2, 2 finds 3 in the right corner, X5 closes out, the middle man X2
         drops to the ball-side block, 4 seals him high (blind side, a long pin), 5 crosses under 4 from the opposite block with X4 a stride behind, 3 threads
         the bounce pass inside, 5 finishes off the glass while X2 still has to come round the screen.
 SHOTS   hook (0-1.6 s, in motion: X2 drops from the free-throw line into 4's seal, cut before the outcome, no header) - formation (elevated, ten men, a faint 3-2

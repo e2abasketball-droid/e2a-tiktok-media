@@ -67,7 +67,7 @@
   }
  },
  "coverage": {
-  "scheme": "zone32",
+  "scheme": "zone32dlp",
   "follow": {
    "X4": {
     "who": "O5",
