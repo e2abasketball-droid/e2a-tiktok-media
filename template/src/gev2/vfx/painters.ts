@@ -351,6 +351,17 @@ registerPainter('chase', (g, c, a) => {
   // the order number: behind him seen from the receiver, but on the side of the camera, so that neither his body nor the rule covers it
   if (a.n) { const th = ang(d, o), v: V2 = [-Math.cos(th) + 0.8 * dn[0], -Math.sin(th) + 0.8 * dn[1]], l = Math.hypot(v[0], v[1]), q = l > 0.35 ? add(d, [v[0] / l, v[1] / l], 0.98) : add(d, rt, -0.98 * (a.side ?? 1)); badge(g, String(a.n), q[0], q[1], (a.r ?? 0.34) * easeLock(clamp(c.since / 0.3)), ice, c.yaw, c.ink); }
 });
+/** {rows: [[ids], ...], a?, w?}: the SHAPE of a zone, faint (Zone Busters 04: "a faint 2-3 overlay"): every row of defenders, e.g. [['X1', 'X2'], ['X3', 'X5', 'X4']] = a 2-3, joined by a
+ *  thin solid line that follows the drawn feet (no arrow: it is not a pass, not a run). Ice; only where it is named */
+registerPainter('zoneShape', (g, c, a) => {
+  const on = easeOut(c.since / 0.5), color = col(c, a, 'defence');
+  for (const row of (a.rows ?? []) as string[][]) for (let i = 1; i < row.length; i++) {
+    const p = c.foot(row[i - 1]), q = c.foot(row[i]), L = dist(p, q);
+    if (L < 1.4) continue;
+    const s = 0.55 / L;
+    beam(g, edges([lerp2(p, q, s), lerp2(p, q, mix(s, 1 - s, on))], false), {color, w: a.w ?? 0.03, a: a.a ?? 0.55, glow: 0.2}, c.ink);
+  }
+});
 /** {ids?, numbers?}: hull and distances of the attackers */
 registerPainter('spacingGrid', (g, c, a) => {
   const ids = (a.ids ?? Object.keys(c.anim.players).filter((i) => team(i) === 'O')) as string[], P = ids.map((i) => c.foot(i)), H = hull(P), m = centre(H), on = easeOut(c.since / 0.5), color = col(c, a, 'space');

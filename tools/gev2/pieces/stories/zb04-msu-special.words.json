@@ -1,0 +1,250 @@
+{
+ "source": "Scribe STT of the ONE Nathaniel take (flow uOkjGBKWnDzkSGsqmAGi, TTS generation VHWUqeoB3Vy1Wvs6kcf9, 319 cr; Scribe generation qa1Lg9YkWHcY2iQr7iSy, 0 cr) time-stretched x1/0.88 with rubberband R3 (--formant -T 0.88: 14.56 s -> 16.545 s, ~203 -> ~179 wpm, brief 165-180); direction-tag pseudo-words removed; each phrase shifted to the measured speech onset after its silence (silencedetect -45 dB on take_088.wav: Scribe starts ran 0.03-0.13 s late) and phrase ends clipped to the silences. First audible word at 0.08 s (brief: first word within 0.12 s).",
+ "words": [
+  {
+   "word": "Why",
+   "start": 0.082,
+   "end": 0.264
+  },
+  {
+   "word": "send",
+   "start": 0.355,
+   "end": 0.536
+  },
+  {
+   "word": "Four",
+   "start": 0.718,
+   "end": 0.9
+  },
+  {
+   "word": "to",
+   "start": 0.991,
+   "end": 1.082
+  },
+  {
+   "word": "the",
+   "start": 1.173,
+   "end": 1.264
+  },
+  {
+   "word": "wrong",
+   "start": 1.355,
+   "end": 1.536
+  },
+  {
+   "word": "side",
+   "start": 1.718,
+   "end": 1.991
+  },
+  {
+   "word": "first?",
+   "start": 2.082,
+   "end": 2.63
+  },
+  {
+   "word": "Watch",
+   "start": 2.94,
+   "end": 3.122
+  },
+  {
+   "word": "the",
+   "start": 3.213,
+   "end": 3.304
+  },
+  {
+   "word": "bottom",
+   "start": 3.44,
+   "end": 3.576
+  },
+  {
+   "word": "of",
+   "start": 3.667,
+   "end": 3.758
+  },
+  {
+   "word": "this",
+   "start": 3.849,
+   "end": 3.94
+  },
+  {
+   "word": "two-three.",
+   "start": 4.031,
+   "end": 4.7
+  },
+  {
+   "word": "Four",
+   "start": 4.961,
+   "end": 5.143
+  },
+  {
+   "word": "dives",
+   "start": 5.234,
+   "end": 5.597
+  },
+  {
+   "word": "right",
+   "start": 5.688,
+   "end": 5.961
+  },
+  {
+   "word": "and",
+   "start": 6.052,
+   "end": 6.143
+  },
+  {
+   "word": "takes",
+   "start": 6.234,
+   "end": 6.506
+  },
+  {
+   "word": "the",
+   "start": 6.552,
+   "end": 6.597
+  },
+  {
+   "word": "defense",
+   "start": 6.825,
+   "end": 7.052
+  },
+  {
+   "word": "with",
+   "start": 7.143,
+   "end": 7.325
+  },
+  {
+   "word": "him.",
+   "start": 7.552,
+   "end": 7.61
+  },
+  {
+   "word": "Now",
+   "start": 7.9,
+   "end": 8.082
+  },
+  {
+   "word": "reverse",
+   "start": 8.309,
+   "end": 8.536
+  },
+  {
+   "word": "the",
+   "start": 8.627,
+   "end": 8.718
+  },
+  {
+   "word": "ball.",
+   "start": 8.991,
+   "end": 9.08
+  },
+  {
+   "word": "Five",
+   "start": 9.36,
+   "end": 9.632
+  },
+  {
+   "word": "screens",
+   "start": 9.723,
+   "end": 10.087
+  },
+  {
+   "word": "the",
+   "start": 10.178,
+   "end": 10.269
+  },
+  {
+   "word": "last",
+   "start": 10.405,
+   "end": 10.541
+  },
+  {
+   "word": "defender",
+   "start": 10.632,
+   "end": 11.087
+  },
+  {
+   "word": "on",
+   "start": 11.132,
+   "end": 11.178
+  },
+  {
+   "word": "the",
+   "start": 11.269,
+   "end": 11.36
+  },
+  {
+   "word": "left.",
+   "start": 11.541,
+   "end": 11.87
+  },
+  {
+   "word": "Four",
+   "start": 12.112,
+   "end": 12.385
+  },
+  {
+   "word": "runs",
+   "start": 12.521,
+   "end": 12.657
+  },
+  {
+   "word": "behind",
+   "start": 12.794,
+   "end": 13.021
+  },
+  {
+   "word": "the",
+   "start": 13.112,
+   "end": 13.203
+  },
+  {
+   "word": "middle,",
+   "start": 13.339,
+   "end": 13.62
+  },
+  {
+   "word": "catches",
+   "start": 13.788,
+   "end": 14.152
+  },
+  {
+   "word": "in",
+   "start": 14.197,
+   "end": 14.243
+  },
+  {
+   "word": "the",
+   "start": 14.334,
+   "end": 14.425
+  },
+  {
+   "word": "short",
+   "start": 14.561,
+   "end": 14.697
+  },
+  {
+   "word": "corner",
+   "start": 14.925,
+   "end": 15.152
+  },
+  {
+   "word": "and",
+   "start": 15.288,
+   "end": 15.425
+  },
+  {
+   "word": "knocks",
+   "start": 15.47,
+   "end": 15.697
+  },
+  {
+   "word": "it",
+   "start": 15.788,
+   "end": 15.879
+  },
+  {
+   "word": "down.",
+   "start": 15.97,
+   "end": 16.36
+  }
+ ]
+}

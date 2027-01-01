@@ -26,7 +26,7 @@ Coverage dictionary (scenario spec, key "coverage"):
   closeout      {'X4': 1.9}   metres from the shooter where this defender ends his close-out (default 1.1). A man who is LATE stops
                               short with a hand up: he never runs into the space where the shooter has to land
   reaction      0.18          base reaction (s)
-  braking       {'help': 5.6, 'closeout': 5.4}   m/s^2 of the stop (defaults 3.7 and 3.1: long, soft stops). Higher = he RUNS until the last
+  braking       {'help': 5.6, 'closeout': 5.4}   m/s^2 of the stop (defaults 3.7 and 3.1: long, soft stops; opt-in 'zone' = the zone closeout, default 3.6-3.8). Higher = he RUNS until the last
                               metre and stops on two feet
   meet          0.2           the helper picks one spot on the line of the drive where he is set this many seconds before the ball comes and
                               stops there with two feet (default: he keeps walking with the ball)
@@ -39,6 +39,10 @@ Coverage dictionary (scenario spec, key "coverage"):
   rim           {'X5': {'at': 'feed.release', 'watch': 'O3', 'gap': 1.2, 'speed': 4.4}}   opt-in (short roll V002): from `at` (resolved by scenario.py) the
                               man leaves his roller to the tagger and rotates to the rim on the cutter's line: a spot `gap` m from the hoop toward `watch` (never closer than `stop`, 1.1 m, to him),
                               running at most `speed` m/s, braking on two feet; then he contests the finish (after_shot). `hold` s first he sits in his drop (no closeout on the roller)
+  ride          {'X4': {'on': 'O4', 'at': 'cut.start', 'gap': 0.9, 'speed': 4.6, 'stop': 1.5}}   opt-in (zone23, Zone Busters 04 "Michigan State Special"): from `at`
+                              (seconds or a mark, resolved by scenario.py) the low man FOLLOWS the cutter who leaves his area along the baseline (the bump rule of the 2-3:
+                              he stays with him until the next defender can take him): goal side of the cutter, `gap` m from him, at most `speed` m/s, around every body in
+                              the way (that traffic is what makes him late); once the cutter has the ball he closes out and stops `stop` m short, hand up
   flyby         {'X2': {'at': 'fake.start', 'dur': 0.55, 'past': 1.7, 'land': 0.6}}   opt-in: the closing defender BITES on the shot fake: from `at`
                               (seconds or a mark, resolved by scenario.py) for `dur` s he sprints through the shooter's spot and ends `past` m beyond
                               it and `side` m (0.8) to his baseline side (around the body, never through it), then needs `land` s to stop and turn before he can chase again
@@ -753,6 +757,9 @@ class Defence:
     def zone(self, d, k, own, B, VB, fl):
         c = self.c
         cov = self.cov
+        ride = cov.get('ride', {}).get(d)
+        if ride and isinstance(ride.get('at'), (int, float)) and k * DT >= ride['at'] + self.react[d]:
+            return self.ride(d, k, ride, fl)
         if self.lane_k is None and fl is None and (cov.get('stay') or cov.get('collapse') or cov.get('late')):
             o = c.owner[k]                                            # the REAL ball (not the seen one): the moment it is caught in the lane
             if o and o[0] == 'O' and c.flight[k] is None and abs(c.P[o][k].real) < 2.7 and abs(c.P[o][k] - HOOP) < 4.6:
@@ -798,9 +805,9 @@ class Defence:
             if high:
                 T2 += hp.get('shade', 0.0)                            # he comes from his side: the pass by his other hip stays open
             if fl is not None:
-                return T2, 0j, V_SPRINT, 3.6, 'closeout', 0.05
+                return T2, 0j, V_SPRINT, cov.get('braking', {}).get('zone', 3.6), 'closeout', 0.05       # opt-in braking.zone: softer / harder stop of the zone closeout
             far = abs(self.pos[d] - T2) > 0.6
-            return T2, VB * 0.9, V_SPRINT if far else V_SLIDE, 3.8 if far else 5.0, 'closeout' if far else 'on-ball', 0.15
+            return T2, VB * 0.9, V_SPRINT if far else V_SLIDE, cov.get('braking', {}).get('zone', 3.8) if far else 5.0, 'closeout' if far else 'on-ball', 0.15
         if high:
             if flash is not None:
                 T += (flash + unit(HOOP - flash) * 0.8 - T) * 0.40
@@ -809,6 +816,24 @@ class Defence:
         elif flash is not None:
             T += (flash + unit(HOOP - flash) * 0.8 - T) * 0.40
         return T, VB * 0.25, V_RUN + 0.6, 4.8, 'zone', 0.28
+
+    def ride(self, d, k, bump, fl):
+        """zone23 bump rule (opt-in `ride`; not ZB-03's `bump`, which steps a low man up to a drifting shooter): the low man runs with the cutter who leaves his area
+        along the baseline, goal side, around the bodies in the way;
+        when the cutter has the ball (or it is in the air to him) he closes out and stops short with a hand up. He never knows more than he sees (reaction lag)"""
+        c = self.c
+        o = bump['on']
+        Q, VQ = self.see(o, k, d)
+        kd = max(0, k - self.rk[d])
+        to_him = (fl is not None and fl.get('to') == o) or c.owner[kd] == o
+        if to_him:
+            L = c.P[o][c.k(fl['t1'])] if fl is not None else Q
+            T = L + unit(HOOP - L) * bump.get('stop', 1.5)
+            if 'ride.closeout' not in self.marks:
+                self.marks['ride.closeout'] = c.t[k]
+            return T, 0j, V_SPRINT, self.cov.get('braking', {}).get('closeout', 4.2), 'closeout', 0.06
+        T = Q + unit(HOOP - Q) * bump.get('gap', 0.9)
+        return T, VQ * 0.7, bump.get('speed', V_RUN), 4.6, 'follow', 0.08
 
     def zone212(self, d, k, own, B, VB, fl):
         """2-1-2: every man slides a little with the ball, the top man of its side takes it. Both top men get screened, so the ball is free on the wing: `out`

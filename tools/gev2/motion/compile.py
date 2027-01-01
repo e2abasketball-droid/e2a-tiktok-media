@@ -83,6 +83,25 @@ def full_windows(q, base):
     return out
 
 
+def hold_windows(play, q, n):
+    """OPT-IN (play flag `holdV33` = seconds, set through the scenario `flags`): a standing hold at least this long (catch to pass, the holder not walking) keeps the whole
+    planted V3.3 body from 0.25 s before the catch (the splice happens before he has the ball: no pivot foot slides) to 0.15 s after the release. During a long hold the captured
+    'triple threat' clips can walk the hips ~0.3 m and lift the pivot foot (ball judge TRAVEL 25.2.1: Zone Busters 04, the wing who holds 2.2 s); V3.3 keeps the pivot down.
+    `holdV33` = minimum hold in seconds for everybody, or {player: seconds} for some. Without the flag nothing changes"""
+    k = play.get('holdV33')
+    if not k:
+        return []
+    need = k.get(q.id) if isinstance(k, dict) else k
+    if not need:
+        return []
+    out = []
+    for t0, t1 in q.held:
+        s = q.speed[max(0, int(t0 * FPS)):max(1, int(t1 * FPS))]
+        if t1 - t0 >= float(need) and len(s) and float(np.median(s)) < 0.5:
+            out.append([max(0, int(round((t0 - 0.25) * FPS))), min(n, int(round((t1 + 0.15) * FPS))), 'hold'])
+    return out
+
+
 def lift_catch(play, base, q, ball, high=1.30):
     """the V3.3 run-up to a layup can sink to the floor (full_windows) and takes the catch down to the knees: the ball (changed in place) is caught at the chest.
     Returns the frames of these catches"""
@@ -179,7 +198,7 @@ def compile_play(play, base, lib, only=None, verbose=True):
         # ---- whole-body V3.3 windows
         p33 = base.players[pid]
         c33 = v33_contacts(rig, q.v33, p33.hips, p33.sc, p33.feet)
-        W = full_windows(q, base)
+        W = full_windows(q, base) + hold_windows(play, q, n)
         wide = np.zeros(n)
         h33, q.fall = p33.hips, []
         for kind, t0, _, _ in q.events:              # after the release of a layup he falls with gravity, not in jerks

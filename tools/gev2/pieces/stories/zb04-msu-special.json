@@ -1,0 +1,155 @@
+{
+ "id": "E2A_ZB_04_Michigan_State_Special",
+ "about": "Zone Busters 04, Michigan State Special vs 2-3 (owner brief 1 Jan 2027, prompt E2A_ZB_04_Michigan_State_Special.txt). Play gev2-zb04: 1 probes to the top, 4 flashes to the high post; 1 to 2 with 4 diving to the right block (X2 out, X4 takes 4, X5 shifts right); 2 back to 1 = 4 starts the baseline run; 1 to 3 while 5 screens X3 (the last low defender) on the left; 4 runs behind X5 to the left short corner, 3 bounce-feeds him, short jumper before X4 arrives. Alternative read: X3 round the screen on the outside = 3 to 5.",
+ "words": "zb04-msu-special.words.json",
+ "play": "gev2-zb04",
+ "kits": {
+  "O": "white",
+  "X": "navy"
+ },
+ "entry_film": 4.98,
+ "decide_after_catch": 0.02,
+ "spot": [
+  5.15,
+  1.22
+ ],
+ "replay_from": 6.5,
+ "slow": 0.45,
+ "catch_lead": 0.0,
+ "cut": {
+  "hook": 0,
+  "main": 48,
+  "decide": 286,
+  "replay": 493,
+  "question": 595,
+  "last": 664
+ },
+ "cams": {
+  "main": [
+   0,
+   50,
+   30
+  ],
+  "left": [
+   0,
+   50,
+   30
+  ],
+  "decide": [
+   3,
+   48,
+   28
+  ],
+  "over": [
+   0,
+   30,
+   30
+  ],
+  "hook": {
+   "yaw": [
+    -4,
+    2
+   ],
+   "pitch": [
+    56,
+    60
+   ],
+   "fov": 32
+  },
+  "finish": [
+   0,
+   52,
+   28
+  ]
+ },
+ "titles": {
+  "dive": [
+   "*DIVE*"
+  ],
+  "reverse": [
+   "*REVERSE*"
+  ],
+  "corner": [
+   "*SHORT CORNER*"
+  ],
+  "question": [
+   "WOULD YOU FEED",
+   "*FOUR* OR *FIVE*?"
+  ]
+ },
+ "sound": {
+  "track": "music/cinematic/cine-03.mp3",
+  "under": 19.0,
+  "presence": [
+   0,
+   4,
+   5
+  ]
+ },
+ "end": {
+  "mark_args": {
+   "w": 0.14,
+   "y": 0.76
+  }
+ },
+ "script": "template/tactical/episodes/zb04/script.json",
+ "numbers": {
+  "O1": "1",
+  "O2": "2",
+  "O3": "3",
+  "O4": "4",
+  "O5": "5",
+  "X1": "X1",
+  "X2": "X2",
+  "X3": "X3",
+  "X4": "X4",
+  "X5": "X5"
+ },
+ "subs": [
+  [
+   "Why",
+   "first?",
+   "Why send Four\nto the wrong side first?"
+  ],
+  [
+   "Watch",
+   "two-three.",
+   "Watch the bottom\nof this two-three."
+  ],
+  [
+   "Four",
+   "right",
+   "Four dives right"
+  ],
+  [
+   "and",
+   "him.",
+   "and takes the defense with him."
+  ],
+  [
+   "Now",
+   "ball.",
+   "Now reverse the ball."
+  ],
+  [
+   "Five",
+   "left.",
+   "Five screens the last defender\non the left."
+  ],
+  [
+   "Four",
+   "middle,",
+   "Four runs behind the middle,"
+  ],
+  [
+   "catches",
+   "corner",
+   "catches in the short corner"
+  ],
+  [
+   "and",
+   "down.",
+   "and knocks it down."
+  ]
+ ]
+}
