@@ -4,7 +4,7 @@
  "concept": "zone-ball-screen-131",
  "teaches": "Against a 1-3-1 the ball goes left first so the point shifts; on the return pass the other guard sets a fixed screen on the point's right side; the handler turns the corner, the right wing has to respect the corner shooter, the middle protects the rim, and the pocket between the point and the wing is a short pull-up.",
  "target": "Guard screen vs 1-3-1, shift, pocket pull-up",
- "duration": 9.3,
+ "duration": 11.6,
  "ball": "O1",
  "live": true,
  "hands": {
@@ -83,7 +83,11 @@
    },
    "stay": {
     "X4": "O5"
-   }
+   },
+   "reach": 5.8
+  },
+  "over131": {
+   "X1": 2.0
   }
  },
  "actions": [
@@ -91,24 +95,24 @@
    "id": "drib",
    "who": "O1",
    "do": "dribble",
-   "start": 0.8,
+   "start": 1.6,
    "path": [
     [
      2.95,
      8.55
     ],
     [
-     3.55,
+     3.6,
      8.5
     ]
    ],
-   "pace": 2.3
+   "pace": 1.8
   },
   {
    "id": "meet3",
    "who": "O3",
    "do": "move",
-   "start": 1.0,
+   "start": "drib.start+0.5",
    "path": [
     [
      6.15,
@@ -123,7 +127,7 @@
    "from": "O1",
    "to": "O3",
    "style": "chest",
-   "start": "drib.end+0.1"
+   "start": "drib.end+0.2"
   },
   {
    "id": "open1",
@@ -140,7 +144,7 @@
      9.45
     ]
    ],
-   "pace": 2.6
+   "pace": 2.4
   },
   {
    "id": "gs",
@@ -159,13 +163,14 @@
      8.75
     ]
    ],
-   "start": "entry.catch-0.2",
+   "start": "drib.start+0.3",
    "exit": "pop",
    "toward": [
     -1.6,
     6.05
    ],
-   "leave": "use.shoulder+0.2"
+   "leave": "use.shoulder+0.2",
+   "pace": 2.0
   },
   {
    "id": "ret",
@@ -173,7 +178,7 @@
    "from": "O3",
    "to": "O1",
    "style": "chest",
-   "start": "max(gs.set+0.15, open1.end+0.1)"
+   "start": "max(gs.set+0.2, open1.end+0.1)"
   },
   {
    "id": "drift3",
@@ -210,26 +215,47 @@
    "cross": "use.start+0.05",
    "path": [
     [
-     0.4,
-     8.1,
-     3.7
+     0.2,
+     8.45,
+     3.0
     ],
     [
-     -0.75,
-     7.05
+     -0.45,
+     8.3,
+     1.5
     ],
     [
-     -1.35,
-     6.35,
-     2.6
+     -0.85,
+     8.12,
+     0.8
     ],
     [
-     -1.6,
-     6.05,
-     1.2
+     -1.1,
+     7.95,
+     0.6
+    ],
+    [
+     -1.25,
+     7.7,
+     0.9
+    ],
+    [
+     -1.5,
+     7.1,
+     2.8
+    ],
+    [
+     -1.66,
+     6.4,
+     2.4
+    ],
+    [
+     -1.72,
+     6.12,
+     1.0
     ]
    ],
-   "pace": 4.0
+   "pace": 3.6
   },
   {
    "id": "pop",
@@ -238,11 +264,11 @@
    "start": "use.shoulder+0.25",
    "path": [
     [
-     1.45,
-     9.2
+     1.55,
+     9.0
     ],
     [
-     0.8,
+     1.35,
      9.75
     ]
    ],
@@ -252,11 +278,11 @@
    "id": "seal",
    "who": "O5",
    "do": "move",
-   "start": "use.start+0.25",
+   "start": "use.shoulder+0.3",
    "path": [
     [
-     -2.35,
-     2.0
+     -2.45,
+     2.05
     ]
    ],
    "pace": 1.4
@@ -265,7 +291,7 @@
    "id": "lift",
    "who": "O4",
    "do": "relocate",
-   "start": "use.start+0.1",
+   "start": "use.shoulder+0.2",
    "path": [
     [
      -6.9,

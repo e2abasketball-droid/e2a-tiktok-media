@@ -10,12 +10,17 @@ Coverage dictionary (scenario spec, key "coverage"):
   scheme        'man' (default) | 'zone23' | 'zone212' | 'zone131'
   free          (zone131, opt-in) reactions from the moment the ball comes off a screen past the screener with nobody within 1.35 m (mark `free`):
                   {'drop': {'X5': 2.7}, 'wait': {'X3': 'O4'}, 'stay': {'X4': 'O5'}}
-                `drop` man backs up between ball and rim to that many metres from the hoop, then steps up (late, mark `recover.X5`) when the handler stops;
+                `drop` man backs up between ball and rim to that many metres from the hoop, then steps up (late, mark `recover.X5`) when the handler stops
+                within `reach` m of the hoop (default 6.5; e.g. 5.8 so that a hang dribble out at the arc does not pull him up yet);
                 `wait` man shows one hard step at the ball ({'on': 'O4', 'step': 0.7, 'dur': 0.35, 'gap': 2.4}) and sinks back toward that attacker;
                 `stay` man side-fronts that attacker on the ball side. Without `free` the nearest man of the zone simply takes the ball
   gap131        [1.25, 1.0]   (zone131) metres the 1-3-1 ball man stays in front of the ball, far from (> 7.1 m) / near the hoop
   shade131      {'X1': 0.4}   (zone131, default) metres the ball man shades the ball's middle shoulder above the free-throw line: the point forces the ball
                               to the side. Closeouts brake with braking.closeout (3.1)
+  over131       {'X1': 1.7}   (zone131, opt-in) this ball man, once hit by the ball screen, fights OVER the top (around the screener's high side,
+                              behind the handler) and then trails that many metres off the handler's back hip until the ball leaves him: he never
+                              cuts through to the front, so the pocket in front of the handler stays open. Without it a beaten ball man runs back
+                              between ball and rim
   out           'X3' | 'X5'   (zone212) who of the second line leaves his area when the ball comes off the screens free (default: nobody, they stay home)
   stay          ['X5']        (zone23) from the catch in the lane on, these men never step up to the ball and hold their spot (high-post read: the middle man stays low)
   collapse      {'X3': 'O4'}  (zone23) from the catch in the lane on, this man leaves his area for this attacker under the rim (the corner is left open)
@@ -912,7 +917,7 @@ class Defence:
         act = lambda x: self.free_k is not None and k >= self.free_k + self.rk[x]
         if act(d) and d in fr.get('drop', {}):                         # the middle protects the rim: he backs up between ball and basket...
             T = HOOP + unit(B - HOOP) * clamp(abs(B - HOOP) - 1.4, 1.2, fr['drop'][d])
-            if ('recover.' + d) in self.marks or (abs(VB) < 1.3 and abs(B - HOOP) < 6.5 and fl is None):
+            if ('recover.' + d) in self.marks or (abs(VB) < 1.3 and abs(B - HOOP) < fr.get('reach', 6.5) and fl is None):
                 if ('recover.' + d) not in self.marks:                 # ...and steps up, late, hand up, when the handler stops in front of him
                     self.marks['recover.' + d] = c.t[k]
                     self.log.append({'who': d, 'what': 'steps up to ' + own, 'stimulus': own + ' stops', 'stim': round(c.t[k] - self.react[d], 2), 'delay': round(self.react[d], 2)})
@@ -942,6 +947,20 @@ class Defence:
             brk = cov.get('braking', {}).get('closeout', 3.1)
             if fl is not None:
                 return T2, 0j, V_SPRINT, brk, 'closeout', 0.05
+            ov = cov.get('over131', {})
+            s = next((x for x in c.screens if x['kind'] == 'ball' and x['on'] == d and x['for'] == own and x['id'] in self.contact
+                      and x.get('shoulder') is not None), None) if d in ov else None
+            if s is not None and self.from131.setdefault('over.' + d, {'own': own, 'past': False})['own'] == own:
+                st = self.from131['over.' + d]                         # (opt-in over131) hit by the ball screen: over the top, then trail
+                if not st['past'] and dot(P - s['spot'], unit(s['exit_dir'])) < 0.35:
+                    Tq = s['spot'] + unit(s['shoulder'] - s['spot']) * 0.74 + unit(s['exit_dir']) * 0.55
+                    return Tq, VB * 0.35, V_SLIDE, 5.5, 'over', 0.05
+                st['past'] = True
+                w = unit(P - B) if abs(P - B) > 1e-6 else -u
+                g = dot(w, u)
+                if g > -0.2:                                           # keep him on the ball's back half: he never cuts through its front
+                    w = unit(w - u * (g + 0.2))
+                return B + w * ov[d], VB * 0.8, V_SPRINT, 5.0, 'chase', 0.08
             if dot(P - B, u) < 0.2 and abs(P - B) > 0.9 and abs(VB) > 1.2:   # beaten (screened): he turns and runs, back between ball and rim
                 return B + VB * 0.22 + u * 0.95, VB * 0.9, V_SPRINT, 5.0, 'chase', 0.05
             farp = abs(P - T2) > 0.6
