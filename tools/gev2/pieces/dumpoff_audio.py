@@ -3,7 +3,8 @@
 cut inside or turned down), a licensed track at least 18 dB under the voice while he speaks, a few sounds from the E2A library on frames the film knows.
 No ball bounce, no shoes, no crowd (owner rule 18 Nov 2026), even where a brief asks for them.
 
-    python3 tools/gev2/pieces/dumpoff_audio.py tools/gev2/pieces/stories/zb10-weakside-dump-off.json --voice take48.wav --anim DIR --out DIR      # -> DIR/mix.wav, DIR/sound.report.json
+    python3 tools/gev2/pieces/dumpoff_audio.py tools/gev2/pieces/stories/zb10-weakside-dump-off.json --voice take178.wav --anim DIR --out DIR      # -> DIR/mix.wav, DIR/sound.report.json
+    take178.wav = ffmpeg -i template/public/zb10/take-178.flac -c:a pcm_s24le take178.wav (the take stretched once to 178 wpm, story voice_tempo)
     then: python3 tools/audio/e2a_audio_gate.py --events DIR/sfx/events.resolved.json --music DIR/bed.wav --mix DIR/mix.wav
 """
 import argparse
@@ -90,7 +91,7 @@ def main():
     print(RA.run('python3', T, 'render', f'{a.out}/events.json', '--out', f'{a.out}/sfx').stdout[-1200:])
     print(RA.run('python3', T, 'mix', '--voice', f'{a.out}/voice.wav', '--music', f'{a.out}/bed.wav', '--sfx', f'{a.out}/sfx/sfx_sum.wav', '--out', f'{a.out}/mix.wav', '--lufs', '-14', '--limit', '-2.2', '--music-db', f'{trim:.2f}').stdout[-800:])
     json.dump({'moments': m, 'music_trim_db': round(trim, 2), 'music_under_voice_db': under, 'voice_tail_level_db': round(tail, 1),
-               'voice': 'one continuous Nathaniel take used whole, processed with voice-dynamics --preserve', 'track': json.load(open(f'{a.out}/music.report.json'))},
+               'voice': f"one continuous Nathaniel take used whole{', time-stretched once (rubberband tempo %s, formant preserved)' % S['voice_tempo'] if S.get('voice_tempo') else ''}, processed with voice-dynamics --preserve", 'track': json.load(open(f'{a.out}/music.report.json'))},
               open(f'{a.out}/sound.report.json', 'w'), indent=1)
     print(json.dumps(m))
 
